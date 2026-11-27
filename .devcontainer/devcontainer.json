@@ -1,0 +1,12 @@
+{
+  "name": "Atmanah Vivencias",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm install && npx shadcn@latest add @aceternity/background-beams @magicui/shimmer-button @magicui/bento-grid @magicui/marquee @magicui/globe @magicui/text-reveal --yes && npx playwright install chromium && npm install -g @openai/codex",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Atmanah Vivencias",
+      "onAutoForward": "openPreview"
+    }
+  }
+}
