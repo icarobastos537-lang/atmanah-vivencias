@@ -25,8 +25,8 @@ img { display: block; }
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; overflow: clip; background: var(--ivory); }
 .hero-header { position: absolute; z-index: 2; inset: 0 0 auto; }
 .hero-header .shell { min-height: 96px; gap: 1rem; border-bottom: 1px solid #123c2d26; }
-.brand { display: inline-flex; align-items: center; gap: .7rem; color: inherit; font: 500 2rem/.9 var(--serif); white-space: nowrap; }
-.brand img { width: 54px; height: 54px; object-fit: contain; border-radius: 50%; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: inherit; font: 500 clamp(1.65rem, 3vw, 2rem)/.9 var(--serif); letter-spacing: .045em; white-space: nowrap; }
+.brand img { width: 54px; height: 54px; object-fit: contain; flex: none; }
 .brand small { display: block; margin-top: .4rem; font: 650 .54rem/1 var(--sans); letter-spacing: .28em; }
 .hero-header nav { display: flex; align-items: center; gap: clamp(.85rem, 2.2vw, 2.4rem); font-size: .82rem; font-weight: 600; color: var(--forest); background: #f7f3eaf2; padding: .65rem clamp(.8rem, 2vw, 1.8rem); border-radius: 5rem; }
 .hero-header nav a { text-underline-offset: .35em; }

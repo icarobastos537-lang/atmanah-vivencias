@@ -16,7 +16,7 @@ import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource-variable/instrument-sans';
 import './atmanah.css';
-import logo from './fotos/logo-atmanah.webp';
+import logo from './fotos/atmanah-mark.svg';
 
 import yogaHero from './fotos/estudio/yoga-1200.webp';
 import yogaCompact from './fotos/estudio/yoga-850.webp';
@@ -31,6 +31,8 @@ import balancoCompact from './fotos/estudio/balanco-850.webp';
 
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
+const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL?.trim();
+const whatsappHref = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(whatsappUrl ?? '') ? whatsappUrl : null;
 
 const experiences = [
   ['terapia', 'Terapia', 'Um espaço de escuta para olhar com atenção para o que você está vivendo.'],
@@ -39,7 +41,7 @@ const experiences = [
 ];
 
 function Brand() {
-  return <a className="brand" href="#inicio"><img src={logo} alt="" width="54" height="54"/><span>Atmanah<small>VIVÊNCIAS</small></span></a>;
+  return <a className="brand" href="#inicio"><img src={logo} alt="" width="54" height="54"/><span>ATMANAH<small>VIVÊNCIAS</small></span></a>;
 }
 
 function Header() {
@@ -201,7 +203,7 @@ function App() {
       </section>
       <Pause/>
       <section className="shell contact editorial-contact" id="contato" aria-labelledby="contact-title">
-        <div><TextReveal id="contact-title">Converse com <em>a Atmanah.</em></TextReveal><p>Acompanhe as novidades e consulte os canais de contato.</p><div className="contact-links"><ShimmerButton href={linkInBio}><Globe/> Canais da Atmanah <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
+        <div><TextReveal id="contact-title">Converse com <em>a Atmanah.</em></TextReveal><p>Acompanhe as novidades e consulte os canais de contato.</p><div className="contact-links">{whatsappHref && <a className="button" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>}<ShimmerButton href={linkInBio}><Globe/> Canais da Atmanah <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
         <img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/>
       </section>
     </main>

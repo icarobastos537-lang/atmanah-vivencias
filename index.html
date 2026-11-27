@@ -6,10 +6,64 @@
   <meta name="theme-color" content="#f7f3ea">
   <meta name="description" content="Atmanah Vivências reúne práticas, imersões e hospedagem para mulheres, com experiências presenciais e online.">
   <title>Atmanah Vivências | Terapia, yoga e meditação</title>
-  <link rel="icon" href="./fotos/logo-atmanah.webp" type="image/webp">
+  <link rel="icon" href="./fotos/atmanah-mark.svg" type="image/svg+xml" sizes="any">
 </head>
 <body>
   <div id="root"></div>
+  <script type="module">
+    const gaId = import.meta.env.VITE_GA_ID?.trim() ?? '';
+    const pixelId = import.meta.env.VITE_META_PIXEL_ID?.trim() ?? '';
+    const hasGA = /^G-[A-Z0-9]+$/.test(gaId);
+    const hasPixel = /^\d+$/.test(pixelId);
+
+    function loadScript(src) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = src;
+      document.head.append(script);
+    }
+
+    if (hasGA) {
+      window.dataLayer ??= [];
+      window.gtag ??= function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+      loadScript('https://www.googletagmanager.com/gtag/js?id=' + gaId);
+    }
+
+    if (hasPixel) {
+      if (!window.fbq) {
+        const pixel = function () {
+          if (pixel.callMethod) pixel.callMethod.apply(pixel, arguments);
+          else pixel.queue.push(arguments);
+        };
+        pixel.push = pixel;
+        pixel.loaded = true;
+        pixel.version = '2.0';
+        pixel.queue = [];
+        window.fbq = window._fbq = pixel;
+        loadScript('https://connect.facebook.net/en_US/fbevents.js');
+      }
+      window.fbq('init', pixelId);
+      window.fbq('trackSingle', pixelId, 'PageView');
+    }
+
+    if (hasGA || hasPixel) {
+      function trackWhatsAppClick(event) {
+        const link = event.target.closest?.('a[href]');
+        if (!link || (event.type === 'auxclick' && event.button !== 1)) return;
+
+        const { protocol, hostname } = new URL(link.href);
+        const whatsAppHosts = ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com', 'www.whatsapp.com'];
+        if (protocol !== 'whatsapp:' && !(protocol === 'https:' && whatsAppHosts.includes(hostname))) return;
+
+        if (hasGA) window.gtag('event', 'generate_lead', { method: 'WhatsApp', send_to: gaId });
+        if (hasPixel) window.fbq('trackSingle', pixelId, 'Lead', { content_name: 'WhatsApp' });
+      }
+      document.addEventListener('click', trackWhatsAppClick);
+      document.addEventListener('auxclick', trackWhatsAppClick);
+    }
+  </script>
   <script type="module" src="./app.jsx"></script>
 </body>
 </html>
