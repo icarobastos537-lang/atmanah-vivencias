@@ -2,6 +2,10 @@ import cartasStudio from './fotos/estudio/cartas-1800.webp';
 import terapiaStudio from './fotos/estudio/terapia-1800.webp';
 import balancoStudio from './fotos/estudio/balanco-1800.webp';
 import yogaStudio from './fotos/estudio/yoga-1800.webp';
+import cartasRetina from './fotos/estudio/cartas-2400.webp';
+import terapiaRetina from './fotos/estudio/terapia-2400.webp';
+import balancoRetina from './fotos/estudio/balanco-2400.webp';
+import yogaRetina from './fotos/estudio/yoga-3072.webp';
 import React, {useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {gsap} from 'gsap';
@@ -102,8 +106,8 @@ function Hero() {
     <Header/>
     <figure className="hero-photo">
       <div className="photo-pan"><picture>
-        <source media="(max-width: 700px)" srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w"} sizes="100vw"/>
-        <img className="hero-image" src={yogaHero} srcSet={yogaHero + " 1200w, " + yogaStudio + " 1800w"} sizes="76vw" alt="Mulher praticando yoga sobre um tapete, junto à água e à vegetação" width="1200" height="1600" fetchPriority="high"/>
+        <source media="(max-width: 700px)" srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 3072w"} sizes="170vw"/>
+        <img className="hero-image object-cover" src={yogaHero} srcSet={yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 3072w"} sizes="(max-width: 900px) 100vw, 76vw" alt="Mulher praticando yoga sobre um tapete, junto à água e à vegetação" width="1200" height="1600" fetchPriority="high"/>
       </picture></div>
     </figure>
     <BackgroundBeams/>
@@ -173,7 +177,7 @@ function App() {
       <Marquee items={['Yoga', 'Terapia', 'Meditação', 'Relaxamento', 'Imersões', 'Hospedagem']}/>
       <section className="manifesto" id="sobre" aria-labelledby="about-title">
         <div className="shell split">
-          <figure className="manifesto-photo"><img src={balanco} srcSet={balancoCompact + " 850w, " + balanco + " 1200w, " + balancoStudio + " 1800w"} sizes="(max-width: 700px) 90vw, 46vw" width="1200" height="1600" loading="lazy" alt="Balanço de madeira com vista para as montanhas"/></figure>
+          <figure className="manifesto-photo"><img className="object-cover" src={balanco} srcSet={balancoCompact + " 850w, " + balanco + " 1200w, " + balancoStudio + " 1800w, " + balancoRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 46vw" width="1200" height="1600" loading="lazy" alt="Balanço de madeira com vista para as montanhas"/></figure>
           <div><p className="eyebrow">SOBRE A ATMANAH</p><h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2><p>A Atmanah reúne vivências, imersões e hospedagem. O movimento, a escuta e o silêncio têm espaço nas experiências presenciais e online.</p><a className="text-link" href="#vivencias">Conheça as práticas <span aria-hidden="true">↘</span></a></div>
         </div>
       </section>
@@ -181,7 +185,7 @@ function App() {
         <TextReveal id="practice-title">Encontre a sua <em>prática.</em></TextReveal>
         <BentoGrid>
           <article className="yoga-story" id="yoga">
-            <img src={yogaHero} srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w"} sizes="(max-width: 700px) 90vw, 52vw" width="1200" height="1600" loading="lazy" alt="Mulher praticando yoga à beira da água"/>
+            <img className="object-cover" src={yogaHero} srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 3072w"} sizes="(max-width: 700px) 90vw, 52vw" width="1200" height="1600" loading="lazy" alt="Mulher praticando yoga à beira da água"/>
             <h3>Yoga</h3><p>Posturas e respiração em uma prática que convida a perceber o corpo em movimento.</p>
           </article>
           <div className="practice-notes">
@@ -190,7 +194,7 @@ function App() {
         </BentoGrid>
       </section>
       <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
-        <figure className="immersions-photo"><img src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
+        <figure className="immersions-photo"><img className="object-cover" src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
         <div className="shell immersions-copy">
           <div><h2 id="immersions-title">Imersões e <em>hospedagem.</em></h2><p>Experiências para mulheres que querem reservar mais tempo para o movimento, a escuta e a pausa.</p><a className="button" href={linkInBio}>Consultar experiências <span aria-hidden="true">↗</span></a></div>
         </div>
@@ -198,7 +202,7 @@ function App() {
       <Pause/>
       <section className="shell contact editorial-contact" id="contato" aria-labelledby="contact-title">
         <div><TextReveal id="contact-title">Converse com <em>a Atmanah.</em></TextReveal><p>Acompanhe as novidades e consulte os canais de contato.</p><div className="contact-links"><ShimmerButton href={linkInBio}><Globe/> Canais da Atmanah <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
-        <img src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/>
+        <img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/>
       </section>
     </main>
     <footer><div className="shell flex items-center justify-between gap-4"><Brand/><a className="text-link" href="#inicio">Voltar ao início ↑</a></div></footer>
