@@ -6,7 +6,8 @@ import React, {useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {gsap} from 'gsap';
 
-import {motion, MotionConfig, useReducedMotion} from 'motion/react';
+import {MotionConfig, useReducedMotion} from 'motion/react';
+import {BackgroundBeams, BentoGrid, Globe, Marquee, ShimmerButton, TextReveal} from './components/landing.jsx';
 import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource-variable/instrument-sans';
@@ -105,7 +106,7 @@ function Hero() {
         <img className="hero-image" src={yogaHero} srcSet={yogaHero + " 1200w, " + yogaStudio + " 1800w"} sizes="76vw" alt="Mulher praticando yoga sobre um tapete, junto à água e à vegetação" width="1200" height="1600" fetchPriority="high"/>
       </picture></div>
     </figure>
-    <div className="hero-atmosphere" aria-hidden="true"/>
+    <BackgroundBeams/>
     <div className="shell hero-content">
       <p className="eyebrow hero-detail">VIVÊNCIAS PARA MULHERES</p>
       <h1 id="hero-title"><span className="line"><span>RESPIRE.</span></span>{' '}
@@ -113,9 +114,9 @@ function Hero() {
         <span className="line accent"><span>Floresça.</span></span></h1>
       <p className="hero-detail hero-subtitle">Um encontro com seu corpo, sua natureza e sua essência.</p>
       <div className="hero-detail">
-        <motion.a className="button" href="#vivencias" whileTap={reduce ? undefined : {scale: .97}} transition={{duration: .16}}>
+        <ShimmerButton href="#vivencias">
           Descubra nossas vivências <span aria-hidden="true">→</span>
-        </motion.a>
+        </ShimmerButton>
       </div>
     </div>
   </section>;
@@ -158,7 +159,7 @@ function Pause() {
       <div className="timer-card">
         <p className="timer" role="timer" aria-label="Tempo restante">{remaining === 60 ? '1:00' : '0:' + String(remaining).padStart(2, '0')}</p>
         <p role="status">{message}</p>
-        <button className="button" type="button" onClick={toggle}>{active ? 'Encerrar pausa' : 'Iniciar pausa'}</button>
+        <ShimmerButton onClick={toggle}>{active ? 'Encerrar pausa' : 'Iniciar pausa'}</ShimmerButton>
       </div>
     </div>
   </section>;
@@ -169,6 +170,7 @@ function App() {
     <a className="skip" href="#conteudo">Ir para o conteúdo</a>
     <main id="conteudo">
       <Hero/>
+      <Marquee items={['Yoga', 'Terapia', 'Meditação', 'Relaxamento', 'Imersões', 'Hospedagem']}/>
       <section className="manifesto" id="sobre" aria-labelledby="about-title">
         <div className="shell split">
           <figure className="manifesto-photo"><img src={balanco} srcSet={balancoCompact + " 850w, " + balanco + " 1200w, " + balancoStudio + " 1800w"} sizes="(max-width: 700px) 90vw, 46vw" width="1200" height="1600" loading="lazy" alt="Balanço de madeira com vista para as montanhas"/></figure>
@@ -176,8 +178,8 @@ function App() {
         </div>
       </section>
       <section className="shell practices" id="vivencias" aria-labelledby="practice-title">
-        <h2 id="practice-title">Encontre a sua <em>prática.</em></h2>
-        <div className="practice-stories">
+        <TextReveal id="practice-title">Encontre a sua <em>prática.</em></TextReveal>
+        <BentoGrid>
           <article className="yoga-story" id="yoga">
             <img src={yogaHero} srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w"} sizes="(max-width: 700px) 90vw, 52vw" width="1200" height="1600" loading="lazy" alt="Mulher praticando yoga à beira da água"/>
             <h3>Yoga</h3><p>Posturas e respiração em uma prática que convida a perceber o corpo em movimento.</p>
@@ -185,7 +187,7 @@ function App() {
           <div className="practice-notes">
             {experiences.map(([id, title, description]) => <article id={id} key={id}><h3>{title}</h3><p>{description}</p></article>)}
           </div>
-        </div>
+        </BentoGrid>
       </section>
       <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
         <figure className="immersions-photo"><img src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
@@ -195,7 +197,7 @@ function App() {
       </section>
       <Pause/>
       <section className="shell contact editorial-contact" id="contato" aria-labelledby="contact-title">
-        <div><h2 id="contact-title">Converse com <em>a Atmanah.</em></h2><p>Acompanhe as novidades e consulte os canais de contato.</p><div className="contact-links"><a className="button" href={linkInBio}>Canais da Atmanah <span aria-hidden="true">↗</span></a><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
+        <div><TextReveal id="contact-title">Converse com <em>a Atmanah.</em></TextReveal><p>Acompanhe as novidades e consulte os canais de contato.</p><div className="contact-links"><ShimmerButton href={linkInBio}><Globe/> Canais da Atmanah <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
         <img src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/>
       </section>
     </main>
