@@ -563,8 +563,7 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   gap: clamp(1rem, 3vw, 2.15rem);
   margin-top: clamp(1.75rem, 4vw, 3.25rem);
 }
-.jurema-gallery li { grid-column: span 7; min-width: 0; }
-.jurema-gallery li:nth-child(4n + 2), .jurema-gallery li:nth-child(4n + 3) { grid-column: span 5; }
+.jurema-gallery li { grid-column: span 4; min-width: 0; }
 .jurema-card { display: block; width: 100%; cursor: zoom-in; text-align: left; }
 .jurema-photo {
   position: relative;
@@ -575,8 +574,7 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   background: #26382d;
 }
 .jurema-photo img { width: 100%; height: 100%; object-fit: cover; }
-.jurema-gallery li:nth-child(2) img { object-position: 50% 62%; }
-.jurema-gallery li:nth-child(3) img { object-position: 50% 58%; }
+.jurema-gallery li:nth-child(2) img { object-position: 50% 58%; }
 .jurema-caption {
   display: block;
   margin-top: .75rem;
@@ -596,6 +594,8 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   .jurema-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jurema-gallery li:nth-child(n) { grid-column: span 1; }
   .jurema-photo { height: auto; aspect-ratio: 4 / 5; }
+  .jurema-gallery li:first-child { grid-column: span 2; }
+  .jurema-gallery li:first-child .jurema-photo { aspect-ratio: 16 / 10; }
 }
 
 /* Barra de progresso de leitura */

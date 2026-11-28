@@ -105,6 +105,12 @@ Regras da logo:
   água, pedras, mata, falésias, a oca e o Canto de Jurema. As fotos do site
   ficam em `fotos/estudio/` (yoga, terapia, meditação, relaxamento, cartas,
   balanço) e `public/fotos/corumbau/`.
+- **Curadoria de locais:** a galeria "O Canto de Jurema" mostra **apenas** o
+  espaço atual em Corumbau (chalé/glamping na mata, piscina de pedra com deck,
+  oca cerimonial). Fotos internas de casa, cozinha ou banheiro do espaço
+  anterior da Gaby na Chapada (feitas para Airbnb) **não** podem ser usadas no
+  site nem nos materiais. Registros de vivências passadas na natureza ficam só
+  na seção "Jornada das Vivências", sem se misturar com a hospedagem atual.
 - Elementos de apoio delicados (folhas, sementes, pétalas, brilhos em traço
   fino), sempre discretos.
 - Textos curtos, acolhedores e em português do Brasil, sem promessas de cura
@@ -186,7 +192,7 @@ aguardando avaliação) · **Pendente** (ainda não produzido).
 
 | Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
-| 01 | Seg | Carrossel de 4 fotos limpas (1080×1350) | Chalé na mata, Piscina de pedra, Oca cerimonial, Banho artesanal | Fotos reais do site (`public/fotos/corumbau/`) | Pendente |
+| 01 | Seg | Carrossel de 3 fotos limpas (1080×1350) | Chalé na mata, Piscina de pedra, Oca cerimonial | Fotos reais do Canto de Jurema (`public/fotos/corumbau/`); sem fotos internas da Chapada | Pendente |
 | 02 | Qua | Card editorial Verde-Floresta (1080×1350) | "Desacelerar não é parar *de viver.*" | Logo com anel dourado de 1px | Aprovado |
 | 03 | Sex | Carrossel 5 slides (1080×1350) | Capa "Quatro portas de entrada *para o corpo.*" + Yoga, Terapia, Meditação, Relaxamento | Capa Marfim com detalhe Verde-Oliva | Aprovado |
 

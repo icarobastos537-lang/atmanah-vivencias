@@ -109,7 +109,6 @@ const journeyScenes = [
 
 const juremaScenes = [
   ['chale-glamping.jpg', 'O chalé', 'Chalés integrados à mata nativa', 'Chalé de madeira cercado de vegetação, com uma rede vermelha na varanda', 858, 582],
-  ['espaco-jurema.jpg', 'O espaço', 'Arquitetura rústica e luz natural', 'Banheiro artesanal com bancada de madeira, plantas e espelho', 597, 806],
   ['chales-internos.jpg', 'A oca', 'Oca cerimonial para práticas e silêncio', 'Interior da oca com fitas coloridas, almofadas e velas acesas', 641, 862],
   ['piscina-pedra-2.jpg', 'A piscina', 'Piscina natural de pedra e deck de madeira', 'Piscina de pedra natural cercada de mata, com deck de madeira e espreguiçadeiras', 1177, 801],
 ].map(([file, title, caption, alt, width, height]) => ({

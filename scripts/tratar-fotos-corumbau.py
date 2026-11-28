@@ -33,9 +33,6 @@ RETOQUES = {
     'chales-internos.jpg': {
         'inpaint': [(27, 829, 19)],
     },
-    'espaco-jurema.jpg': {
-        'aparar': (3, 0, 0, 0),
-    },
     'piscina-pedra-2.jpg': {},
 }
 
