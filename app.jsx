@@ -38,6 +38,15 @@ import relaxamentoStudio from './fotos/estudio/relaxamento-1800.webp';
 import relaxamentoRetina from './fotos/estudio/relaxamento-2400.webp';
 
 const logo = import.meta.env.BASE_URL + 'logo-atmanah.svg';
+const media = file => import.meta.env.BASE_URL + 'media/' + file;
+const heroVideo = media('hero-atmanah.mp4');
+const heroPoster = media('hero-atmanah-poster.webp');
+const practiceGallery = [
+  ['vivencia-cachoeira-01.webp', 'Mulher de roupa branca deitada sobre um tapete de yoga entre pedras e vegetação, com as mãos unidas sobre o peito'],
+  ['vivencia-cachoeira-02.webp', 'Terapeuta de manto laranja cuida de uma mulher deitada sobre uma canga azul, à beira de um lago na mata'],
+  ['vivencia-cachoeira-03.webp', 'Terapeuta de pé segura as mãos de uma mulher deitada sobre as pedras, com uma cachoeira ao fundo'],
+  ['vivencia-cachoeira-04.webp', 'Mulher de calça branca em postura de yoga sobre um tapete, à beira de um lago cercado de mata'],
+];
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
 const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL?.trim();
@@ -349,11 +358,8 @@ function Hero() {
     onLostPointerCapture={event => interaction.current?.reset(event)}>
     <figure className="hero-photo">
       <div className="photo-pan" ref={photo}>
-        <img className="hero-image object-cover" src={relaxamento}
-          srcSet={relaxamento + " 1200w, " + relaxamentoStudio + " 1800w, " + relaxamentoRetina + " 2400w"}
-          sizes="(max-width: 700px) max(100vw, 75svh), (max-width: 900px) 85vw, 80vw"
-          alt="Mulher deitada sobre um tapete de mandala, entre pedras e vegetação"
-          width="1200" height="1600" fetchPriority="high"/>
+        <video className="hero-image object-cover object-center" src={heroVideo} poster={heroPoster}
+          width="720" height="1280" autoPlay muted loop playsInline preload="auto" aria-hidden="true"/>
       </div>
     </figure>
     <div className="hero-veil" aria-hidden="true"/>
@@ -528,6 +534,11 @@ function App() {
             {experiences.map(([id, title, description]) => <article id={id} key={id} data-reveal data-stagger><h3>{title}</h3><p>{description}</p></article>)}
           </div>
         </BentoGrid>
+        <ul className="practice-gallery" aria-label="Momentos das vivências">
+          {practiceGallery.map(([file, alt]) => <li key={file} data-reveal data-stagger>
+            <img className="object-cover" src={media(file)} alt={alt} width="1600" height="2133" loading="lazy" decoding="async"/>
+          </li>)}
+        </ul>
       </section>
       <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes} whatsappHref={whatsappHref}/>
       <Pause/>
