@@ -1,0 +1,103 @@
+/* Perspective gallery — ritmo contemplativo da Atmanah (CLAUDE.md) */
+.pgallery {
+  --card-w: clamp(13.5rem, 30vw, 22rem);
+  --step: clamp(8.5rem, 19vw, 15rem);
+  --depth: 120px;
+  --tilt: 12deg;
+  --ease: cubic-bezier(.33, 0, .15, 1);
+  color: var(--forest);
+}
+.pgallery-forest { color: var(--ivory); }
+
+.pgallery-stage {
+  position: relative;
+  height: calc(var(--card-w) * 4 / 3 + 2.5rem);
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+  overflow: hidden;
+  touch-action: pan-y;
+  outline: none;
+  border-radius: .5rem;
+}
+.pgallery-stage:focus-visible { box-shadow: 0 0 0 2px var(--olive); }
+.pgallery-forest .pgallery-stage:focus-visible { box-shadow: 0 0 0 2px #e5c896; }
+
+.pgallery-card {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  width: var(--card-w);
+  aspect-ratio: 3 / 4;
+  margin-left: calc(var(--card-w) / -2);
+  padding: 0;
+  border: 0;
+  border-radius: .6rem;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--sage);
+  box-shadow: 0 30px 50px -36px #123c2d99;
+  transform:
+    translate3d(calc(var(--offset) * var(--step)), 0, calc(var(--distance) * var(--depth) * -1))
+    rotateY(clamp(calc(var(--tilt) * -2), calc(var(--offset) * var(--tilt) * -1), calc(var(--tilt) * 2)));
+  opacity: clamp(0, calc(1 - var(--distance) * .24), 1);
+  filter: saturate(calc(1 - var(--distance) * .12));
+  transition:
+    transform 1.6s var(--ease),
+    opacity 1.4s var(--ease),
+    filter 1.4s var(--ease);
+}
+.pgallery-card[data-hidden] { opacity: 0; pointer-events: none; }
+.pgallery-card[aria-current="true"] { cursor: default; box-shadow: 0 40px 60px -34px #123c2db3; }
+.pgallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
+
+.pgallery-footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  text-align: center;
+}
+.pgallery-nav {
+  width: 48px; height: 48px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 500 1.1rem/1 var(--sans);
+  cursor: pointer;
+  transition: background-color .6s ease, opacity .6s ease;
+}
+.pgallery-nav:hover:not(:disabled) { background: #56613d1a; }
+.pgallery-forest .pgallery-nav:hover:not(:disabled) { background: #e5c89622; }
+.pgallery-nav:disabled { opacity: .3; cursor: default; }
+.pgallery-nav:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+.pgallery-forest .pgallery-nav:focus-visible { outline-color: #e5c896; }
+
+.pgallery-count { font: 700 .68rem/1 var(--sans); letter-spacing: .16em; color: var(--olive); }
+.pgallery-forest .pgallery-count { color: #e5c896; }
+.pgallery-title { margin-top: .45rem; font: 500 clamp(1.5rem, 2.6vw, 2rem)/1.05 var(--serif); letter-spacing: -.02em; }
+.pgallery-text { margin-top: .35rem; font-size: .9rem; opacity: .8; }
+
+@media (max-width: 767px) {
+  .pgallery { --card-w: min(64vw, 17rem); --step: 30vw; --depth: 90px; --tilt: 9deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgallery-card, .pgallery-nav { transition: none; }
+}
+
+/* Página /teste-galeria */
+.tg-header { background: #103327; color: #fcf7e8; }
+.tg-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+.tg-bar .brand img { width: 44px; height: 44px; border-radius: 50%; outline: 1px solid #d8c79b; outline-offset: 3px; }
+.tg-bar .text-link { margin-top: 0; color: #e5c896; }
+.tg-intro { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 2.5rem); }
+.tg-intro h1 { margin: .9rem 0 1rem; font: 500 clamp(2.8rem, 7vw, 5rem)/.95 var(--serif); letter-spacing: -.04em; }
+.tg-intro h1 em, .tg-block h2 em { font-style: italic; color: var(--olive); }
+.tg-intro p:last-child { max-width: 52ch; }
+.tg-block { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.tg-block h2 { margin: .7rem 0 .5rem; font-size: clamp(2.3rem, 5vw, 3.6rem); }
+.tg-note { max-width: 56ch; margin-bottom: clamp(1rem, 3vw, 2rem); font-size: .92rem; font-style: italic; opacity: .85; }
+.tg-forest { background: var(--forest); color: var(--ivory); }
+.tg-forest .eyebrow, .tg-forest h2 em { color: #e5c896; }
