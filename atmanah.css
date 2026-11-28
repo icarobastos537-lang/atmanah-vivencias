@@ -83,7 +83,7 @@ footer .text-link { margin-top: 0; }
 .manifesto-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 66%; }
 .practice-stories { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; margin-top: clamp(1.75rem, 5vw, 4rem); }
 .yoga-story { scroll-margin-top: 1rem; }
-.yoga-story img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: center 70%; border-radius: .3rem; margin-bottom: 1.15rem; }
+.yoga-story img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: center 38%; border-radius: .3rem; margin-bottom: 1.15rem; }
 .practice-stories p { max-width: 43ch; margin-top: .45rem; color: #415248; }
 .practice-notes article { padding-block: clamp(1.15rem, 2.5vw, 2rem); border-top: 1px solid var(--line); }
 .practice-notes article:last-child { border-bottom: 1px solid var(--line); }
@@ -101,11 +101,11 @@ footer .text-link { margin-top: 0; }
 }
 
 /* Crop each portrait around the subject at its rendered aspect ratio. */
-.yoga-story img { aspect-ratio: 5 / 4; object-position: center 89%; }
+.yoga-story img { aspect-ratio: 5 / 4; object-position: center 38%; }
 .editorial-contact img { object-position: center 65%; }
 @media (max-width: 700px) {
   .manifesto-photo img { aspect-ratio: 5 / 6; object-position: 50% 70%; }
-  .yoga-story img { aspect-ratio: 6 / 5; object-position: center 90%; }
+  .yoga-story img { aspect-ratio: 6 / 5; object-position: center 38%; }
 }
 
 .editorial-contact img { aspect-ratio: 6 / 5; object-position: center 70%; }
@@ -668,6 +668,11 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
 .past-journeys-head .eyebrow { margin-bottom: .75rem; }
 .past-journeys-head h3 em { font-style: italic; color: var(--olive); }
 .past-journeys-head p:last-child { margin-top: .9rem; max-width: 52ch; }
-.practice-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
+.practice-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
 .practice-gallery img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: .35rem; background: var(--sage); }
 @media (max-width: 700px) { .practice-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Fotos reais nas portas Terapia, Meditação e Relaxamento */
+.practice-notes article { display: grid; grid-template-columns: clamp(5.5rem, 9vw, 8rem) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); align-items: center; }
+.practice-thumb { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: .4rem; background: var(--sage); }
+.practice-notes article:nth-child(1) .practice-thumb { object-position: center 70%; }

@@ -48,6 +48,8 @@ const practiceGallery = [
   ['vivencia-cachoeira-04.webp', 'Mulher de calça branca em postura de yoga sobre um tapete, à beira de um lago cercado de mata'],
   ['vivencia-cachoeira-postura-01.webp', 'Mulher de roupa branca em postura de yoga com um braço erguido, sobre um tapete à beira de um lago na mata'],
   ['vivencia-cachoeira-postura-02.webp', 'Mulher de roupa branca em postura de yoga com o tronco inclinado à frente, sobre um tapete à beira de um lago'],
+  ['vivencia-cachoeira-postura-03.webp', 'Mulher de roupa branca em postura do cachorro olhando para baixo, sobre um tapete diante do lago'],
+  ['vivencia-cachoeira-roda-terapia.webp', 'Terapeuta cuida de uma mulher deitada sobre uma canga azul enquanto outras duas participantes acompanham ao fundo, perto da cachoeira'],
 ];
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
@@ -120,9 +122,12 @@ const juremaScenes = [
 }));
 
 const experiences = [
-  ['terapia', 'Terapia', 'Um espaço de escuta para olhar com atenção para o que você está vivendo.'],
-  ['meditacao', 'Meditação', 'Práticas guiadas para observar pensamentos e sensações e voltar ao momento presente.'],
-  ['relaxamento', 'Relaxamento', 'Uma pausa guiada para desacelerar e perceber as sensações do corpo em repouso.'],
+  ['terapia', 'Terapia', 'Um espaço de escuta para olhar com atenção para o que você está vivendo.',
+    'porta-terapia.webp', 'Terapeuta de manto laranja com as mãos sobre o abdômen de uma mulher deitada à beira do lago, com outra participante ao fundo'],
+  ['meditacao', 'Meditação', 'Práticas guiadas para observar pensamentos e sensações e voltar ao momento presente.',
+    'porta-meditacao.webp', 'Mulher de roupa branca sentada sobre o tapete, em torção suave, olhando para a cachoeira'],
+  ['relaxamento', 'Relaxamento', 'Uma pausa guiada para desacelerar e perceber as sensações do corpo em repouso.',
+    'porta-relaxamento.webp', 'Mulher de roupa branca em postura da criança sobre o tapete, entre pedras, à beira do lago'],
 ];
 
 // Revela cada [data-reveal] uma única vez ao entrar na tela; o CSS cuida da
@@ -530,11 +535,14 @@ function App() {
         <h2 id="practice-title" data-reveal>Encontre a sua <em>prática.</em></h2>
         <BentoGrid>
           <article className="yoga-story" id="yoga" data-reveal data-stagger>
-            <img className="object-cover" src={yogaHero} srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 52vw" width="1200" height="1600" loading="lazy" alt="Mulher praticando yoga à beira da água"/>
+            <img className="object-cover" src={media('porta-yoga.webp')} width="1600" height="2133" loading="lazy" decoding="async" alt="Mulher de roupa branca em postura de yoga com o braço erguido, sorrindo, à beira do lago na mata"/>
             <h3>Yoga</h3><p>Posturas e respiração em uma prática que convida a perceber o corpo em movimento.</p>
           </article>
           <div className="practice-notes">
-            {experiences.map(([id, title, description]) => <article id={id} key={id} data-reveal data-stagger><h3>{title}</h3><p>{description}</p></article>)}
+            {experiences.map(([id, title, description, photo, alt]) => <article id={id} key={id} data-reveal data-stagger>
+              <img className="practice-thumb object-cover" src={media(photo)} alt={alt} width="1600" height="2133" loading="lazy" decoding="async"/>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </article>)}
           </div>
         </BentoGrid>
         <div className="past-journeys" aria-labelledby="past-journeys-title">
