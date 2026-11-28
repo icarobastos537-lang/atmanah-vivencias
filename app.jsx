@@ -121,14 +121,6 @@ const journeyScenes = [
   srcSet: sources.map((src, index) => src + ' ' + [850, 1200, 1800, 2400][index] + 'w').join(', '),
 }));
 
-// Somente o espaço atual: O Canto de Jurema, Corumbau (BA). Nada da Chapada aqui.
-const juremaScenes = [
-  ['corumbau-falesias.webp', 'Corumbau', 'Falésias, recifes e praias semidesertas', 'Vista aérea das falésias e da praia de Corumbau, com coqueiros e recifes na maré baixa'],
-  ['corumbau-chale-glamping.webp', 'O chalé', 'Chalés integrados à mata nativa', 'Chalé de madeira cercado de vegetação, com uma rede vermelha na varanda'],
-  ['corumbau-oca-meditacao.webp', 'A oca', 'Oca cerimonial para práticas e silêncio', 'Mulher sentada em meditação dentro da oca, sob fitas coloridas e sobre tapetes listrados'],
-  ['corumbau-piscina-pedra-deck.webp', 'A piscina', 'Piscina natural de pedra e deck de madeira', 'Piscina de pedra natural cercada de mata, com deck de madeira e espreguiçadeiras'],
-  ['corumbau-piscina-pedra-leitura.webp', 'O descanso', 'Leitura e descanso à beira da piscina', 'Mão segurando um livro aberto numa poltrona de vime, diante da piscina de pedra'],
-].map(([file, title, caption, alt]) => ({src: media(file), title, caption, alt}));
 
 const experiences = [
   ['terapia', 'Terapia', 'Um espaço de escuta para olhar com atenção para o que você está vivendo.',
@@ -409,7 +401,7 @@ function Hero() {
         <span className="hero-magnet" ref={magnet}>
           <a className="button hero-primary" href="#contato">Consultar agenda de vivências <span aria-hidden="true">→</span></a>
         </span>
-        <a className="hero-secondary" href="#jornada">Conhecer as vivências <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M8 2.5v10m-4-4 4 4 4-4"/></svg></a>
+        <a className="hero-secondary" href="#sobre">Conhecer as vivências <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M8 2.5v10m-4-4 4 4 4-4"/></svg></a>
       </div>
     </div>
   </section>;
@@ -489,20 +481,6 @@ function RetreatFormats() {
       </ul>
       <p className="retreat-note" data-reveal>Os formatos se referem às vivências. A hospedagem não está incluída e é contratada separadamente, com O Canto de Jurema.</p>
 
-      <section className="arrival-guide" id="chegar" aria-labelledby="arrival-title">
-        <div data-reveal data-stagger>
-          <h2 id="arrival-title">Como chegar <em>· Corumbau, BA</em></h2>
-          <p>As vivências acontecem no Canto de Jurema, na região da Reserva Extrativista Marinha do Corumbau, no extremo sul da Bahia.</p>
-        </div>
-        <dl className="arrival-routes">
-          <div data-reveal><dt>Via Caraíva</dt><dd>Siga de buggy até o Rio Corumbau. A travessia leva à Ponta do Corumbau. Combine o trecho final até a pousada com antecedência.</dd></div>
-          <div data-reveal><dt>De avião</dt><dd>Os acessos são pelos aeroportos de Porto Seguro (cerca de 220 km) e Teixeira de Freitas (cerca de 140 km). O restante da viagem é de carro ou transfer.</dd></div>
-          <div data-reveal><dt>De carro</dt><dd>Siga por Itamaraju em direção a Prado. No povoado de Guarani, entre na estrada de terra para Corumbau.</dd></div>
-        </dl>
-        {whatsappHref
-          ? <a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
-          : <a className="text-link" href="#contato">Consultar orientações de chegada <span aria-hidden="true">↘</span></a>}
-      </section>
 
       <div className="retreat-faq" aria-labelledby="faq-title">
         <h2 id="faq-title" data-reveal>Perguntas <em>essenciais.</em></h2>
@@ -537,25 +515,12 @@ function App() {
               alt="Duas mulheres se apoiam pelas mãos junto a uma cachoeira"/>
           </figure>
           <div className="manifesto-copy" data-reveal data-stagger>
-            <p className="eyebrow">SOBRE A ATMANAH</p>
+            <p className="eyebrow">SOBRE A ATMANAH · CONDUÇÃO GABY NUNES</p>
             <h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2>
-            <p>A Atmanah nasceu de encontros matinais no Rio de Janeiro. Na Chapada dos Veadeiros, o trabalho ganhou a forma de uma hospedagem terapêutica. Hoje, os encontros acontecem em Corumbau, na Bahia, no Canto de Jurema, pousada e glamping que recebe as vivências.</p>
-            <p>Com uma rede de terapeutas convidados, reunimos massoterapia integrada ao Reiki, ThetaHealing, Constelação Familiar, dança circular e terapia com cristais. São práticas de cuidado com o corpo, a mente e as emoções, conduzidas sem dogmas religiosos.</p>
-            <a className="text-link" href="#jornada">Conheça as vivências <span aria-hidden="true">↘</span></a>
+            <p>A Atmanah Vivências é idealizada e conduzida por Gaby Nunes. Nasceu de encontros matinais no Rio de Janeiro, ganhou forma na Chapada dos Veadeiros e hoje realiza seus encontros em Corumbau, no extremo sul da Bahia.</p>
+            <p>Com a condução da Gaby e uma rede de terapeutas convidados, reunimos massoterapia integrada ao Reiki, ThetaHealing, Constelação Familiar, dança circular e terapia com cristais. São práticas de cuidado com o corpo, a mente e as emoções, conduzidas sem dogmas religiosos.</p>
+            <a className="text-link" href="#vivencias">Conheça as práticas <span aria-hidden="true">↘</span></a>
           </div>
-        </div>
-      </section>
-      <section className="jurema" id="imersoes" aria-labelledby="immersions-title">
-        <div className="shell">
-          <div className="jurema-intro" data-reveal data-stagger>
-            <p className="eyebrow">O ESPAÇO ANFITRIÃO</p>
-            <h2 id="immersions-title">O Canto de Jurema <em>· Corumbau, BA</em></h2>
-            <p>A pousada e glamping recebe os encontros da Atmanah em Corumbau. Os chalés de barro, a piscina de pedra natural e a oca dedicada às práticas deixam espaço para o descanso entre os encontros.</p>
-            <p className="jurema-note">A hospedagem é contratada separadamente, diretamente com O Canto de Jurema. Pacotes que unem vivência e estadia ainda estão em definição.</p>
-            <p className="jurema-rating">Hospitalidade reconhecida <span aria-hidden="true">·</span> <span>5.0 Google</span> <span aria-hidden="true">·</span> <span>4.97 Airbnb</span> <span aria-hidden="true">·</span> <span>10 Booking</span></p>
-          </div>
-          <PerspectiveGallery items={juremaScenes} label="Fotos do Canto de Jurema" tone="forest"/>
-          <a className="text-link jurema-arrival" href="#chegar">Como chegar <span aria-hidden="true">↓</span></a>
         </div>
       </section>
       <section className="shell practices" id="vivencias" aria-labelledby="practice-title">
@@ -572,11 +537,13 @@ function App() {
             </article>)}
           </div>
         </BentoGrid>
-        <div className="past-journeys" aria-labelledby="past-journeys-title">
+      </section>
+      <section className="journeys-showcase" id="memorias" aria-labelledby="past-journeys-title">
+        <div className="shell">
           <div className="past-journeys-head" data-reveal data-stagger>
             <p className="eyebrow">MEMÓRIAS DA ATMANAH</p>
-            <h3 id="past-journeys-title">Jornadas & vivências <em>anteriores.</em></h3>
-            <p>Registros de práticas na natureza em jornadas passadas, antes da nossa base em Corumbau.</p>
+            <h2 id="past-journeys-title">Jornadas &amp; vivências <em>anteriores.</em></h2>
+            <p>Mulheres praticando, se cuidando e se reconectando em jornadas conduzidas pela Atmanah na natureza.</p>
           </div>
           <PerspectiveGallery items={practiceItems} label="Fotos de vivências anteriores na natureza"/>
         </div>
@@ -584,15 +551,45 @@ function App() {
       <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes} whatsappHref={whatsappHref}/>
       <Pause/>
       <RetreatFormats/>
+      <section className="cenario" id="cenario" aria-labelledby="cenario-title">
+        <div className="shell">
+          <div className="cenario-grid">
+            <div data-reveal data-stagger>
+              <p className="eyebrow">ONDE OS ENCONTROS ACONTECEM</p>
+              <h2 id="cenario-title">O Cenário <em>· Corumbau, Bahia</em></h2>
+              <p>Corumbau, no extremo sul da Bahia, é o cenário natural onde a Atmanah realiza suas práticas e encontros: falésias, rios, mata e praias semidesertas na região da Reserva Extrativista Marinha do Corumbau.</p>
+              <p className="cenario-note">Os encontros são recebidos pelo Canto de Jurema, espaço anfitrião em Corumbau. A estadia é opcional e tratada diretamente com eles.</p>
+            </div>
+            <figure className="cenario-photo" data-reveal>
+              <img className="object-cover" src={media('corumbau-falesias.webp')} width="1600" height="900" loading="lazy" decoding="async"
+                alt="Vista aérea das falésias e da praia de Corumbau, com coqueiros e recifes na maré baixa"/>
+            </figure>
+          </div>
+          <section className="arrival-guide" id="chegar" aria-labelledby="arrival-title">
+            <div data-reveal data-stagger>
+              <h3 id="arrival-title">Como <em>chegar</em></h3>
+              <p>Corumbau fica no extremo sul da Bahia, entre Caraíva e Cumuruxatiba. Combine o trajeto com antecedência.</p>
+            </div>
+            <dl className="arrival-routes">
+              <div data-reveal><dt>Via Caraíva</dt><dd>Siga de buggy até o Rio Corumbau. A travessia leva à Ponta do Corumbau. Combine o trecho final até a pousada com antecedência.</dd></div>
+              <div data-reveal><dt>De avião</dt><dd>Os acessos são pelos aeroportos de Porto Seguro (cerca de 220 km) e Teixeira de Freitas (cerca de 140 km). O restante da viagem é de carro ou transfer.</dd></div>
+              <div data-reveal><dt>De carro</dt><dd>Siga por Itamaraju em direção a Prado. No povoado de Guarani, entre na estrada de terra para Corumbau.</dd></div>
+            </dl>
+            {whatsappHref
+              ? <a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
+              : <a className="text-link" href="#contato">Consultar orientações de chegada <span aria-hidden="true">↘</span></a>}
+          </section>
+        </div>
+      </section>
       <section className="shell contact editorial-contact" data-reveal id="contato" tabIndex={-1} aria-labelledby="contact-title">
         <div data-reveal data-stagger>
           <h2 id="contact-title">Converse com <em>a Atmanah.</em></h2>
-          <p>Vivências e hospedagem são combinadas em canais separados.</p>
+          <p>Agende sua vivência ou atendimento diretamente com a Atmanah.</p>
           <div className="contact-blocks">
             <article className="contact-block contact-block-main" aria-labelledby="contact-vivencias-title">
               <p className="eyebrow">ATMANAH VIVÊNCIAS</p>
               <h3 id="contact-vivencias-title">Vivências &amp; <em>atendimentos</em></h3>
-              <p>Yoga, Terapia, Meditação e Relaxamento conduzidos por Gaby Nunes, e as vivências em Corumbau, BA.</p>
+              <p>Yoga, Terapia, Meditação e Relaxamento conduzidos por Gaby Nunes, em atendimentos e nas vivências em Corumbau, BA.</p>
               <ShimmerButton href={whatsappHref ?? linkInBio}><Globe/> Consultar agenda de vivências e atendimentos <span aria-hidden="true">↗</span></ShimmerButton>
               <ul className="contact-channels" aria-label="Canais da Atmanah">
                 {whatsappHref && <li><a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp da Atmanah <span aria-hidden="true">↗</span></a></li>}
@@ -601,18 +598,7 @@ function App() {
                 <li><a className="text-link" href={linkInBio} aria-label="Canais da Atmanah">Todos os canais <span aria-hidden="true">↗</span></a></li>
               </ul>
             </article>
-            <article className="contact-block contact-block-stay" aria-labelledby="contact-stay-title" data-no-lead>
-              <p className="eyebrow">HOSPEDAGEM · CORUMBAU, BA</p>
-              <h3 id="contact-stay-title">O Canto de <em>Jurema</em></h3>
-              <p>Espaço anfitrião onde os encontros acontecem. A hospedagem é contratada separadamente: consulte estadia, datas e valores diretamente com O Canto de Jurema.</p>
-              <p className="contact-stay-note">Pacotes integrados (vivência + estadia) ainda estão em definição.</p>
-              <a className="button contact-stay-button" href={jurema.whatsapp} target="_blank" rel="noopener noreferrer">Consultar hospedagem no WhatsApp do Canto de Jurema <span aria-hidden="true">↗</span></a>
-              <ul className="contact-channels" aria-label="Contatos do Canto de Jurema">
-                <li><a className="text-link" href={jurema.site} target="_blank" rel="noopener noreferrer">cantodejurema.com.br <span aria-hidden="true">↗</span></a></li>
-                <li><a className="text-link" href={jurema.instagram} target="_blank" rel="noopener noreferrer">@cantodejuremacorumbau <span aria-hidden="true">↗</span></a></li>
-                <li><a className="text-link" href="#chegar">Como chegar <span aria-hidden="true">↑</span></a></li>
-              </ul>
-            </article>
+            <p className="contact-stay-mini">Hospedagem em Corumbau (opcional): tratada diretamente com o espaço anfitrião, <a href={jurema.site} target="_blank" rel="noopener noreferrer">O Canto de Jurema</a>.</p>
           </div>
         </div>
         <figure className="contact-photo" data-parallax><img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/></figure>

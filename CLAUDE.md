@@ -111,12 +111,18 @@ Regras da logo:
   água, pedras, mata, falésias, a oca e o Canto de Jurema. As fotos do site
   ficam em `fotos/estudio/` (yoga, terapia, meditação, relaxamento, cartas,
   balanço) e `public/fotos/corumbau/`.
-- **Curadoria de locais:** a galeria "O Canto de Jurema" mostra **apenas** o
-  espaço atual em Corumbau (chalé/glamping na mata, piscina de pedra com deck,
-  oca cerimonial). Fotos internas de casa, cozinha ou banheiro do espaço
-  anterior da Gaby na Chapada (feitas para Airbnb) **não** podem ser usadas no
-  site nem nos materiais. Registros de vivências passadas na natureza ficam só
-  na seção "Jornada das Vivências", sem se misturar com a hospedagem atual.
+- **Hierarquia do site:** a protagonista é a **Atmanah Vivências e a condução
+  da Gaby Nunes**. Ordem da home: Hero → proposta da Atmanah/Gaby → Quatro
+  Portas (fotos reais das práticas) → "Jornadas & vivências anteriores"
+  (galeria em perspectiva, vitrine principal) → Jornada → Pausa → Formatos →
+  "O Cenário · Corumbau, Bahia" → Contato.
+- **Curadoria de locais:** Corumbau aparece **só como cenário**, num bloco
+  compacto com no máximo 2 fotos amplas de natureza. Nada de vitrine de
+  hotelaria (chalés, quartos, banheiro, piscina, café) no site. O Canto de
+  Jurema é citado apenas como espaço anfitrião, com nota discreta de que a
+  estadia é opcional e tratada diretamente com eles. Fotos internas do
+  espaço anterior da Gaby na Chapada (feitas para Airbnb) **não** podem ser
+  usadas no site nem nos materiais.
 - Elementos de apoio delicados (folhas, sementes, pétalas, brilhos em traço
   fino), sempre discretos.
 - Textos curtos, acolhedores e em português do Brasil, sem promessas de cura
