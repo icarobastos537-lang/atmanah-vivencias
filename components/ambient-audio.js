@@ -2,54 +2,21 @@ const FADE_SECONDS = 1.5;
 const VOLUME = .25;
 
 function addSoundscape(context, output) {
-  const chord = context.createGain();
-  const breath = context.createOscillator();
-  const breathDepth = context.createGain();
-  chord.gain.value = .76;
-  breath.frequency.value = .086;
-  breathDepth.gain.value = .15;
-  breath.connect(breathDepth).connect(chord.gain);
-  chord.connect(output);
-  breath.start();
+  const lowPass = context.createBiquadFilter();
+  lowPass.type = 'lowpass';
+  lowPass.frequency.value = 400;
+  lowPass.Q.value = 0;
+  lowPass.connect(output);
 
-  // Open fifths and quiet, slightly inharmonic overtones evoke a resonating bowl.
-  for (const [frequency, level, detune] of [
-    [110, .23, 0], [164.81, .13, -2], [220, .085, 2],
-    [261.63, .045, 0], [302.5, .029, -3], [441.3, .018, 3], [658.1, .009, -2],
-  ]) {
+  for (const [frequency, level] of [[174, .085], [216, .052], [324, .029]]) {
     const tone = context.createOscillator();
     const gain = context.createGain();
+    tone.type = 'sine';
     tone.frequency.value = frequency;
-    tone.detune.value = detune;
     gain.gain.value = level;
-    tone.connect(gain).connect(chord);
+    tone.connect(gain).connect(lowPass);
     tone.start();
   }
-
-  const buffer = context.createBuffer(1, context.sampleRate * 5, context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
-
-  const breeze = context.createBufferSource();
-  const highPass = context.createBiquadFilter();
-  const lowPass = context.createBiquadFilter();
-  const breezeLevel = context.createGain();
-  const gust = context.createOscillator();
-  const gustDepth = context.createGain();
-  breeze.buffer = buffer;
-  breeze.loop = true;
-  highPass.type = 'highpass';
-  highPass.frequency.value = 260;
-  lowPass.type = 'lowpass';
-  lowPass.frequency.value = 1050;
-  highPass.Q.value = lowPass.Q.value = .55;
-  breezeLevel.gain.value = .085;
-  gust.frequency.value = .127;
-  gustDepth.gain.value = .024;
-  gust.connect(gustDepth).connect(breezeLevel.gain);
-  breeze.connect(highPass).connect(lowPass).connect(breezeLevel).connect(output);
-  gust.start();
-  breeze.start();
 }
 
 export function createAmbientAudio() {
