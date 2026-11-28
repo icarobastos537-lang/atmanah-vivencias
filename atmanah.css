@@ -712,3 +712,13 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
 .contact-stay-mini a { text-decoration: underline; text-underline-offset: .25em; }
 @media (max-width: 760px) { .cenario-grid { grid-template-columns: minmax(0, 1fr); } }
 .cenario .arrival-guide h3 em { display: inline; margin-top: 0; font-size: 1em; }
+
+/* Legendas editoriais (título · frase) */
+.practice-caption { margin-top: .55rem; font: italic 500 1.05rem/1.4 var(--serif); color: #2f4a3c; max-width: 44ch; }
+.practice-caption span, .cenario-photo figcaption span { font: 650 .66rem/1 var(--sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); }
+.yoga-story .practice-caption { margin: -.35rem 0 .9rem; }
+.cenario-photos { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(.75rem, 1.6vw, 1.15rem); align-items: start; }
+.cenario-photo figcaption { margin-top: .65rem; font: italic 500 1rem/1.4 var(--serif); color: #2f4a3c; }
+.cenario-photo img { aspect-ratio: 3 / 2; }
+.cenario-photo-wide img { aspect-ratio: 16 / 10; }
+@media (max-width: 760px) { .cenario-photos { grid-template-columns: minmax(0, 1fr); } }

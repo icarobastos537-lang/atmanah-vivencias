@@ -80,7 +80,7 @@
 .pgallery-count { font: 700 .68rem/1 var(--sans); letter-spacing: .16em; color: var(--olive); }
 .pgallery-forest .pgallery-count { color: #e5c896; }
 .pgallery-title { margin-top: .45rem; font: 500 clamp(1.5rem, 2.6vw, 2rem)/1.05 var(--serif); letter-spacing: -.02em; }
-.pgallery-text { margin-top: .35rem; font-size: .9rem; opacity: .8; }
+.pgallery-text { margin: .4rem auto 0; max-width: 34ch; font: italic 500 1.05rem/1.4 var(--serif); opacity: .9; }
 
 @media (max-width: 767px) {
   .pgallery { --card-w: min(64vw, 17rem); --step: 30vw; --depth: 90px; --tilt: 9deg; }

@@ -43,17 +43,26 @@ const logo = import.meta.env.BASE_URL + 'logo-atmanah.svg';
 const media = file => import.meta.env.BASE_URL + 'media/' + file;
 const heroVideo = media('hero-atmanah.mp4');
 const heroPoster = media('hero-atmanah-poster.webp');
+// Legendas editoriais: título · frase (CLAUDE.md). Ordem pensada como sequência de leitura.
 const practiceGallery = [
-  ['vivencia-cachoeira-01.webp', 'Relaxamento', 'Mulher de roupa branca deitada sobre um tapete de yoga entre pedras e vegetação, com as mãos unidas sobre o peito'],
-  ['vivencia-cachoeira-02.webp', 'Cuidado terapêutico', 'Terapeuta de manto laranja cuida de uma mulher deitada sobre uma canga azul, à beira de um lago na mata'],
-  ['vivencia-cachoeira-03.webp', 'Escuta e apoio', 'Terapeuta de pé segura as mãos de uma mulher deitada sobre as pedras, com uma cachoeira ao fundo'],
-  ['vivencia-cachoeira-04.webp', 'Yoga à beira d’água', 'Mulher de calça branca em postura de yoga sobre um tapete, à beira de um lago cercado de mata'],
-  ['vivencia-cachoeira-postura-01.webp', 'Postura e respiração', 'Mulher de roupa branca em postura de yoga com um braço erguido, sobre um tapete à beira de um lago na mata'],
-  ['vivencia-cachoeira-postura-02.webp', 'Movimento consciente', 'Mulher de roupa branca em postura de yoga com o tronco inclinado à frente, sobre um tapete à beira de um lago'],
-  ['vivencia-cachoeira-postura-03.webp', 'Alongar e soltar', 'Mulher de roupa branca em postura do cachorro olhando para baixo, sobre um tapete diante do lago'],
-  ['vivencia-cachoeira-roda-terapia.webp', 'Roda de cuidado', 'Terapeuta cuida de uma mulher deitada sobre uma canga azul enquanto outras duas participantes acompanham ao fundo, perto da cachoeira'],
+  ['vivencia-cachoeira-postura-01.webp', 'Despertar do corpo à beira d’água', 'Prática de yoga e mobilidade na natureza.',
+    'Prática de yoga à beira do lago: postura com um braço erguido em direção à copa das árvores'],
+  ['vivencia-cachoeira-02.webp', 'Toque que acolhe', 'Massagem terapêutica e liberação de tensões ao ar livre.',
+    'Terapeuta de manto laranja faz massagem em uma mulher deitada sobre uma canga azul, à beira do lago'],
+  ['vivencia-cachoeira-postura-02.webp', 'Respiração e alinhamento', 'Cada gesto conduzido no tempo singular de cada corpo.',
+    'Postura de yoga com o tronco inclinado à frente, sobre o tapete, diante do lago e da mata'],
+  ['vivencia-cachoeira-04.webp', 'Equilíbrio entre força e leveza', 'Posturas em conexão direta com a terra.',
+    'Postura de yoga com uma perna estendida para o alto, apoiada no tapete à beira do lago'],
+  ['vivencia-cachoeira-03.webp', 'Escuta sensível', 'Condução individualizada durante as imersões da Atmanah.',
+    'Terapeuta de pé segura as mãos de uma mulher deitada sobre as pedras, com a cachoeira ao fundo'],
+  ['vivencia-cachoeira-01.webp', 'Pausa e entrega', 'O descanso profundo como parte essencial do cuidado.',
+    'Mulher deitada sobre o tapete entre pedras e vegetação, de olhos fechados e mãos unidas sobre o peito'],
+  ['vivencia-cachoeira-roda-terapia.webp', 'Presença compartilhada', 'Encontros que transformam o ritmo cotidiano.',
+    'Terapeuta cuida de uma mulher deitada enquanto outras duas participantes acompanham ao fundo, perto da cachoeira'],
+  ['vivencia-cachoeira-postura-03.webp', 'Natureza como templo', 'Memórias de jornadas guiadas por Gaby Nunes.',
+    'Postura do cachorro olhando para baixo sobre o tapete, diante do lago cercado de mata'],
 ];
-const practiceItems = practiceGallery.map(([file, title, alt]) => ({src: media(file), title, alt}));
+const practiceItems = practiceGallery.map(([file, title, caption, alt]) => ({src: media(file), title, caption, alt}));
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
 const email = 'atmanahorg@gmail.com';
@@ -124,11 +133,14 @@ const journeyScenes = [
 
 const experiences = [
   ['terapia', 'Terapia', 'Um espaço de escuta para olhar com atenção para o que você está vivendo.',
-    'porta-terapia.webp', 'Terapeuta de manto laranja com as mãos sobre o abdômen de uma mulher deitada à beira do lago, com outra participante ao fundo'],
+    'porta-terapia.webp', 'Terapeuta com as mãos sobre o abdômen de uma mulher deitada à beira do lago, com outra participante ao fundo',
+    'Escuta e cuidado', 'Toque terapêutico e liberação corporal guiados por Gaby Nunes.'],
   ['meditacao', 'Meditação', 'Práticas guiadas para observar pensamentos e sensações e voltar ao momento presente.',
-    'porta-meditacao.webp', 'Mulher de roupa branca sentada sobre o tapete, em torção suave, olhando para a cachoeira'],
+    'porta-meditacao.webp', 'Mulher sentada sobre o tapete em torção suave, olhando para a cachoeira',
+    'Silêncio ativo', 'Pausas guiadas para aquietar o ritmo mental na natureza.'],
   ['relaxamento', 'Relaxamento', 'Uma pausa guiada para desacelerar e perceber as sensações do corpo em repouso.',
-    'porta-relaxamento.webp', 'Mulher de roupa branca em postura da criança sobre o tapete, entre pedras, à beira do lago'],
+    'porta-relaxamento.webp', 'Mulher em postura da criança sobre o tapete, entre pedras, à beira do lago',
+    'Entrega profunda', 'Soltura muscular e restauração ao som da água e da mata.'],
 ];
 
 // Revela cada [data-reveal] uma única vez ao entrar na tela; o CSS cuida da
@@ -527,13 +539,14 @@ function App() {
         <h2 id="practice-title" data-reveal>Encontre a sua <em>prática.</em></h2>
         <BentoGrid>
           <article className="yoga-story" id="yoga" data-reveal data-stagger>
-            <img className="object-cover" src={media('porta-yoga.webp')} width="1600" height="2133" loading="lazy" decoding="async" alt="Mulher de roupa branca em postura de yoga com o braço erguido, sorrindo, à beira do lago na mata"/>
+            <img className="object-cover" src={media('porta-yoga.webp')} width="1600" height="2133" loading="lazy" decoding="async" alt="Prática de yoga à beira do lago: postura lateral com o braço erguido e um sorriso sereno"/>
+            <p className="practice-caption"><span>Corpo em presença</span> · Posturas que despertam força, fluidez e respiração.</p>
             <h3>Yoga</h3><p>Posturas e respiração em uma prática que convida a perceber o corpo em movimento.</p>
           </article>
           <div className="practice-notes">
-            {experiences.map(([id, title, description, photo, alt]) => <article id={id} key={id} data-reveal data-stagger>
+            {experiences.map(([id, title, description, photo, alt, capTitle, capText]) => <article id={id} key={id} data-reveal data-stagger>
               <img className="practice-thumb object-cover" src={media(photo)} alt={alt} width="1600" height="2133" loading="lazy" decoding="async"/>
-              <div><h3>{title}</h3><p>{description}</p></div>
+              <div><h3>{title}</h3><p>{description}</p><p className="practice-caption"><span>{capTitle}</span> · {capText}</p></div>
             </article>)}
           </div>
         </BentoGrid>
@@ -560,10 +573,18 @@ function App() {
               <p>Corumbau, no extremo sul da Bahia, é o cenário natural onde a Atmanah realiza suas práticas e encontros: falésias, rios, mata e praias semidesertas na região da Reserva Extrativista Marinha do Corumbau.</p>
               <p className="cenario-note">Os encontros são recebidos pelo Canto de Jurema, espaço anfitrião em Corumbau. A estadia é opcional e tratada diretamente com eles.</p>
             </div>
-            <figure className="cenario-photo" data-reveal>
-              <img className="object-cover" src={media('corumbau-falesias.webp')} width="1600" height="900" loading="lazy" decoding="async"
-                alt="Vista aérea das falésias e da praia de Corumbau, com coqueiros e recifes na maré baixa"/>
-            </figure>
+<div className="cenario-photos">
+              <figure className="cenario-photo cenario-photo-wide" data-reveal>
+                <img className="object-cover" src={media('corumbau-falesias.webp')} width="1600" height="900" loading="lazy" decoding="async"
+                  alt="Vista aérea das falésias de Corumbau, com coqueiros, recifes e o mar aberto no horizonte"/>
+                <figcaption><span>Corumbau, Sul da Bahia</span> · Mata atlântica, silêncio e horizonte aberto onde realizamos nossos encontros.</figcaption>
+              </figure>
+              <figure className="cenario-photo" data-reveal>
+                <img className="object-cover" src={media('corumbau-oca-meditacao.webp')} width="1920" height="1280" loading="lazy" decoding="async"
+                  alt="Mulher sentada em meditação dentro da oca, sob fitas coloridas e sobre tapetes listrados"/>
+                <figcaption><span>O Canto de Jurema</span> · Cenário anfitrião em Corumbau que acolhe as vivências da Atmanah.</figcaption>
+              </figure>
+            </div>
           </div>
           <section className="arrival-guide" id="chegar" aria-labelledby="arrival-title">
             <div data-reveal data-stagger>
