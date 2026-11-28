@@ -1,6 +1,6 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
 
-export function JourneyGallery({scenes}) {
+export function JourneyGallery({scenes, gridSizes}) {
   const [index, setIndex] = useState(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
@@ -35,7 +35,7 @@ export function JourneyGallery({scenes}) {
           key={item.title} aria-haspopup="dialog" aria-label={'Ampliar foto: ' + item.title}
           onClick={event => { trigger.current = event.currentTarget; setIndex(position); }}>
           <span className="journey-card-photo">
-            <img src={item.src} srcSet={item.srcSet} sizes="(max-width: 480px) 44vw, (max-width: 800px) 42vw, 29vw"
+            <img src={item.src} srcSet={item.srcSet} sizes={gridSizes}
               alt="" width={item.width} height={item.height} loading="lazy" decoding="async"/>
           </span>
           <span className="journey-card-copy"><strong>{item.title}</strong><span aria-hidden="true">↗</span></span>
@@ -70,8 +70,7 @@ export function JourneyGallery({scenes}) {
             touch.current = null;
             if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
           }}>
-          <img key={scene.title} src={scene.src} srcSet={scene.srcSet}
-            sizes={`min(100vw, ${Math.round(72 * scene.width / scene.height)}dvh)`}
+          <img key={scene.title} src={scene.fullSrc}
             alt={scene.alt} width={scene.width} height={scene.height} decoding="async" draggable="false"/>
         </figure>
         <div className="journey-dialog-footer">

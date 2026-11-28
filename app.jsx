@@ -5,7 +5,7 @@ import yogaStudio from './fotos/estudio/yoga-1800.webp';
 import cartasRetina from './fotos/estudio/cartas-2400.webp';
 import terapiaRetina from './fotos/estudio/terapia-2400.webp';
 import balancoRetina from './fotos/estudio/balanco-2400.webp';
-import yogaRetina from './fotos/estudio/yoga-3072.webp';
+import yogaRetina from './fotos/estudio/yoga-2400.webp';
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {gsap} from 'gsap';
@@ -49,16 +49,18 @@ const navSections = [
   ['jornada', 'Jornada'], ['imersoes', 'Imersões'], ['contato', 'Contato'],
 ];
 
+const journeyGridSizes = '(min-width: 801px) and (min-resolution: 1.5dppx) 900px, (min-width: 801px) 1200px, 44vw';
+
 const journeyScenes = [
-  ['Yoga', 'O corpo encontra o ritmo da água.', 'Mulher praticando yoga junto à água', 1600, [yogaCompact, yogaHero, yogaStudio, yogaRetina], 3072],
-  ['Balanço', 'O horizonte embala a pausa.', 'Balanço de madeira voltado para as montanhas', 1600, [balancoCompact, balanco, balancoStudio, balancoRetina], 2400],
-  ['Meditação', 'Uma respiração de cada vez.', 'Mulher sentada com as mãos acima da cabeça, refletida na água', 2133, [meditacaoCompact, meditacao, meditacaoStudio, meditacaoRetina], 2400],
-  ['Relaxamento', 'O descanso também tem seu tempo.', 'Mulher deitada sobre um tapete entre pedras e vegetação', 1600, [relaxamentoCompact, relaxamento, relaxamentoStudio, relaxamentoRetina], 2400],
-  ['Terapia', 'Há espaço para o que se sente.', 'Duas mulheres durante uma vivência ao ar livre', 1600, [terapiaCompact, terapia, terapiaStudio, terapiaRetina], 2400],
-  ['Cartas', 'Uma imagem abre espaço para a pergunta.', 'Mão segurando cartas ilustradas ao ar livre', 1600, [cartasCompact, cartas, cartasStudio, cartasRetina], 2400],
-].map(([title, caption, alt, height, sources, largest]) => ({
-  title, caption, alt, width: 1200, height, src: sources[0],
-  srcSet: sources.map((src, index) => src + ' ' + [850, 1200, 1800, largest][index] + 'w').join(', '),
+  ['Yoga', 'O corpo encontra o ritmo da água.', 'Mulher praticando yoga junto à água', 1600, [yogaCompact, yogaHero, yogaStudio, yogaRetina]],
+  ['Balanço', 'O horizonte embala a pausa.', 'Balanço de madeira voltado para as montanhas', 1600, [balancoCompact, balanco, balancoStudio, balancoRetina]],
+  ['Meditação', 'Uma respiração de cada vez.', 'Mulher sentada com as mãos acima da cabeça, refletida na água', 2133, [meditacaoCompact, meditacao, meditacaoStudio, meditacaoRetina]],
+  ['Relaxamento', 'O descanso também tem seu tempo.', 'Mulher deitada sobre um tapete entre pedras e vegetação', 1600, [relaxamentoCompact, relaxamento, relaxamentoStudio, relaxamentoRetina]],
+  ['Terapia', 'Há espaço para o que se sente.', 'Duas mulheres durante uma vivência ao ar livre', 1600, [terapiaCompact, terapia, terapiaStudio, terapiaRetina]],
+  ['Cartas', 'Uma imagem abre espaço para a pergunta.', 'Mão segurando cartas ilustradas ao ar livre', 1600, [cartasCompact, cartas, cartasStudio, cartasRetina]],
+].map(([title, caption, alt, height, sources]) => ({
+  title, caption, alt, width: 1200, height, src: sources[0], fullSrc: sources[3],
+  srcSet: sources.map((src, index) => src + ' ' + [850, 1200, 1800, 2400][index] + 'w').join(', '),
 }));
 
 const experiences = [
@@ -167,8 +169,8 @@ function Hero() {
   return <section className="hero" id="inicio" ref={hero} aria-labelledby="hero-title">
     <figure className="hero-photo">
       <div className="photo-pan"><picture>
-        <source media="(max-width: 700px)" srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 3072w"} sizes="170vw"/>
-        <img className="hero-image object-cover" src={yogaHero} srcSet={yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 3072w"} sizes="(max-width: 900px) 100vw, 76vw" alt="Mulher praticando yoga sobre um tapete, junto à água e à vegetação" width="1200" height="1600" fetchPriority="high"/>
+        <source media="(max-width: 700px)" srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 2400w"} sizes="170vw"/>
+        <img className="hero-image object-cover" src={yogaHero} srcSet={yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 2400w"} sizes="(max-width: 900px) 100vw, 76vw" alt="Mulher praticando yoga sobre um tapete, junto à água e à vegetação" width="1200" height="1600" fetchPriority="high"/>
       </picture></div>
     </figure>
     <BackgroundBeams/>
@@ -259,7 +261,7 @@ function App() {
         <TextReveal id="practice-title">Encontre a sua <em>prática.</em></TextReveal>
         <BentoGrid>
           <article className="yoga-story" id="yoga">
-            <img className="object-cover" src={yogaHero} srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 3072w"} sizes="(max-width: 700px) 90vw, 52vw" width="1200" height="1600" loading="lazy" alt="Mulher praticando yoga à beira da água"/>
+            <img className="object-cover" src={yogaHero} srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 52vw" width="1200" height="1600" loading="lazy" alt="Mulher praticando yoga à beira da água"/>
             <h3>Yoga</h3><p>Posturas e respiração em uma prática que convida a perceber o corpo em movimento.</p>
           </article>
           <div className="practice-notes">
@@ -267,7 +269,7 @@ function App() {
           </div>
         </BentoGrid>
       </section>
-      <JourneyGallery scenes={journeyScenes}/>
+      <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes}/>
       <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
         <figure className="immersions-photo"><img className="object-cover" src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
         <div className="shell immersions-copy" data-reveal>
