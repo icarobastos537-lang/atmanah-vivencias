@@ -1,23 +1,8 @@
 import React, {useState} from 'react';
-import {motion, useReducedMotion} from 'motion/react';
-
-export function BackgroundBeams() {
-  return <div className="hero-atmosphere" aria-hidden="true">
-    <div className="background-beams absolute inset-0" />
-  </div>;
-}
-
 export function ShimmerButton({href, children, ...props}) {
-  const reduced = useReducedMotion();
-  const Component = href ? motion.a : motion.button;
-
-  return <Component
-    {...props}
-    {...(href ? {href} : {type: 'button'})}
-    className="button shimmer-button relative isolate"
-    whileTap={reduced ? undefined : {scale: .97}}
-    transition={{duration: .16}}
-  >{children}</Component>;
+  const Component = href ? 'a' : 'button';
+  return <Component {...props} {...(href ? {href} : {type: 'button'})}
+    className="button shimmer-button relative isolate">{children}</Component>;
 }
 
 export function BentoGrid({children}) {
@@ -48,16 +33,4 @@ export function Globe() {
     <span className="globe-meridian absolute rounded-full" />
     <span className="globe-latitude absolute rounded-full" />
   </span>;
-}
-
-export function TextReveal({id, children}) {
-  const reduced = useReducedMotion();
-
-  return <motion.h2
-    id={id}
-    initial={false}
-    whileInView={reduced ? undefined : {y: [10, 0]}}
-    viewport={{once: true, amount: .4}}
-    transition={{duration: .65, ease: 'easeOut'}}
-  >{children}</motion.h2>;
 }

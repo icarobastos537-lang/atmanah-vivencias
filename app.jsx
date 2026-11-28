@@ -8,10 +8,7 @@ import balancoRetina from './fotos/estudio/balanco-2400.webp';
 import yogaRetina from './fotos/estudio/yoga-2400.webp';
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {gsap} from 'gsap';
-
-import {MotionConfig, useReducedMotion} from 'motion/react';
-import {BackgroundBeams, BentoGrid, Globe, Marquee, ShimmerButton, TextReveal} from './components/landing.jsx';
+import {BentoGrid, Globe, Marquee, ShimmerButton} from './components/landing.jsx';
 import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource-variable/instrument-sans';
@@ -80,13 +77,39 @@ function Header() {
   useEffect(() => {
     const sections = navSections.map(([id]) => document.getElementById(id));
     let frame = 0;
+    let activeSection = 'inicio';
+    const visibleArcs = new Set();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleArcs.add(entry.target);
+        else visibleArcs.delete(entry.target);
+      }
+      schedule();
+    });
+    document.querySelectorAll('[data-parallax]').forEach(arc => observer.observe(arc));
 
     function update() {
       frame = 0;
       const threshold = header.current.getBoundingClientRect().bottom + 24;
-      const atPageEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2;
+      const scroll = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const scrollRange = document.documentElement.scrollHeight - viewportHeight;
+      const atPageEnd = scrollRange > 0 && Math.ceil(scroll) >= scrollRange - 2;
       const current = atPageEnd ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= threshold);
-      setActive(current?.id ?? 'inicio');
+      const offsets = reduce.matches ? [] : Array.from(visibleArcs, arc => {
+        const bounds = arc.getBoundingClientRect();
+        const position = (viewportHeight / 2 - bounds.top - bounds.height / 2) / viewportHeight;
+        const limit = Math.min(8, bounds.height * .02);
+        return [arc, Math.max(-limit, Math.min(limit, position * 14))];
+      });
+      header.current.style.setProperty('--scroll-progress', Math.min(1, Math.max(0, scroll / (scrollRange || 1))));
+      for (const [arc, offset] of offsets) arc.style.setProperty('--arc-offset', offset.toFixed(2) + 'px');
+      const currentId = current?.id ?? 'inicio';
+      if (currentId !== activeSection) {
+        activeSection = currentId;
+        setActive(currentId);
+      }
     }
 
     function schedule() {
@@ -99,6 +122,7 @@ function Header() {
     window.addEventListener('scroll', schedule, {passive: true});
     window.addEventListener('resize', schedule);
     return () => {
+      observer.disconnect();
       resize.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
@@ -117,54 +141,90 @@ function Header() {
   </header>;
 }
 
+function HeroParticles() {
+  return <div className="hero-particles" aria-hidden="true">
+    <svg className="hero-particle particle-leaf" viewBox="0 0 24 24" focusable="false"><path d="M4 20C5 9 10 4 21 3c-1 10-7 16-17 17Zm0 0L16 8"/></svg>
+    <svg className="hero-particle particle-spark" viewBox="0 0 24 24" focusable="false"><path d="M12 3c.5 6 3 8.5 9 9-6 .5-8.5 3-9 9-.5-6-3-8.5-9-9 6-.5 8.5-3 9-9Z"/></svg>
+    <svg className="hero-particle particle-seed" viewBox="0 0 24 24" focusable="false"><path d="M12 21c-3-6-2-11 3-17m-4 11c-5-2-7-5-8-9 5 1 8 4 8 9Zm1-3c3-5 6-5 10-5-2 4-5 6-10 5Z"/></svg>
+    <svg className="hero-particle particle-dust" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="1"/></svg>
+    <svg className="hero-particle particle-petal" viewBox="0 0 24 24" focusable="false"><path d="M5 5c8-1 14 3 14 12C11 19 6 14 5 5Zm14 12 2 3"/></svg>
+  </div>;
+}
+
 function Hero() {
   const hero = useRef(null);
-  const reduce = useReducedMotion();
+  const magnet = useRef(null);
+  const light = useRef(null);
 
-  useLayoutEffect(() => {
-    if (reduce) return;
-    const media = gsap.matchMedia();
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const intro = gsap.timeline({defaults: {ease: 'power3.out'}});
-      intro.fromTo('.hero-image', {opacity: .72, scale: 1.06}, {opacity: 1, scale: 1, duration: 1.75, clearProps: 'opacity'})
-        .from('.line > span', {yPercent: 105, duration: .75, stagger: .10}, .1)
-        .from('.hero-detail', {opacity: 0, y: 12, duration: .55, stagger: .08}, .52);
-    }, hero);
-    media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-      const section = hero.current;
-      const photo = section.querySelector('.photo-pan');
-      const atmosphere = section.querySelector('.hero-atmosphere');
-      const xPhoto = gsap.quickTo(photo, 'x', {duration: .65, ease: 'power3.out'});
-      const yPhoto = gsap.quickTo(photo, 'y', {duration: .65, ease: 'power3.out'});
-      const xAtmosphere = gsap.quickTo(atmosphere, 'x', {duration: .9, ease: 'power3.out'});
-      const yAtmosphere = gsap.quickTo(atmosphere, 'y', {duration: .9, ease: 'power3.out'});
+  useEffect(() => {
+    const section = hero.current;
+    const media = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const observer = new IntersectionObserver(([entry]) => {
+      section.dataset.inView = String(entry.isIntersecting);
+    });
+    observer.observe(section);
 
-      function move(event) {
-        if (event.pointerType !== 'mouse') return;
-        const rect = section.getBoundingClientRect();
-        const x = 2 * (event.clientX - rect.left) / rect.width - 1;
-        const y = 2 * (event.clientY - rect.top) / rect.height - 1;
-        xPhoto(-x * 23);
-        yPhoto(-y * 16);
-        xAtmosphere(x * 32);
-        yAtmosphere(y * 22);
+    let frame = 0;
+    let pointer = null;
+    let x = 0, y = 0, mx = 0, my = 0;
+    let lightX = 0;
+    let lightY = 0;
+    let buttonX = 0;
+    let buttonY = 0;
+
+    function render() {
+      frame = 0;
+      if (pointer) {
+        const bounds = section.getBoundingClientRect();
+        const anchor = magnet.current.getBoundingClientRect();
+        x = (pointer.x - bounds.left - bounds.width * .62) * .62;
+        y = (pointer.y - bounds.top - bounds.height * .48) * .62;
+        const dx = pointer.x - anchor.left - anchor.width / 2;
+        const dy = pointer.y - anchor.top - anchor.height / 2;
+        mx = 0;
+        my = 0;
+        if (Math.abs(dx) < anchor.width / 2 + 14 && Math.abs(dy) < anchor.height / 2 + 14) {
+          mx = Math.max(-7, Math.min(7, dx * .13));
+          my = Math.max(-5, Math.min(5, dy * .16));
+        }
+        pointer = null;
       }
-      function reset() {
-        xPhoto(0);
-        yPhoto(0);
-        xAtmosphere(0);
-        yAtmosphere(0);
-      }
+      lightX += (x - lightX) * .09;
+      lightY += (y - lightY) * .09;
+      buttonX += (mx - buttonX) * .19;
+      buttonY += (my - buttonY) * .19;
+      light.current.style.setProperty('--light-x', lightX.toFixed(2) + 'px');
+      light.current.style.setProperty('--light-y', lightY.toFixed(2) + 'px');
+      magnet.current.style.setProperty('--magnet-x', buttonX.toFixed(2) + 'px');
+      magnet.current.style.setProperty('--magnet-y', buttonY.toFixed(2) + 'px');
 
-      section.addEventListener('pointermove', move);
-      section.addEventListener('pointerleave', reset);
-      return () => {
-        section.removeEventListener('pointermove', move);
-        section.removeEventListener('pointerleave', reset);
-      };
-    }, hero);
-    return () => media.revert();
-  }, [reduce]);
+      if (Math.max(Math.abs(x - lightX), Math.abs(y - lightY), Math.abs(mx - buttonX), Math.abs(my - buttonY)) > .12) {
+        frame = requestAnimationFrame(render);
+      }
+    }
+
+    function move(event) {
+      if (!media.matches || event.pointerType !== 'mouse') return;
+      pointer = {x: event.clientX, y: event.clientY};
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+    function reset() {
+      pointer = null;
+      x = y = mx = my = 0;
+      if (!frame) frame = requestAnimationFrame(render);
+    }
+
+    section.addEventListener('pointermove', move, {passive: true});
+    section.addEventListener('pointerleave', reset);
+    media.addEventListener('change', reset);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      section.removeEventListener('pointermove', move);
+      section.removeEventListener('pointerleave', reset);
+      media.removeEventListener('change', reset);
+    };
+  }, []);
 
   return <section className="hero" id="inicio" ref={hero} aria-labelledby="hero-title">
     <figure className="hero-photo">
@@ -176,17 +236,20 @@ function Hero() {
           width="1200" height="1600" fetchPriority="high"/>
       </div>
     </figure>
-    <BackgroundBeams/>
-    <div className="shell hero-content">
-      <p className="eyebrow hero-detail">VIVÊNCIAS PARA MULHERES</p>
+    <div className="hero-veil" aria-hidden="true"/>
+    <div className="hero-light" ref={light} aria-hidden="true"/>
+    <HeroParticles/>
+    <div className="shell hero-content" data-reveal data-stagger>
+      <p className="eyebrow">VIVÊNCIAS PARA MULHERES</p>
       <h1 id="hero-title"><span className="line"><span>RESPIRE.</span></span>{' '}
         <span className="line"><span>CONECTE-SE.</span></span>{' '}
         <span className="line accent"><span>Floresça.</span></span></h1>
-      <p className="hero-detail hero-subtitle">Um encontro com seu corpo, sua natureza e sua essência.</p>
-      <div className="hero-detail">
-        <ShimmerButton href="#jornada">
-          Explore a jornada <span aria-hidden="true">→</span>
-        </ShimmerButton>
+      <p className="hero-subtitle">Um encontro com seu corpo, sua natureza e sua essência.</p>
+      <div className="hero-actions">
+        <span className="hero-magnet" ref={magnet}>
+          <a className="button hero-primary" href="#contato">Planejar uma vivência <span aria-hidden="true">→</span></a>
+        </span>
+        <a className="hero-secondary" href="#jornada">Conhecer a jornada <span aria-hidden="true">↘</span></a>
       </div>
     </div>
   </section>;
@@ -224,8 +287,8 @@ function Pause() {
   }
 
   return <section className="pause" id="pausa" aria-labelledby="pause-title">
-    <div className="shell split" data-reveal>
-      <div><h2 id="pause-title">Faça uma pausa <em>de um minuto.</em></h2><p>Acomode-se. Observe a respiração como ela está e deixe o ar entrar e sair naturalmente.</p></div>
+    <div className="shell split" data-reveal data-stagger>
+      <div data-reveal data-stagger><h2 id="pause-title">Faça uma pausa <em>de um minuto.</em></h2><p>Acomode-se. Observe a respiração como ela está e deixe o ar entrar e sair naturalmente.</p></div>
       <div className="timer-card">
         <p className="timer" role="timer" aria-label="Tempo restante">{remaining === 60 ? '1:00' : '0:' + String(remaining).padStart(2, '0')}</p>
         <p role="status">{message}</p>
@@ -248,51 +311,51 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
-  return <MotionConfig reducedMotion="user">
+  return <>
     <a className="skip" href="#conteudo">Ir para o conteúdo</a>
     <Header/>
     <main id="conteudo" tabIndex={-1}>
       <Hero/>
       <Marquee items={['Yoga', 'Terapia', 'Meditação', 'Relaxamento', 'Imersões', 'Hospedagem']}/>
       <section className="manifesto" id="sobre" aria-labelledby="about-title">
-        <div className="shell split" data-reveal>
-          <figure className="manifesto-photo">
+        <div className="shell split" data-reveal data-stagger>
+          <figure className="manifesto-photo" data-parallax>
             <img className="object-cover" src={terapia}
               srcSet={terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"}
               sizes="(min-width: 701px) and (min-resolution: 1.5dppx) 900px, (min-width: 701px) 1200px, 90vw"
               width="1200" height="1600" loading="lazy"
               alt="Duas mulheres se apoiam pelas mãos junto a uma cachoeira"/>
           </figure>
-          <div><p className="eyebrow">SOBRE A ATMANAH</p><h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2><p>A Atmanah reúne vivências, imersões e hospedagem. O movimento, a escuta e o silêncio têm espaço nas experiências presenciais e online.</p><a className="text-link" href="#vivencias">Conheça as práticas <span aria-hidden="true">↘</span></a></div>
+          <div data-reveal data-stagger><p className="eyebrow">SOBRE A ATMANAH</p><h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2><p>A Atmanah reúne vivências, imersões e hospedagem. O movimento, a escuta e o silêncio têm espaço nas experiências presenciais e online.</p><a className="text-link" href="#vivencias">Conheça as práticas <span aria-hidden="true">↘</span></a></div>
         </div>
       </section>
       <section className="shell practices" id="vivencias" aria-labelledby="practice-title">
-        <TextReveal id="practice-title">Encontre a sua <em>prática.</em></TextReveal>
+        <h2 id="practice-title" data-reveal>Encontre a sua <em>prática.</em></h2>
         <BentoGrid>
-          <article className="yoga-story" id="yoga">
+          <article className="yoga-story" id="yoga" data-reveal data-stagger>
             <img className="object-cover" src={yogaHero} srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 52vw" width="1200" height="1600" loading="lazy" alt="Mulher praticando yoga à beira da água"/>
             <h3>Yoga</h3><p>Posturas e respiração em uma prática que convida a perceber o corpo em movimento.</p>
           </article>
           <div className="practice-notes">
-            {experiences.map(([id, title, description]) => <article id={id} key={id}><h3>{title}</h3><p>{description}</p></article>)}
+            {experiences.map(([id, title, description]) => <article id={id} key={id} data-reveal data-stagger><h3>{title}</h3><p>{description}</p></article>)}
           </div>
         </BentoGrid>
       </section>
       <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes}/>
       <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
         <figure className="immersions-photo"><img className="object-cover" src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
-        <div className="shell immersions-copy" data-reveal>
-          <div><h2 id="immersions-title">Imersões e <em>hospedagem.</em></h2><p>Experiências para mulheres que querem reservar mais tempo para o movimento, a escuta e a pausa.</p><a className="button" href="#contato">Planejar minha reserva <span aria-hidden="true">→</span></a></div>
+        <div className="shell immersions-copy">
+          <div data-reveal data-stagger><h2 id="immersions-title">Imersões e <em>hospedagem.</em></h2><p>Experiências para mulheres que querem reservar mais tempo para o movimento, a escuta e a pausa.</p><a className="button" href="#contato">Planejar minha reserva <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
       <Pause/>
       <section className="shell contact editorial-contact" data-reveal id="contato" aria-labelledby="contact-title">
-        <div><TextReveal id="contact-title">Converse com <em>a Atmanah.</em></TextReveal><p>Consulte datas, disponibilidade e formas de reservar sua vivência.</p><div className="contact-links">{whatsappHref && <a className="button" href={whatsappHref} target="_blank" rel="noopener noreferrer">Reservas pelo WhatsApp <span aria-hidden="true">↗</span></a>}<ShimmerButton href={linkInBio}><Globe/> Consultar datas e reservas <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
+        <div data-reveal data-stagger><h2 id="contact-title">Converse com <em>a Atmanah.</em></h2><p>Consulte datas, disponibilidade e formas de reservar sua vivência.</p><div className="contact-links">{whatsappHref && <a className="button" href={whatsappHref} target="_blank" rel="noopener noreferrer">Reservas pelo WhatsApp <span aria-hidden="true">↗</span></a>}<ShimmerButton href={linkInBio}><Globe/> Consultar datas e reservas <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
         <img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/>
       </section>
     </main>
     <footer><div className="shell flex items-center justify-between gap-4"><Brand/><a className="text-link" href="#inicio">Voltar ao início ↑</a></div></footer>
-  </MotionConfig>;
+  </>;
 }
 
 createRoot(document.getElementById('root')).render(<App/>);

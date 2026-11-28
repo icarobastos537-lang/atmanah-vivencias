@@ -26,19 +26,20 @@ export function JourneyGallery({scenes, gridSizes}) {
 
   return <section className="journey" id="jornada" aria-labelledby="journey-title">
     <div className="shell">
-      <div className="journey-heading" data-reveal>
+      <div className="journey-heading" data-reveal data-stagger>
         <p className="eyebrow">ATMANAH EM IMAGENS</p>
         <h2 id="journey-title">Jornada das <em>Vivências.</em></h2>
       </div>
-      <div className="journey-grid" data-reveal>
-        {scenes.map((item, position) => <button className="journey-card" type="button"
-          key={item.title} aria-haspopup="dialog" aria-label={'Ampliar foto: ' + item.title}
+      <div className="journey-grid">
+        {scenes.map((item, position) => <button className="journey-card" type="button" data-reveal
+          key={item.title} aria-haspopup="dialog" aria-label={'Explorar cena: ' + item.title}
           onClick={event => { trigger.current = event.currentTarget; setIndex(position); }}>
-          <span className="journey-card-photo">
+          <span className="journey-card-photo" data-parallax>
             <img src={item.src} srcSet={item.srcSet} sizes={gridSizes}
               alt="" width={item.width} height={item.height} loading="lazy" decoding="async"/>
+            <span className="journey-badge" aria-hidden="true">Explorar cena ↗</span>
           </span>
-          <span className="journey-card-copy"><strong>{item.title}</strong><span aria-hidden="true">↗</span></span>
+          <span className="journey-card-copy"><strong>{item.title}</strong></span>
           <span className="journey-caption">{item.caption}</span>
         </button>)}
       </div>
