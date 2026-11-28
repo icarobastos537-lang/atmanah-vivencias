@@ -246,6 +246,21 @@ function Hero() {
   const magnet = useRef(null);
   const light = useRef(null);
   const photo = useRef(null);
+  const heroVideoEl = useRef(null);
+
+  // O React não escreve o atributo `muted` no HTML; Safari/iOS e WebViews (Instagram)
+  // exigem o atributo para liberar o autoplay. Forçamos aqui e pedimos o play().
+  useEffect(() => {
+    const video = heroVideoEl.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    const attempt = video.play();
+    if (attempt) attempt.catch(() => {});
+  }, []);
   const particles = useRef(null);
   const interaction = useRef(null);
   const rippleId = useRef(0);
@@ -366,7 +381,7 @@ function Hero() {
     onLostPointerCapture={event => interaction.current?.reset(event)}>
     <figure className="hero-photo">
       <div className="photo-pan" ref={photo}>
-        <video className="hero-image object-cover object-center" src={heroVideo} poster={heroPoster}
+        <video ref={heroVideoEl} className="hero-image object-cover object-center" src={heroVideo} poster={heroPoster}
           width="720" height="1280" autoPlay muted loop playsInline preload="auto" aria-hidden="true"/>
       </div>
     </figure>
