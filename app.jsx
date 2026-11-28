@@ -142,8 +142,8 @@ function Header() {
   </header>;
 }
 
-function HeroParticles() {
-  return <div className="hero-particles" aria-hidden="true">
+function HeroParticles({containerRef}) {
+  return <div className="hero-particles" ref={containerRef} aria-hidden="true">
     <svg className="hero-particle particle-leaf" viewBox="0 0 24 24" focusable="false"><path d="M4 20C5 9 10 4 21 3c-1 10-7 16-17 17Zm0 0L16 8"/></svg>
     <svg className="hero-particle particle-spark" viewBox="0 0 24 24" focusable="false"><path d="M12 3c.5 6 3 8.5 9 9-6 .5-8.5 3-9 9-.5-6-3-8.5-9-9 6-.5 8.5-3 9-9Z"/></svg>
     <svg className="hero-particle particle-seed" viewBox="0 0 24 24" focusable="false"><path d="M12 21c-3-6-2-11 3-17m-4 11c-5-2-7-5-8-9 5 1 8 4 8 9Zm1-3c3-5 6-5 10-5-2 4-5 6-10 5Z"/></svg>
@@ -156,80 +156,127 @@ function Hero() {
   const hero = useRef(null);
   const magnet = useRef(null);
   const light = useRef(null);
+  const photo = useRef(null);
+  const particles = useRef(null);
+  const interaction = useRef(null);
+  const rippleId = useRef(0);
+  const [ripple, setRipple] = useState(null);
 
   useEffect(() => {
     const section = hero.current;
-    const media = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const observer = new IntersectionObserver(([entry]) => {
       section.dataset.inView = String(entry.isIntersecting);
     });
     observer.observe(section);
 
+    const rest = [0, 0, 0, 0, 0, 0];
+    const current = [...rest];
+    let goal = rest;
+    let pending = null;
+    let pressed = null;
     let frame = 0;
-    let pointer = null;
-    let x = 0, y = 0, mx = 0, my = 0;
-    let lightX = 0;
-    let lightY = 0;
-    let buttonX = 0;
-    let buttonY = 0;
 
     function render() {
       frame = 0;
-      if (pointer) {
+      if (pending) {
         const bounds = section.getBoundingClientRect();
-        const anchor = magnet.current.getBoundingClientRect();
-        x = (pointer.x - bounds.left - bounds.width * .62) * .62;
-        y = (pointer.y - bounds.top - bounds.height * .48) * .62;
-        const dx = pointer.x - anchor.left - anchor.width / 2;
-        const dy = pointer.y - anchor.top - anchor.height / 2;
-        mx = 0;
-        my = 0;
-        if (Math.abs(dx) < anchor.width / 2 + 14 && Math.abs(dy) < anchor.height / 2 + 14) {
-          mx = Math.max(-7, Math.min(7, dx * .13));
-          my = Math.max(-5, Math.min(5, dy * .16));
+        const x = Math.max(0, Math.min(bounds.width, pending.x - bounds.left));
+        const y = Math.max(0, Math.min(bounds.height, pending.y - bounds.top));
+        const horizontal = 2 * x / (bounds.width || 1) - 1;
+        const vertical = 2 * y / (bounds.height || 1) - 1;
+        let magnetX = 0;
+        let magnetY = 0;
+        if (pending.mouse) {
+          const anchor = magnet.current.getBoundingClientRect();
+          const dx = pending.x - anchor.left - anchor.width / 2;
+          const dy = pending.y - anchor.top - anchor.height / 2;
+          if (Math.abs(dx) < anchor.width / 2 + 14 && Math.abs(dy) < anchor.height / 2 + 14) {
+            magnetX = Math.max(-7, Math.min(7, dx * .13));
+            magnetY = Math.max(-5, Math.min(5, dy * .16));
+          }
         }
-        pointer = null;
+        goal = [x - light.current.offsetLeft, y - light.current.offsetTop, horizontal, vertical, magnetX, magnetY];
+        pending = null;
       }
-      lightX += (x - lightX) * .09;
-      lightY += (y - lightY) * .09;
-      buttonX += (mx - buttonX) * .19;
-      buttonY += (my - buttonY) * .19;
-      light.current.style.setProperty('--light-x', lightX.toFixed(2) + 'px');
-      light.current.style.setProperty('--light-y', lightY.toFixed(2) + 'px');
-      magnet.current.style.setProperty('--magnet-x', buttonX.toFixed(2) + 'px');
-      magnet.current.style.setProperty('--magnet-y', buttonY.toFixed(2) + 'px');
 
-      if (Math.max(Math.abs(x - lightX), Math.abs(y - lightY), Math.abs(mx - buttonX), Math.abs(my - buttonY)) > .12) {
-        frame = requestAnimationFrame(render);
+      let moving = false;
+      for (let i = 0; i < current.length; i++) {
+        const difference = goal[i] - current[i];
+        if (Math.abs(difference) > (i === 2 || i === 3 ? .004 : .12)) {
+          current[i] += difference * (i >= 4 ? .19 : .12);
+          moving = true;
+        } else {
+          current[i] = goal[i];
+        }
       }
+
+      const [lightX, lightY, dx, dy, magnetX, magnetY] = current;
+      light.current.style.translate = lightX.toFixed(2) + 'px ' + lightY.toFixed(2) + 'px';
+      photo.current.style.translate = (dx * 10).toFixed(2) + 'px ' + (dy * 10).toFixed(2) + 'px';
+      particles.current.style.translate = (dx * 22).toFixed(2) + 'px ' + (dy * 22).toFixed(2) + 'px';
+      magnet.current.style.setProperty('--magnet-x', magnetX.toFixed(2) + 'px');
+      magnet.current.style.setProperty('--magnet-y', magnetY.toFixed(2) + 'px');
+      if (moving) schedule();
     }
 
-    function move(event) {
-      if (!media.matches || event.pointerType !== 'mouse') return;
-      pointer = {x: event.clientX, y: event.clientY};
+    function schedule() {
       if (!frame) frame = requestAnimationFrame(render);
     }
-    function reset() {
-      pointer = null;
-      x = y = mx = my = 0;
-      if (!frame) frame = requestAnimationFrame(render);
+
+    function track(event) {
+      pending = {x: event.clientX, y: event.clientY, mouse: event.pointerType === 'mouse'};
+      schedule();
     }
 
-    section.addEventListener('pointermove', move, {passive: true});
-    section.addEventListener('pointerleave', reset);
-    media.addEventListener('change', reset);
+    function reset(event) {
+      if (event && pressed !== null && event.pointerId !== pressed) return;
+      pressed = null;
+      pending = null;
+      goal = rest;
+      schedule();
+    }
+
+    function preferenceChanged() {
+      reset();
+      if (reduce.matches) setRipple(null);
+    }
+
+    interaction.current = {
+      move(event) {
+        if (reduce.matches || !event.isPrimary) return;
+        if (event.pointerType === 'mouse' || event.pointerId === pressed) track(event);
+      },
+      down(event) {
+        if (reduce.matches || !event.isPrimary || event.button !== 0) return;
+        if (event.target.closest('a, button, input, select, textarea, summary, [role="button"]')) return;
+        pressed = event.pointerId;
+        if (event.pointerType !== 'mouse') section.setPointerCapture(event.pointerId);
+        const bounds = section.getBoundingClientRect();
+        setRipple({id: ++rippleId.current, x: event.clientX - bounds.left, y: event.clientY - bounds.top});
+        track(event);
+      },
+      reset,
+    };
+
+    reduce.addEventListener('change', preferenceChanged);
     return () => {
+      interaction.current = null;
       observer.disconnect();
       cancelAnimationFrame(frame);
-      section.removeEventListener('pointermove', move);
-      section.removeEventListener('pointerleave', reset);
-      media.removeEventListener('change', reset);
+      reduce.removeEventListener('change', preferenceChanged);
     };
   }, []);
 
-  return <section className="hero" id="inicio" ref={hero} aria-labelledby="hero-title">
+  return <section className="hero" id="inicio" ref={hero} aria-labelledby="hero-title"
+    onPointerMove={event => interaction.current?.move(event)}
+    onPointerDown={event => interaction.current?.down(event)}
+    onPointerUp={event => interaction.current?.reset(event)}
+    onPointerLeave={event => interaction.current?.reset(event)}
+    onPointerCancel={event => interaction.current?.reset(event)}
+    onLostPointerCapture={event => interaction.current?.reset(event)}>
     <figure className="hero-photo">
-      <div className="photo-pan">
+      <div className="photo-pan" ref={photo}>
         <img className="hero-image object-cover" src={relaxamento}
           srcSet={relaxamento + " 1200w, " + relaxamentoStudio + " 1800w, " + relaxamentoRetina + " 2400w"}
           sizes="(max-width: 700px) max(100vw, 75svh), (max-width: 900px) 85vw, 80vw"
@@ -239,7 +286,9 @@ function Hero() {
     </figure>
     <div className="hero-veil" aria-hidden="true"/>
     <div className="hero-light" ref={light} aria-hidden="true"/>
-    <HeroParticles/>
+    <HeroParticles containerRef={particles}/>
+    {ripple && <span key={ripple.id} className="hero-ripple" aria-hidden="true"
+      style={{left: ripple.x, top: ripple.y}} onAnimationEnd={() => setRipple(null)}/>}
     <div className="shell hero-content" data-reveal data-stagger>
       <p className="eyebrow">VIVÊNCIAS PARA MULHERES</p>
       <h1 id="hero-title"><span className="line"><span>RESPIRE.</span></span>{' '}
