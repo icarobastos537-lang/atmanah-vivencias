@@ -676,3 +676,18 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
 .practice-notes article { display: grid; grid-template-columns: clamp(5.5rem, 9vw, 8rem) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); align-items: center; }
 .practice-thumb { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: .4rem; background: var(--sage); }
 .practice-notes article:nth-child(1) .practice-thumb { object-position: center 70%; }
+
+/* Contato: vivências e hospedagem em blocos separados */
+.contact-blocks { display: grid; gap: clamp(.85rem, 1.6vw, 1.15rem); margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
+.contact-block { padding: clamp(1.25rem, 2.6vw, 1.85rem); border: 1px solid var(--line); border-radius: .65rem; background: var(--paper); }
+.contact-block .eyebrow { margin-bottom: .55rem; }
+.contact-block h3 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); }
+.contact-block h3 em { font-style: italic; color: var(--olive); }
+.contact-block p { max-width: 46ch; margin-top: .55rem; }
+.contact-block .shimmer-button { margin-top: 1.1rem; max-width: 100%; white-space: normal; text-align: left; }
+.contact-block-stay { background: var(--sage); }
+.contact-stay-note { font-size: .86rem; font-weight: 600; color: var(--olive); }
+.contact-channels { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.contact-channels .text-link { margin-top: 0; overflow-wrap: anywhere; }
+.retreat-note { margin-top: 1.1rem; max-width: 60ch; font-size: .9rem; font-style: italic; color: #415248; }
+.jurema-note { margin-top: .9rem; max-width: 56ch; font-size: .9rem; font-style: italic; color: #e8dfd1; }

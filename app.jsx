@@ -53,6 +53,7 @@ const practiceGallery = [
 ];
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
+const email = 'atmanahorg@gmail.com';
 const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL?.trim();
 const whatsappHref = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(whatsappUrl ?? '') ? whatsappUrl : null;
 
@@ -391,14 +392,14 @@ function Hero() {
     {ripple && <span key={ripple.id} className="hero-ripple" aria-hidden="true"
       style={{left: ripple.x, top: ripple.y}} onAnimationEnd={() => setRipple(null)}/>}
     <div className="shell hero-content" data-reveal data-stagger>
-      <p className="eyebrow">SPA HOLÍSTICO &amp; IMERSÕES PARA MULHERES · CORUMBAU, BAHIA</p>
+      <p className="eyebrow">VIVÊNCIAS HOLÍSTICAS PARA MULHERES · CORUMBAU, BAHIA</p>
       <h1 id="hero-title"><span className="line"><span>RESPIRE.</span></span>{' '}
         <span className="line"><span>DESACELERE.</span></span>{' '}
         <span className="line accent"><span>Reconecte-se.</span></span></h1>
       <p className="hero-subtitle">Um refúgio em meio às falésias, rios e praias semidesertas de Corumbau para cuidar do corpo, silenciar a mente e equilibrar as emoções — sem dogmas, no seu ritmo.</p>
       <div className="hero-actions">
         <span className="hero-magnet" ref={magnet}>
-          <a className="button hero-primary" href="#contato">Quero viver essa imersão <span aria-hidden="true">→</span></a>
+          <a className="button hero-primary" href="#contato">Consultar agenda de vivências <span aria-hidden="true">→</span></a>
         </span>
         <a className="hero-secondary" href="#jornada">Conhecer as vivências <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M8 2.5v10m-4-4 4 4 4-4"/></svg></a>
       </div>
@@ -455,20 +456,21 @@ function Pause() {
 const retreatFormats = [
   ['Imersão de 1 Dia & Workshops', 'Um encontro de um dia ou um workshop para experimentar uma prática e reservar tempo para o cuidado em Corumbau.'],
   ['Retiro de Fim de Semana (3 Dias)', 'Três dias para desacelerar e alternar práticas guiadas, convivência e tempo de descanso.'],
-  ['Jornada Profunda (5 Dias)', 'Cinco dias de vivências, com hospedagem no Canto de Jurema e alimentação completa inclusa.'],
+  ['Jornada Profunda (5 Dias)', 'Cinco dias de vivências em sequência, com tempo para aprofundar as práticas e integrar o que foi vivido.'],
 ];
 
 const retreatQuestions = [
   ['Preciso ter experiência prévia?', 'Você pode participar mesmo que seja seu primeiro contato com as práticas. As propostas são guiadas e você pode acompanhar no seu ritmo.'],
   ['Preciso seguir alguma crença?', 'As práticas são conduzidas sem dogmas religiosos. Você pode participar com suas próprias convicções, no seu ritmo.'],
-  ['O que está incluso?', 'A Jornada Profunda inclui hospedagem no Canto de Jurema e alimentação completa. Os itens da imersão de um dia, dos workshops e do retiro de fim de semana variam conforme a programação. Consulte a proposta da data escolhida.'],
+  ['O que está incluso?', 'Os formatos se referem às vivências conduzidas pela Atmanah. O que cada data inclui varia conforme a programação: consulte a proposta da data escolhida.'],
+  ['A hospedagem está incluída?', 'Não. A hospedagem é contratada separadamente, diretamente com O Canto de Jurema, o espaço anfitrião em Corumbau. Pacotes que unem vivência e estadia ainda estão em definição.'],
 ];
 
 function RetreatFormats() {
   return <section className="retreat-formats" id="formatos" aria-labelledby="formats-title">
     <div className="shell">
       <div data-reveal data-stagger>
-        <p className="eyebrow">IMERSÕES EM CORUMBAU</p>
+        <p className="eyebrow">VIVÊNCIAS EM CORUMBAU</p>
         <h2 id="formats-title">Formatos de <em>vivência.</em></h2>
       </div>
       <ul className="retreat-options">
@@ -477,6 +479,7 @@ function RetreatFormats() {
           <p>{description}</p>
         </li>)}
       </ul>
+      <p className="retreat-note" data-reveal>Os formatos se referem às vivências. A hospedagem não está incluída e é contratada separadamente, com O Canto de Jurema.</p>
 
       <section className="arrival-guide" id="chegar" aria-labelledby="arrival-title">
         <div data-reveal data-stagger>
@@ -515,7 +518,7 @@ function App() {
     <Header/>
     <main id="conteudo" tabIndex={-1}>
       <Hero/>
-      <Marquee items={['Yoga', 'Terapia', 'Meditação', 'Relaxamento', 'Imersões', 'Hospedagem']}/>
+      <Marquee items={['Yoga', 'Terapia', 'Meditação', 'Relaxamento', 'Vivências', 'Corumbau']}/>
       <section className="manifesto" id="sobre" aria-labelledby="about-title">
         <div className="shell split" data-reveal data-stagger>
           <figure className="manifesto-photo" data-parallax>
@@ -528,7 +531,7 @@ function App() {
           <div className="manifesto-copy" data-reveal data-stagger>
             <p className="eyebrow">SOBRE A ATMANAH</p>
             <h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2>
-            <p>A Atmanah nasceu de encontros matinais no Rio de Janeiro. Na Chapada dos Veadeiros, o trabalho ganhou a forma de uma hospedagem terapêutica. Hoje, nossa base é Corumbau, na Bahia, em parceria com a pousada e glamping O Canto de Jurema.</p>
+            <p>A Atmanah nasceu de encontros matinais no Rio de Janeiro. Na Chapada dos Veadeiros, o trabalho ganhou a forma de uma hospedagem terapêutica. Hoje, os encontros acontecem em Corumbau, na Bahia, no Canto de Jurema, pousada e glamping que recebe as vivências.</p>
             <p>Com uma rede de terapeutas convidados, reunimos massoterapia integrada ao Reiki, ThetaHealing, Constelação Familiar, dança circular e terapia com cristais. São práticas de cuidado com o corpo, a mente e as emoções, conduzidas sem dogmas religiosos.</p>
             <a className="text-link" href="#jornada">Conheça as vivências <span aria-hidden="true">↘</span></a>
           </div>
@@ -537,9 +540,10 @@ function App() {
       <section className="jurema" id="imersoes" aria-labelledby="immersions-title">
         <div className="shell">
           <div className="jurema-intro" data-reveal data-stagger>
-            <p className="eyebrow">O ESPAÇO PARCEIRO</p>
+            <p className="eyebrow">O ESPAÇO ANFITRIÃO</p>
             <h2 id="immersions-title">O Canto de Jurema <em>· Corumbau, BA</em></h2>
-            <p>A pousada e glamping acolhe as vivências em Corumbau. Os chalés de barro, a piscina de pedra natural e a oca dedicada às práticas deixam espaço para o descanso entre os encontros.</p>
+            <p>A pousada e glamping recebe os encontros da Atmanah em Corumbau. Os chalés de barro, a piscina de pedra natural e a oca dedicada às práticas deixam espaço para o descanso entre os encontros.</p>
+            <p className="jurema-note">A hospedagem é contratada separadamente, diretamente com O Canto de Jurema. Pacotes que unem vivência e estadia ainda estão em definição.</p>
             <p className="jurema-rating">Hospitalidade reconhecida <span aria-hidden="true">·</span> <span>5.0 Google</span> <span aria-hidden="true">·</span> <span>4.97 Airbnb</span> <span aria-hidden="true">·</span> <span>10 Booking</span></p>
           </div>
           <PartnerGallery scenes={juremaScenes}/>
@@ -577,7 +581,34 @@ function App() {
       <Pause/>
       <RetreatFormats/>
       <section className="shell contact editorial-contact" data-reveal id="contato" tabIndex={-1} aria-labelledby="contact-title">
-        <div data-reveal data-stagger><h2 id="contact-title">Converse com <em>a Atmanah.</em></h2><p>Consulte datas, disponibilidade e formas de reservar sua vivência.</p><div className="contact-links">{whatsappHref && <a className="button" href={whatsappHref} target="_blank" rel="noopener noreferrer">Reservas pelo WhatsApp <span aria-hidden="true">↗</span></a>}<ShimmerButton href={linkInBio}><Globe/> Consultar datas e reservas <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
+        <div data-reveal data-stagger>
+          <h2 id="contact-title">Converse com <em>a Atmanah.</em></h2>
+          <p>Vivências e hospedagem são combinadas em canais separados.</p>
+          <div className="contact-blocks">
+            <article className="contact-block contact-block-main" aria-labelledby="contact-vivencias-title">
+              <p className="eyebrow">ATMANAH VIVÊNCIAS</p>
+              <h3 id="contact-vivencias-title">Vivências &amp; <em>atendimentos</em></h3>
+              <p>Yoga, Terapia, Meditação e Relaxamento conduzidos por Gaby Nunes, e as vivências em Corumbau, BA.</p>
+              <ShimmerButton href={whatsappHref ?? linkInBio}><Globe/> Consultar agenda de vivências e atendimentos <span aria-hidden="true">↗</span></ShimmerButton>
+              <ul className="contact-channels" aria-label="Canais da Atmanah">
+                {whatsappHref && <li><a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp da Atmanah <span aria-hidden="true">↗</span></a></li>}
+                <li><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></li>
+                <li><a className="text-link" href={'mailto:' + email}>{email}</a></li>
+                <li><a className="text-link" href={linkInBio} aria-label="Canais da Atmanah">Todos os canais <span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </article>
+            <article className="contact-block contact-block-stay" aria-labelledby="contact-stay-title">
+              <p className="eyebrow">HOSPEDAGEM · CORUMBAU, BA</p>
+              <h3 id="contact-stay-title">O Canto de <em>Jurema</em></h3>
+              <p>Espaço anfitrião onde os encontros acontecem. A hospedagem é contratada separadamente: consulte estadia, datas e valores diretamente com O Canto de Jurema.</p>
+              <p className="contact-stay-note">Pacotes integrados (vivência + estadia) ainda estão em definição.</p>
+              <ul className="contact-channels">
+                <li><a className="text-link" href="#imersoes">Conhecer o espaço <span aria-hidden="true">↑</span></a></li>
+                <li><a className="text-link" href="#chegar">Como chegar <span aria-hidden="true">↑</span></a></li>
+              </ul>
+            </article>
+          </div>
+        </div>
         <figure className="contact-photo" data-parallax><img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/></figure>
       </section>
     </main>

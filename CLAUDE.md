@@ -20,6 +20,12 @@ Atmanah Vivências é um spa holístico e um movimento circular de imersões
 com a pousada e glamping O Canto de Jurema. O tom é acolhedor, sem dogmas
 religiosos e no ritmo de cada mulher.
 
+**Vivências × hospedagem:** ainda **não existe pacote fechado** unindo
+hospedagem e vivências. A Atmanah vende as vivências e atendimentos; a
+hospedagem é contratada **separadamente, diretamente com O Canto de Jurema**
+(espaço anfitrião). Pacotes integrados estão em definição. Nenhum texto do
+site ou dos materiais pode sugerir que valor ou agendamento inclui estadia.
+
 Assinatura do site: **"RESPIRE. DESACELERE. *Reconecte-se.*"**
 
 ## 2. Paleta oficial

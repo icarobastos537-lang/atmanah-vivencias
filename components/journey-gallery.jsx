@@ -103,7 +103,7 @@ export function JourneyGallery({scenes, gridSizes, whatsappHref}) {
           <span className="journey-caption">{item.caption}</span>
         </button>)}
       </div>
-      <a className="button" href="#contato">Consultar datas e reservas <span aria-hidden="true">→</span></a>
+      <a className="button" href="#contato">Consultar agenda de vivências <span aria-hidden="true">→</span></a>
     </div>
     <PhotoLightbox scenes={scenes} selection={selection} setSelection={setSelection}
       titleId="journey-photo-title" whatsappHref={whatsappHref} showBooking/>
