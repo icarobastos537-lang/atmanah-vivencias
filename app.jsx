@@ -27,6 +27,7 @@ import balancoCompact from './fotos/estudio/balanco-850.webp';
 
 
 import {JourneyGallery} from './components/journey-gallery.jsx';
+import {AmbientSound} from './components/ambient-sound.jsx';
 import meditacaoCompact from './fotos/estudio/meditacao-850.webp';
 import meditacao from './fotos/estudio/meditacao-1200.webp';
 import meditacaoStudio from './fotos/estudio/meditacao-1800.webp';
@@ -355,6 +356,7 @@ function App() {
       </section>
     </main>
     <footer><div className="shell flex items-center justify-between gap-4"><Brand/><a className="text-link" href="#inicio">Voltar ao início ↑</a></div></footer>
+    <AmbientSound/>
   </>;
 }
 

@@ -404,3 +404,52 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   .journey-card:nth-child(odd) { --reveal-delay: 0ms; }
   .journey-card:nth-child(even) { --reveal-delay: 85ms; }
 }
+
+/* Ambient sound sits inside the safe area and beneath the lightbox. */
+.ambient-sound {
+  position: fixed;
+  z-index: 7;
+  left: max(1rem, calc(env(safe-area-inset-left) + .65rem));
+  bottom: max(1rem, calc(env(safe-area-inset-bottom) + .55rem));
+  display: grid;
+  justify-items: start;
+  gap: .35rem;
+  pointer-events: none;
+}
+.ambient-toggle, .ambient-message {
+  color: #fcf7e8;
+  background: #16261ee6;
+  border: 1px solid #e5c89666;
+}
+.ambient-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .35rem .82rem;
+  border-radius: 3rem;
+  font: 600 .75rem/1.2 var(--sans);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ambient-toggle:is(:hover, [aria-pressed="true"]) { border-color: #e5c896bb; }
+.ambient-toggle:focus-visible { outline-color: #e5c896; outline-offset: -4px; }
+.ambient-message { max-width: 14rem; border-radius: .5rem; padding: .5rem .65rem; font-size: .75rem; }
+.ambient-wave { display: inline-flex; align-items: center; gap: 2px; height: .9rem; color: #e5c896; }
+.ambient-wave i { width: 2px; height: 9px; border-radius: 2px; background: currentColor; transform: scaleY(.55); }
+.ambient-wave i:nth-child(2) { height: 13px; }
+.ambient-toggle[data-playing="true"] i { transform: scaleY(.85); }
+@keyframes ambient-ripple {
+  0%, 100% { transform: scaleY(.45); }
+  50% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-toggle[data-playing="true"] i { animation: ambient-ripple 1.45s ease-in-out infinite; }
+  .ambient-toggle[data-playing="true"] i:nth-child(2) { animation-delay: -.55s; }
+  .ambient-toggle[data-playing="true"] i:nth-child(3) { animation-delay: -.95s; }
+}
+@media (max-width: 700px) {
+  .ambient-sound { left: max(.6rem, calc(env(safe-area-inset-left) + .4rem)); bottom: max(.6rem, calc(env(safe-area-inset-bottom) + .4rem)); }
+  .ambient-toggle { padding-inline: .65rem; }
+  footer { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+}
