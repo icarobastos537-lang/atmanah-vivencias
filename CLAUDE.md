@@ -283,6 +283,9 @@ www.atmanahvivencias.com" (link principal da bio). Localização dos posts:
 - Domínio oficial: `https://www.atmanahvivencias.com` (use em `canonical`,
   `og:url`, `og:image`, `sitemap.xml` e `robots.txt`). O domínio sem `www` e
   `*.vercel.app` redirecionam para ele (`vercel.json`).
+- Imagem de compartilhamento (`og:image` / `twitter:image`): `public/og-atmanah.jpg`
+  (1200×630, sRGB, foto da Hero com véu `#132e1a`, logo e "Respire. Desacelere.
+  Reconecte-se." · Corumbau · Bahia), usada na home e em `/brincar`.
 - Página do Atmanah Brincar: `https://www.atmanahvivencias.com/brincar`
   (entrada extra do Vite em `vite.config.js`).
 - Links oficiais: Instagram `https://www.instagram.com/atmanah.vivencias/`,
