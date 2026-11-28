@@ -115,6 +115,32 @@ const experiences = [
   ['relaxamento', 'Relaxamento', 'Uma pausa guiada para desacelerar e perceber as sensações do corpo em repouso.'],
 ];
 
+// Revela cada [data-reveal] uma única vez ao entrar na tela; o CSS cuida da
+// cascata (data-stagger), do assentamento das fotos e do prefers-reduced-motion.
+function useScrollReveal(threshold = 0.14) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const elements = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach(element => element.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }, {threshold});
+    elements.forEach(element => observer.observe(element));
+    root.classList.add('motion-ready');
+    return () => {
+      observer.disconnect();
+      root.classList.remove('motion-ready');
+    };
+  }, [threshold]);
+}
+
 function Brand() {
   return <a className="brand" href="#inicio"><img src={logo} alt="" width="54" height="54"/><span>ATMANAH<small>VIVÊNCIAS</small></span></a>;
 }
@@ -152,7 +178,7 @@ function Header() {
         const limit = Math.min(8, bounds.height * .02);
         return [arc, Math.max(-limit, Math.min(limit, position * 14))];
       });
-      header.current.style.setProperty('--scroll-progress', Math.min(1, Math.max(0, scroll / (scrollRange || 1))));
+      document.documentElement.style.setProperty('--scroll-progress', Math.min(1, Math.max(0, scroll / (scrollRange || 1))));
       for (const [arc, offset] of offsets) arc.style.setProperty('--arc-offset', offset.toFixed(2) + 'px');
       const currentId = current?.id ?? 'inicio';
       if (currentId !== activeSection) {
@@ -388,7 +414,10 @@ function Pause() {
     <div className="shell split" data-reveal data-stagger>
       <div data-reveal data-stagger><h2 id="pause-title">Faça uma pausa <em>de um minuto.</em></h2><p>Acomode-se. Observe a respiração como ela está e deixe o ar entrar e sair naturalmente.</p></div>
       <div className="timer-card">
-        <p className="timer" role="timer" aria-label="Tempo restante">{remaining === 60 ? '1:00' : '0:' + String(remaining).padStart(2, '0')}</p>
+        <div className="timer-stage" data-active={active}>
+          <span className="breath-halo" aria-hidden="true"/>
+          <p className="timer" role="timer" aria-label="Tempo restante">{remaining === 60 ? '1:00' : '0:' + String(remaining).padStart(2, '0')}</p>
+        </div>
         <p role="status">{message}</p>
         <ShimmerButton onClick={toggle}>{active ? 'Encerrar pausa' : 'Iniciar pausa'}</ShimmerButton>
       </div>
@@ -439,7 +468,7 @@ function RetreatFormats() {
 
       <div className="retreat-faq" aria-labelledby="faq-title">
         <h2 id="faq-title" data-reveal>Perguntas <em>essenciais.</em></h2>
-        <div>
+        <div data-reveal data-stagger>
           {retreatQuestions.map(([question, answer]) => <details name="atmanah-faq" key={question}>
             <summary>{question}</summary>
             <p>{answer}</p>
@@ -451,19 +480,10 @@ function RetreatFormats() {
 }
 
 function App() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    }, {threshold: 0.12});
-    document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
+  useScrollReveal(0.14);
 
   return <>
+    <div className="reading-progress" aria-hidden="true"/>
     <a className="skip" href="#conteudo">Ir para o conteúdo</a>
     <Header/>
     <main id="conteudo" tabIndex={-1}>
@@ -516,7 +536,7 @@ function App() {
       <RetreatFormats/>
       <section className="shell contact editorial-contact" data-reveal id="contato" tabIndex={-1} aria-labelledby="contact-title">
         <div data-reveal data-stagger><h2 id="contact-title">Converse com <em>a Atmanah.</em></h2><p>Consulte datas, disponibilidade e formas de reservar sua vivência.</p><div className="contact-links">{whatsappHref && <a className="button" href={whatsappHref} target="_blank" rel="noopener noreferrer">Reservas pelo WhatsApp <span aria-hidden="true">↗</span></a>}<ShimmerButton href={linkInBio}><Globe/> Consultar datas e reservas <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
-        <img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/>
+        <figure className="contact-photo" data-parallax><img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/></figure>
       </section>
     </main>
     <footer><div className="shell flex items-center justify-between gap-4"><Brand/><a className="text-link" href="#inicio">Voltar ao início ↑</a></div></footer>

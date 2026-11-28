@@ -118,7 +118,7 @@ export function PartnerGallery({scenes}) {
       {scenes.map((item, index) => <li key={item.src} data-reveal>
         <button className="jurema-card" type="button" aria-haspopup="dialog" aria-label={'Ampliar foto: ' + item.title}
           onClick={event => setSelection({index, trigger: event.currentTarget})}>
-          <span className="jurema-photo">
+          <span className="jurema-photo" data-parallax>
             <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/>
             <span className="jurema-expand" aria-hidden="true">↗</span>
           </span>
