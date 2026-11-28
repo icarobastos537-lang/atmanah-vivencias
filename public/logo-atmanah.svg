@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 172" role="img" aria-labelledby="title">
+  <title id="title">Atmanah Vivências, mulher-trevo</title>
+  <circle cx="86" cy="86" r="85" fill="#123319"/>
+  <g transform="translate(34.5 36) scale(.125)" fill="none" stroke="#D8C79B"
+     stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper petal -->
+    <path d="M412 114 C393 77 362 53 329 53 C283 53 246 88 244 136
+      C241 188 270 227 309 262 C347 296 378 320 412 320
+      C446 320 477 296 515 262 C554 227 583 188 580 136
+      C578 88 541 53 495 53 C462 53 431 77 412 114Z"/>
+
+    <!-- Side petals and outstretched arms -->
+    <path id="arm-petal" d="M269 271 C242 271 225 242 193 229
+      C155 213 116 216 88 242 C46 282 64 348 120 386
+      C76 408 57 443 68 483 C81 529 126 557 171 551
+      C222 546 259 520 294 487 C326 458 352 436 375 409
+      C395 386 388 365 374 350 C360 336 335 329 316 309
+      C298 291 286 272 269 271Z"/>
+    <use href="#arm-petal" transform="translate(824 0) scale(-1 1)"/>
+    <path id="hand" d="M251 272 C265 286 283 295 298 285"/>
+    <use href="#hand" transform="translate(824 0) scale(-1 1)"/>
+
+    <!-- Lower heart and the curved lines of the skirt -->
+    <path d="M255 522 C230 557 227 607 243 646
+      C260 686 294 716 334 716 C367 716 396 697 412 674
+      C428 697 457 716 490 716 C530 716 564 686 581 646
+      C597 607 594 557 569 522"/>
+    <path id="skirt" d="M371 414 C351 454 358 493 370 533
+      C382 574 395 613 382 647 C369 684 342 707 303 706"/>
+    <use href="#skirt" transform="translate(824 0) scale(-1 1)"/>
+
+    <!-- Tilted head and sweep of hair -->
+    <path d="M403 314 C392 304 382 294 380 280 C376 259 392 245 407 243
+      C426 239 442 249 450 266 C457 282 464 293 483 290"/>
+    <path d="M394 248 C414 247 423 266 431 282 C439 296 450 306 466 307"/>
+  </g>
+</svg>

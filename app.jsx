@@ -13,7 +13,7 @@ import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource-variable/instrument-sans';
 import './atmanah.css';
-import logo from './fotos/atmanah-mark.svg';
+
 
 import yogaHero from './fotos/estudio/yoga-1200.webp';
 import yogaCompact from './fotos/estudio/yoga-850.webp';
@@ -37,6 +37,7 @@ import relaxamento from './fotos/estudio/relaxamento-1200.webp';
 import relaxamentoStudio from './fotos/estudio/relaxamento-1800.webp';
 import relaxamentoRetina from './fotos/estudio/relaxamento-2400.webp';
 
+const logo = import.meta.env.BASE_URL + 'logo-atmanah.svg';
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
 const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL?.trim();
