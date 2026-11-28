@@ -54,6 +54,12 @@ const practiceGallery = [
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
 const email = 'atmanahorg@gmail.com';
+// Contatos oficiais da hospedagem (fonte: cantodejurema.com.br)
+const jurema = {
+  site: 'https://www.cantodejurema.com.br/',
+  whatsapp: 'https://wa.me/5573991661599',
+  instagram: 'https://www.instagram.com/cantodejuremacorumbau/',
+};
 const whatsappUrl = import.meta.env.VITE_WHATSAPP_URL?.trim();
 const whatsappHref = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(whatsappUrl ?? '') ? whatsappUrl : null;
 
@@ -597,13 +603,15 @@ function App() {
                 <li><a className="text-link" href={linkInBio} aria-label="Canais da Atmanah">Todos os canais <span aria-hidden="true">↗</span></a></li>
               </ul>
             </article>
-            <article className="contact-block contact-block-stay" aria-labelledby="contact-stay-title">
+            <article className="contact-block contact-block-stay" aria-labelledby="contact-stay-title" data-no-lead>
               <p className="eyebrow">HOSPEDAGEM · CORUMBAU, BA</p>
               <h3 id="contact-stay-title">O Canto de <em>Jurema</em></h3>
               <p>Espaço anfitrião onde os encontros acontecem. A hospedagem é contratada separadamente: consulte estadia, datas e valores diretamente com O Canto de Jurema.</p>
               <p className="contact-stay-note">Pacotes integrados (vivência + estadia) ainda estão em definição.</p>
-              <ul className="contact-channels">
-                <li><a className="text-link" href="#imersoes">Conhecer o espaço <span aria-hidden="true">↑</span></a></li>
+              <a className="button contact-stay-button" href={jurema.whatsapp} target="_blank" rel="noopener noreferrer">Consultar hospedagem no WhatsApp do Canto de Jurema <span aria-hidden="true">↗</span></a>
+              <ul className="contact-channels" aria-label="Contatos do Canto de Jurema">
+                <li><a className="text-link" href={jurema.site} target="_blank" rel="noopener noreferrer">cantodejurema.com.br <span aria-hidden="true">↗</span></a></li>
+                <li><a className="text-link" href={jurema.instagram} target="_blank" rel="noopener noreferrer">@cantodejuremacorumbau <span aria-hidden="true">↗</span></a></li>
                 <li><a className="text-link" href="#chegar">Como chegar <span aria-hidden="true">↑</span></a></li>
               </ul>
             </article>

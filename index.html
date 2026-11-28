@@ -62,6 +62,7 @@
       function trackWhatsAppClick(event) {
         const link = event.target.closest?.('a[href]');
         if (!link || (event.type === 'auxclick' && event.button !== 1)) return;
+        if (link.closest('[data-no-lead]')) return; // WhatsApp de terceiros (ex.: hospedagem) não conta como lead da Atmanah
 
         const { protocol, hostname } = new URL(link.href);
         const whatsAppHosts = ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com', 'www.whatsapp.com'];
