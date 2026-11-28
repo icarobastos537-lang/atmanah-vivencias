@@ -26,7 +26,9 @@ import balancoCompact from './fotos/estudio/balanco-850.webp';
 
 
 
-import {JourneyGallery, PartnerGallery} from './components/journey-gallery.jsx';
+import {JourneyGallery} from './components/journey-gallery.jsx';
+import {PerspectiveGallery} from './components/perspective-gallery.jsx';
+import './components/perspective-gallery.css';
 import {AmbientSound} from './components/ambient-sound.jsx';
 import meditacaoCompact from './fotos/estudio/meditacao-850.webp';
 import meditacao from './fotos/estudio/meditacao-1200.webp';
@@ -42,15 +44,16 @@ const media = file => import.meta.env.BASE_URL + 'media/' + file;
 const heroVideo = media('hero-atmanah.mp4');
 const heroPoster = media('hero-atmanah-poster.webp');
 const practiceGallery = [
-  ['vivencia-cachoeira-01.webp', 'Mulher de roupa branca deitada sobre um tapete de yoga entre pedras e vegetação, com as mãos unidas sobre o peito'],
-  ['vivencia-cachoeira-02.webp', 'Terapeuta de manto laranja cuida de uma mulher deitada sobre uma canga azul, à beira de um lago na mata'],
-  ['vivencia-cachoeira-03.webp', 'Terapeuta de pé segura as mãos de uma mulher deitada sobre as pedras, com uma cachoeira ao fundo'],
-  ['vivencia-cachoeira-04.webp', 'Mulher de calça branca em postura de yoga sobre um tapete, à beira de um lago cercado de mata'],
-  ['vivencia-cachoeira-postura-01.webp', 'Mulher de roupa branca em postura de yoga com um braço erguido, sobre um tapete à beira de um lago na mata'],
-  ['vivencia-cachoeira-postura-02.webp', 'Mulher de roupa branca em postura de yoga com o tronco inclinado à frente, sobre um tapete à beira de um lago'],
-  ['vivencia-cachoeira-postura-03.webp', 'Mulher de roupa branca em postura do cachorro olhando para baixo, sobre um tapete diante do lago'],
-  ['vivencia-cachoeira-roda-terapia.webp', 'Terapeuta cuida de uma mulher deitada sobre uma canga azul enquanto outras duas participantes acompanham ao fundo, perto da cachoeira'],
+  ['vivencia-cachoeira-01.webp', 'Relaxamento', 'Mulher de roupa branca deitada sobre um tapete de yoga entre pedras e vegetação, com as mãos unidas sobre o peito'],
+  ['vivencia-cachoeira-02.webp', 'Cuidado terapêutico', 'Terapeuta de manto laranja cuida de uma mulher deitada sobre uma canga azul, à beira de um lago na mata'],
+  ['vivencia-cachoeira-03.webp', 'Escuta e apoio', 'Terapeuta de pé segura as mãos de uma mulher deitada sobre as pedras, com uma cachoeira ao fundo'],
+  ['vivencia-cachoeira-04.webp', 'Yoga à beira d’água', 'Mulher de calça branca em postura de yoga sobre um tapete, à beira de um lago cercado de mata'],
+  ['vivencia-cachoeira-postura-01.webp', 'Postura e respiração', 'Mulher de roupa branca em postura de yoga com um braço erguido, sobre um tapete à beira de um lago na mata'],
+  ['vivencia-cachoeira-postura-02.webp', 'Movimento consciente', 'Mulher de roupa branca em postura de yoga com o tronco inclinado à frente, sobre um tapete à beira de um lago'],
+  ['vivencia-cachoeira-postura-03.webp', 'Alongar e soltar', 'Mulher de roupa branca em postura do cachorro olhando para baixo, sobre um tapete diante do lago'],
+  ['vivencia-cachoeira-roda-terapia.webp', 'Roda de cuidado', 'Terapeuta cuida de uma mulher deitada sobre uma canga azul enquanto outras duas participantes acompanham ao fundo, perto da cachoeira'],
 ];
+const practiceItems = practiceGallery.map(([file, title, alt]) => ({src: media(file), title, alt}));
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
 const email = 'atmanahorg@gmail.com';
@@ -120,13 +123,12 @@ const journeyScenes = [
 
 // Somente o espaço atual: O Canto de Jurema, Corumbau (BA). Nada da Chapada aqui.
 const juremaScenes = [
-  ['corumbau-chale-glamping.webp', 'O chalé', 'Chalés integrados à mata nativa', 'Chalé de madeira cercado de vegetação, com uma rede vermelha na varanda', 858, 582],
-  ['corumbau-oca-cerimonial.webp', 'A oca', 'Oca cerimonial para práticas e silêncio', 'Interior da oca com fitas coloridas, almofadas e velas acesas', 641, 862],
-  ['corumbau-piscina-pedra-deck.webp', 'A piscina', 'Piscina natural de pedra e deck de madeira', 'Piscina de pedra natural cercada de mata, com deck de madeira e espreguiçadeiras', 1177, 801],
-  ['corumbau-piscina-pedra-leitura.webp', 'O descanso', 'Leitura e descanso à beira da piscina', 'Mão segurando um livro aberto numa poltrona de vime, diante da piscina de pedra', 712, 387],
-].map(([file, title, caption, alt, width, height]) => ({
-  src: media(file), title, caption, alt, width, height,
-}));
+  ['corumbau-falesias.webp', 'Corumbau', 'Falésias, recifes e praias semidesertas', 'Vista aérea das falésias e da praia de Corumbau, com coqueiros e recifes na maré baixa'],
+  ['corumbau-chale-glamping.webp', 'O chalé', 'Chalés integrados à mata nativa', 'Chalé de madeira cercado de vegetação, com uma rede vermelha na varanda'],
+  ['corumbau-oca-meditacao.webp', 'A oca', 'Oca cerimonial para práticas e silêncio', 'Mulher sentada em meditação dentro da oca, sob fitas coloridas e sobre tapetes listrados'],
+  ['corumbau-piscina-pedra-deck.webp', 'A piscina', 'Piscina natural de pedra e deck de madeira', 'Piscina de pedra natural cercada de mata, com deck de madeira e espreguiçadeiras'],
+  ['corumbau-piscina-pedra-leitura.webp', 'O descanso', 'Leitura e descanso à beira da piscina', 'Mão segurando um livro aberto numa poltrona de vime, diante da piscina de pedra'],
+].map(([file, title, caption, alt]) => ({src: media(file), title, caption, alt}));
 
 const experiences = [
   ['terapia', 'Terapia', 'Um espaço de escuta para olhar com atenção para o que você está vivendo.',
@@ -552,7 +554,7 @@ function App() {
             <p className="jurema-note">A hospedagem é contratada separadamente, diretamente com O Canto de Jurema. Pacotes que unem vivência e estadia ainda estão em definição.</p>
             <p className="jurema-rating">Hospitalidade reconhecida <span aria-hidden="true">·</span> <span>5.0 Google</span> <span aria-hidden="true">·</span> <span>4.97 Airbnb</span> <span aria-hidden="true">·</span> <span>10 Booking</span></p>
           </div>
-          <PartnerGallery scenes={juremaScenes}/>
+          <PerspectiveGallery items={juremaScenes} label="Fotos do Canto de Jurema" tone="forest"/>
           <a className="text-link jurema-arrival" href="#chegar">Como chegar <span aria-hidden="true">↓</span></a>
         </div>
       </section>
@@ -576,11 +578,7 @@ function App() {
             <h3 id="past-journeys-title">Jornadas & vivências <em>anteriores.</em></h3>
             <p>Registros de práticas na natureza em jornadas passadas, antes da nossa base em Corumbau.</p>
           </div>
-          <ul className="practice-gallery" aria-label="Fotos de vivências anteriores na natureza">
-            {practiceGallery.map(([file, alt]) => <li key={file} data-reveal data-stagger>
-              <img className="object-cover" src={media(file)} alt={alt} width="1600" height="2133" loading="lazy" decoding="async"/>
-            </li>)}
-          </ul>
+          <PerspectiveGallery items={practiceItems} label="Fotos de vivências anteriores na natureza"/>
         </div>
       </section>
       <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes} whatsappHref={whatsappHref}/>
