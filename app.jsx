@@ -53,43 +53,43 @@ const journeyGridSizes = '(min-width: 801px) and (min-resolution: 1.5dppx) 900px
 const journeyScenes = [
   [
     'Massoterapia & Reiki',
-    'Toque cuidadoso e um tempo para soltar as tensões.',
-    'Massoterapia integrada ao Reiki em uma sessão de cuidado corporal. O toque é ajustado ao seu conforto, com tempo para perceber o corpo e descansar.',
+    'Toque terapêutico e alinhamento energético para liberar tensões profundas.',
+    'A massoterapia é integrada ao Reiki em uma sessão de cuidado corporal. A intensidade do toque é combinada com você, deixando espaço para perceber o corpo e descansar.',
     'Mulher deitada sobre um tapete entre pedras e vegetação',
     1600, [relaxamentoCompact, relaxamento, relaxamentoStudio, relaxamentoRetina],
   ],
   [
     'Yoga & Movimento Consciente',
-    'Respiração e movimento no ritmo do seu corpo.',
+    'Práticas corporais e respiração para despertar vitalidade e presença.',
     'Práticas guiadas de respiração, posturas e movimento consciente. As propostas podem ser adaptadas ao seu ritmo e à sua familiaridade com o yoga.',
     'Mulher praticando yoga junto à água',
     1600, [yogaCompact, yogaHero, yogaStudio, yogaRetina],
   ],
   [
     'Meditação & Silêncio',
-    'Uma pausa para ouvir o que o dia costuma encobrir.',
-    'Meditação guiada e momentos de silêncio para observar a respiração, as sensações do corpo e o que está presente, com espaço para cada mulher encontrar seu modo de participar.',
+    'Rodas de escuta interior e pausas contemplativas.',
+    'Momentos guiados de meditação, silêncio e escuta em roda. Há tempo para observar a respiração e as sensações do corpo, com abertura para cada mulher participar no seu ritmo.',
     'Mulher sentada com as mãos acima da cabeça, refletida na água',
     2133, [meditacaoCompact, meditacao, meditacaoStudio, meditacaoRetina],
   ],
   [
     'Dança Circular & Oca',
-    'Movimento em roda e encontro na oca terapêutica.',
+    'Encontros coletivos na oca que celebram a troca genuína entre mulheres.',
     'Na oca terapêutica, a dança circular convida ao encontro por meio de passos compartilhados, música e atenção ao grupo. A roda acolhe quem está dançando pela primeira vez.',
     'Mão segurando cartas ilustradas ao ar livre',
     1600, [cartasCompact, cartas, cartasStudio, cartasRetina],
   ],
   [
     'Terapias Integrativas & Saúde Mental',
-    'ThetaHealing e Constelação Familiar em práticas de escuta e reflexão.',
-    'Encontros com terapeutas convidados voltados à escuta e à saúde emocional. Conforme a programação, as vivências podem incluir ThetaHealing e Constelação Familiar.',
+    'Sessões com convidados em ThetaHealing, Constelação Familiar e cristais.',
+    'A rede de terapeutas convidados oferece espaços de escuta e reflexão sobre a saúde emocional. Conforme a programação, as sessões podem incluir ThetaHealing, Constelação Familiar e terapia com cristais.',
     'Duas mulheres durante uma vivência ao ar livre',
     1600, [terapiaCompact, terapia, terapiaStudio, terapiaRetina],
   ],
   [
-    'Passeios Terapêuticos & Natureza',
-    'Tempo ao ar livre para caminhar, observar e fazer uma pausa.',
-    'Passeios em meio à natureza de Corumbau, com caminhadas e pausas para observar a paisagem e perceber o entorno. O percurso depende da proposta de cada encontro.',
+    'Natureza & Passeios Terapêuticos',
+    'Vivências entre falésias, banhos de rio e mar, Ponta do Corumbau e cultura ancestral Pataxó.',
+    'Caminhadas, banhos de rio e mar e pausas para contemplar as falésias e a Ponta do Corumbau. Quando previstos na programação, encontros guiados por anfitriões locais aproximam o grupo da cultura ancestral Pataxó.',
     'Balanço de madeira voltado para as montanhas',
     1600, [balancoCompact, balanco, balancoStudio, balancoRetina],
   ],
@@ -331,7 +331,7 @@ function Hero() {
       <h1 id="hero-title"><span className="line"><span>RESPIRE.</span></span>{' '}
         <span className="line"><span>DESACELERE.</span></span>{' '}
         <span className="line accent"><span>Reconecte-se.</span></span></h1>
-      <p className="hero-subtitle">Um refúgio em meio à natureza de Corumbau para cuidar do corpo, silenciar a mente e equilibrar as emoções — sem dogmas, no seu ritmo.</p>
+      <p className="hero-subtitle">Um refúgio em meio às falésias, rios e praias semidesertas de Corumbau para cuidar do corpo, silenciar a mente e equilibrar as emoções — sem dogmas, no seu ritmo.</p>
       <div className="hero-actions">
         <span className="hero-magnet" ref={magnet}>
           <a className="button hero-primary" href="#contato">Quero viver essa imersão <span aria-hidden="true">→</span></a>
@@ -387,15 +387,14 @@ function Pause() {
 
 const retreatFormats = [
   ['Imersão de 1 Dia & Workshops', 'Um encontro de um dia ou um workshop para experimentar uma prática e reservar tempo para o cuidado em Corumbau.'],
-  ['Retiro de 3 Dias', 'Três dias para desacelerar e alternar práticas guiadas, convivência e tempo de descanso.'],
-  ['Jornada Profunda de 5 Dias', 'Cinco dias de vivências em Corumbau, com hospedagem e pensão completa.'],
+  ['Retiro de Fim de Semana (3 Dias)', 'Três dias para desacelerar e alternar práticas guiadas, convivência e tempo de descanso.'],
+  ['Jornada Profunda (5 Dias)', 'Cinco dias de vivências, com hospedagem no Canto de Jurema e alimentação completa inclusa.'],
 ];
 
 const retreatQuestions = [
   ['Preciso ter experiência prévia?', 'Você pode participar mesmo que seja seu primeiro contato com as práticas. As propostas são guiadas e você pode acompanhar no seu ritmo.'],
-  ['Preciso seguir alguma crença?', 'As atividades são conduzidas sem dogmas. Você pode participar com suas próprias convicções, no seu ritmo.'],
-  ['O que está incluso?', 'A Jornada Profunda de 5 Dias inclui hospedagem e pensão completa. Para a imersão de um dia, os workshops e o retiro de três dias, consulte a programação e os itens incluídos na data escolhida.'],
-  ['Onde acontecem as vivências?', 'A base da Atmanah fica em Corumbau, no sul da Bahia, em parceria com uma pousada que conta com uma oca terapêutica. O ponto de encontro e as orientações de chegada são compartilhados na consulta da data.'],
+  ['Preciso seguir alguma crença?', 'As práticas são conduzidas sem dogmas religiosos. Você pode participar com suas próprias convicções, no seu ritmo.'],
+  ['O que está incluso?', 'A Jornada Profunda inclui hospedagem no Canto de Jurema e alimentação completa. Os itens da imersão de um dia, dos workshops e do retiro de fim de semana variam conforme a programação. Consulte a proposta da data escolhida.'],
 ];
 
 function RetreatFormats() {
@@ -411,6 +410,21 @@ function RetreatFormats() {
           <p>{description}</p>
         </li>)}
       </ul>
+
+      <section className="arrival-guide" id="chegar" aria-labelledby="arrival-title">
+        <div data-reveal data-stagger>
+          <h2 id="arrival-title">Como chegar <em>· Corumbau, BA</em></h2>
+          <p>As vivências acontecem no Canto de Jurema, na região da Reserva Extrativista Marinha do Corumbau, no extremo sul da Bahia.</p>
+        </div>
+        <dl className="arrival-routes">
+          <div data-reveal><dt>Via Caraíva</dt><dd>Siga de buggy até o Rio Corumbau. A travessia leva à Ponta do Corumbau. Combine o trecho final até a pousada com antecedência.</dd></div>
+          <div data-reveal><dt>De avião</dt><dd>Os acessos são pelos aeroportos de Porto Seguro (cerca de 220 km) e Teixeira de Freitas (cerca de 140 km). O restante da viagem é de carro ou transfer.</dd></div>
+          <div data-reveal><dt>De carro</dt><dd>Siga por Itamaraju em direção a Prado. No povoado de Guarani, entre na estrada de terra para Corumbau.</dd></div>
+        </dl>
+        {whatsappHref
+          ? <a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
+          : <a className="text-link" href="#contato">Consultar orientações de chegada <span aria-hidden="true">↘</span></a>}
+      </section>
 
       <div className="retreat-faq" aria-labelledby="faq-title">
         <h2 id="faq-title" data-reveal>Perguntas <em>essenciais.</em></h2>
@@ -456,9 +470,20 @@ function App() {
           <div className="manifesto-copy" data-reveal data-stagger>
             <p className="eyebrow">SOBRE A ATMANAH</p>
             <h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2>
-            <p>A Atmanah começou com encontros no Rio de Janeiro e ganhou uma nova forma na Chapada dos Veadeiros, com a experiência de hospedagem terapêutica. Hoje, tem base em Corumbau, na Bahia, em parceria com uma pousada com oca terapêutica e uma rede de terapeutas convidados.</p>
-            <p>As vivências integram corpo, mente e emoções. Entre as especialidades estão massoterapia integrada ao Reiki, ThetaHealing, movimento consciente, dança circular e práticas voltadas à saúde emocional.</p>
+            <p>A Atmanah nasceu de encontros matinais no Rio de Janeiro. Na Chapada dos Veadeiros, o trabalho ganhou a forma de uma hospedagem terapêutica. Hoje, nossa base é Corumbau, na Bahia, em parceria com a pousada e glamping O Canto de Jurema.</p>
+            <p>Com uma rede de terapeutas convidados, reunimos massoterapia integrada ao Reiki, ThetaHealing, Constelação Familiar, dança circular e terapia com cristais. São práticas de cuidado com o corpo, a mente e as emoções, conduzidas sem dogmas religiosos.</p>
             <a className="text-link" href="#jornada">Conheça as vivências <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+      </section>
+      <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
+        <figure className="immersions-photo"><img className="object-cover" src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
+        <div className="shell immersions-copy">
+          <div className="jurema-copy" data-reveal data-stagger>
+            <p className="eyebrow">O ESPAÇO PARCEIRO</p>
+            <h2 id="immersions-title">O Canto de<br/><em>Jurema.</em></h2>
+            <p>A pousada e glamping acolhe as vivências em Corumbau. Os chalés de barro, a piscina de pedra natural e a oca dedicada às práticas deixam espaço para o descanso entre os encontros.</p>
+            <a className="button" href="#chegar">Como chegar <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -475,12 +500,6 @@ function App() {
         </BentoGrid>
       </section>
       <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes} whatsappHref={whatsappHref}/>
-      <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
-        <figure className="immersions-photo"><img className="object-cover" src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
-        <div className="shell immersions-copy">
-          <div data-reveal data-stagger><h2 id="immersions-title">Imersões em <em>Corumbau.</em></h2><p>Na oca terapêutica e em meio à natureza, as práticas de movimento, escuta e pausa ganham tempo para acontecer.</p><a className="button" href="#formatos">Ver os formatos <span aria-hidden="true">→</span></a></div>
-        </div>
-      </section>
       <Pause/>
       <RetreatFormats/>
       <section className="shell contact editorial-contact" data-reveal id="contato" tabIndex={-1} aria-labelledby="contact-title">
