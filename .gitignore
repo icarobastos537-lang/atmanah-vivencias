@@ -37,3 +37,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Artes do Instagram geradas localmente (nao entram no site)
+instagram-stories/
