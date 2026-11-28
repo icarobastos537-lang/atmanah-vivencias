@@ -99,12 +99,10 @@ const journeyScenes = [
 }));
 
 const juremaScenes = [
-  ['oca-cerimonial.jpg', 'Abrigos de barro', 'Por dentro e por fora, um lugar para pousar.', 'Montagem com quartos, cortinas e fachada de um chalé do glamping', 701, 855],
-  ['chale-glamping.jpg', 'Chalé do glamping', 'Uma rede à sombra, entre as árvores.', 'Chalé triangular cercado de vegetação, com uma rede vermelha na varanda', 858, 582],
-  ['piscina-pedra.jpg', 'Piscina de pedra', 'Entre um mergulho e uma página.', 'Montagem com a piscina de pedra natural e uma pessoa lendo à beira da água', 712, 819],
-  ['espaco-jurema.jpg', 'Detalhes do espaço', 'A luz encontra a madeira.', 'Bancada de madeira, plantas e espelho em um banheiro iluminado', 597, 806],
-  ['piscina-pedra-2.jpg', 'Piscina entre as árvores', 'Água cercada de pedra e mata.', 'Vista ampla da piscina, das pedras naturais e do deque junto à vegetação', 1177, 801],
-  ['chales-internos.jpg', 'À luz de velas', 'Tecidos, cores e a calma da luz baixa.', 'Interior triangular com tecidos coloridos, almofadas e velas', 641, 862],
+  ['chale-glamping.jpg', 'O chalé', 'Chalés integrados à mata nativa', 'Chalé de madeira cercado de vegetação, com uma rede vermelha na varanda', 858, 582],
+  ['espaco-jurema.jpg', 'O espaço', 'Arquitetura rústica e luz natural', 'Banheiro artesanal com bancada de madeira, plantas e espelho', 597, 806],
+  ['chales-internos.jpg', 'A oca', 'Oca cerimonial para práticas e silêncio', 'Interior da oca com fitas coloridas, almofadas e velas acesas', 641, 862],
+  ['piscina-pedra-2.jpg', 'A piscina', 'Piscina natural de pedra e deck de madeira', 'Piscina de pedra natural cercada de mata, com deck de madeira e espreguiçadeiras', 1177, 801],
 ].map(([file, title, caption, alt, width, height]) => ({
   src: import.meta.env.BASE_URL + 'fotos/corumbau/' + file, title, caption, alt, width, height,
 }));

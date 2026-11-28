@@ -120,7 +120,6 @@ export function PartnerGallery({scenes}) {
           onClick={event => setSelection({index, trigger: event.currentTarget})}>
           <span className="jurema-photo" data-parallax>
             <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async"/>
-            <span className="jurema-expand" aria-hidden="true">↗</span>
           </span>
           <span className="jurema-caption">{item.caption}</span>
         </button>
