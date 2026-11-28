@@ -221,6 +221,8 @@ aguardando avaliação) · **Pendente** (ainda não produzido).
 - Stack: React + Vite + Tailwind v4 (`package.json`, `vite.config.js`).
 - Página: `app.jsx`; estilos e tokens de cor: `atmanah.css` (`:root`).
 - Componentes: `components/` (galerias, marquee, som ambiente).
+- Domínio oficial: `https://atmanahvivencias.com` (use em `canonical`, `og:url`,
+  `og:image`, `sitemap.xml` e `robots.txt`).
 - Links oficiais: Instagram `https://www.instagram.com/atmanah.vivencias/`,
   link na bio `https://linktr.ee/Atmanah`; WhatsApp via variável
   `VITE_WHATSAPP_URL`.
