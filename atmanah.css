@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "./app.jsx";
+@source "./brincar.jsx";
 @source "./components/**/*.{js,jsx}";
 
 :root {

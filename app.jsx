@@ -13,6 +13,7 @@ import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource-variable/instrument-sans';
 import './atmanah.css';
+import './brincar.css';
 
 
 import yogaHero from './fotos/estudio/yoga-1200.webp';
@@ -77,7 +78,7 @@ const whatsappHref = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(whatsapp
 
 const navSections = [
   ['inicio', 'Início'], ['sobre', 'Sobre'], ['vivencias', 'Práticas'],
-  ['jornada', 'Jornada'], ['formatos', 'Formatos'], ['contato', 'Contato'],
+  ['jornada', 'Jornada'], ['formatos', 'Formatos'], ['brincar', 'Brincar'], ['contato', 'Contato'],
 ];
 
 const journeyGridSizes = '(min-width: 801px) and (min-resolution: 1.5dppx) 900px, (min-width: 801px) 1200px, 44vw';
@@ -507,6 +508,31 @@ function RetreatFormats() {
   </section>;
 }
 
+function BrincarHome() {
+  return <section className="brincar-home" id="brincar" aria-labelledby="brincar-title">
+    <div className="shell brincar-home-grid">
+      <img className="brincar-home-logo" data-reveal src="/brincar/logo-atmanah-brincar.svg" width="600" height="610" loading="lazy" decoding="async"
+        alt="Logo Atmanah Brincar: a logo da Atmanah sob um arco-íris, com a frase vivências para mães e filhos"/>
+      <div className="brincar-home-copy" data-reveal data-stagger>
+        <p className="eyebrow">PARA MÃES E FILHOS</p>
+        <h2 id="brincar-title">Atmanah <em>Brincar.</em></h2>
+        <p>Práticas corporais e lúdicas conduzidas por Gaby Nunes para mães solo e suas crianças, em Corumbau, Bahia.</p>
+        <p className="brincar-quote">Brincar, mover o corpo e descansar juntos, no ritmo da natureza.</p>
+        <ul className="brincar-formats-mini" aria-label="Formatos do Atmanah Brincar">
+          <li>Vivência de um dia</li>
+          <li>Retiro mães &amp; filhos</li>
+          <li>Colônia de férias <span>· em breve</span></li>
+        </ul>
+        <div className="brincar-home-actions">
+          <a className="button" href="/brincar">Conhecer o Atmanah Brincar <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/brincar#lista">Entrar na lista de interesse</a>
+        </div>
+        <div className="brincar-rainbow-line" aria-hidden="true"/>
+      </div>
+    </div>
+  </section>;
+}
+
 function App() {
   useScrollReveal(0.14);
 
@@ -564,6 +590,7 @@ function App() {
       <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes} whatsappHref={whatsappHref}/>
       <Pause/>
       <RetreatFormats/>
+      <BrincarHome/>
       <section className="cenario" id="cenario" aria-labelledby="cenario-title">
         <div className="shell">
           <div className="cenario-grid">
@@ -619,6 +646,7 @@ function App() {
                 <li><a className="text-link" href={linkInBio} aria-label="Canais da Atmanah">Todos os canais <span aria-hidden="true">↗</span></a></li>
               </ul>
             </article>
+            <p className="contact-brincar-mini">Quer saber do Atmanah Brincar? <a href="/brincar#lista">Entre na lista de interesse.</a></p>
             <p className="contact-stay-mini">Hospedagem em Corumbau (opcional): tratada diretamente com o espaço anfitrião, <a href={jurema.site} target="_blank" rel="noopener noreferrer">O Canto de Jurema</a>.</p>
           </div>
         </div>

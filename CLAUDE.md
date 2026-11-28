@@ -16,9 +16,9 @@ para o site quanto para o Instagram **@atmanah.vivencias**.
 ## 1. Sobre a marca
 
 Atmanah Vivências é um spa holístico e um movimento circular de imersões
-**para mulheres**, com base em Corumbau, no extremo sul da Bahia, em parceria
-com a pousada e glamping O Canto de Jurema. O tom é acolhedor, sem dogmas
-religiosos e no ritmo de cada mulher.
+**para mulheres**, idealizado e conduzido por **Gaby Nunes**, com encontros
+em Corumbau, no extremo sul da Bahia, onde O Canto de Jurema é o espaço
+anfitrião. O tom é acolhedor, sem dogmas religiosos e no ritmo de cada mulher.
 
 **Vivências × hospedagem:** ainda **não existe pacote fechado** unindo
 hospedagem e vivências. A Atmanah vende as vivências e atendimentos; a
@@ -115,7 +115,8 @@ Regras da logo:
   da Gaby Nunes**. Ordem da home: Hero → proposta da Atmanah/Gaby → Quatro
   Portas (fotos reais das práticas) → "Jornadas & vivências anteriores"
   (galeria em perspectiva, vitrine principal) → Jornada → Pausa → Formatos →
-  "O Cenário · Corumbau, Bahia" → Contato.
+  Atmanah Brincar (bloco compacto) → "O Cenário · Corumbau, Bahia" → Contato.
+  Menu: Início · Sobre · Práticas · Jornada · Formatos · Brincar · Contato.
 - **Curadoria de locais:** Corumbau aparece **só como cenário**, num bloco
   compacto com no máximo 2 fotos amplas de natureza. Nada de vitrine de
   hotelaria (chalés, quartos, banheiro, piscina, café) no site. O Canto de
@@ -129,6 +130,36 @@ Regras da logo:
   e sem dogmas.
 
 ---
+
+## 5.1 Atmanah Brincar — vivências para mães e filhos
+
+Extensão da Atmanah para **mães solo e suas crianças**: práticas corporais e
+lúdicas conduzidas por Gaby Nunes em Corumbau, Bahia. Frase de apoio:
+"Vivências para mães e filhos: brincar, mover o corpo e descansar juntos, no
+ritmo da natureza."
+
+- **No site:** bloco compacto na home (depois de Formatos, `#brincar`) e página
+  própria `/brincar` (`brincar/index.html` + `brincar.jsx` + `brincar.css`).
+  Três formatos: *Vivência de um dia*, *Retiro mães & filhos* e *Colônia de
+  férias* (em breve). Sem datas, valores ou faixa etária definidos: a chamada
+  é sempre **"Lista de interesse"**, nunca reserva. Nenhum formato inclui
+  hospedagem.
+- **Logo oficial aprovada (v2, arco-íris colorido):** `public/brincar/`
+  - `logo-atmanah-brincar.svg` / `.png` — versão para fundo claro (Marfim).
+  - `logo-atmanah-brincar-invertida.svg` / `.png` — versão para fundo
+    `#132e1a`/Verde-Floresta (anel fino dourado no medalhão).
+  - A logo da Atmanah entra **sem alterações** dentro do arco-íris; textos em
+    contorno (ATMANAH em Cormorant 500, *Brincar* em itálico, "VIVÊNCIAS PARA
+    MÃES E FILHOS" em Instrument Sans). Não redesenhe nem troque as cores.
+- **Cores de apoio do Brincar** (só no arco-íris e em detalhes finos, nunca
+  como fundo ou texto): terracota `#D98C6F`, ocre `#DDA74A`, sálvia `#9DB08A`,
+  azul-lilás `#9FA9CB`. As cores principais continuam Marfim, Verde-Floresta e
+  Dourado.
+- **Imagens de crianças:** só com autorização por escrito de quem tem a
+  guarda. Até lá, apenas imagens sem rosto (mãos, pés, brinquedos, natureza)
+  ou a própria logo.
+- 6ª capa de destaque do Instagram: **Brincar** (arco-íris colorido no mesmo
+  medalhão das outras capas).
 
 ## 6. Regras para materiais do Instagram @atmanah.vivencias
 
@@ -204,7 +235,7 @@ aguardando avaliação) · **Pendente** (ainda não produzido).
 
 | Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
-| 01 | Seg | Carrossel de 3 fotos limpas (1080×1350) | Chalé na mata, Piscina de pedra, Oca cerimonial | Fotos reais do Canto de Jurema (`public/fotos/corumbau/`); sem fotos internas da Chapada | Pendente |
+| 01 | Seg | Carrossel 4 slides (1080×1350) | Capa Verde-Floresta "A Atmanah agora *em Corumbau.*" + 02 yoga à beira d'água "Corpo em presença." + 03 terapia "Escuta e cuidado." + 04 falésias "O cenário mudou. O cuidado continua." · www.atmanahvivencias.com | Práticas e Gaby no centro, sem vitrine da pousada; logo com anel dourado na capa | Aprovado (roteiro) · arte em aprovação |
 | 02 | Qua | Card editorial Verde-Floresta (1080×1350) | "Desacelerar não é parar *de viver.*" | Logo com anel dourado de 1px | Aprovado |
 | 03 | Sex | Carrossel 5 slides (1080×1350) | Capa "Quatro portas de entrada *para o corpo.*" + Yoga, Terapia, Meditação, Relaxamento | Capa Marfim com detalhe Verde-Oliva | Aprovado |
 
@@ -220,28 +251,42 @@ aguardando avaliação) · **Pendente** (ainda não produzido).
 
 | Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
-| 07 | Seg | Carrossel SCRL 4 slides (panorama 4320×1350 fatiado em 4 × 1080×1350) | "Um dia de vivência *em Corumbau*": 01 · Manhã (despertar no glamping), 02 · Tarde (piscina de pedra), 03 · Entardecer (oca com velas) | Fotos reais do site; fotos e linha de percurso cruzam os cortes; fundo passa de Marfim a Verde-Floresta; logo com anel dourado de 1px | Aprovado (Carrossel SCRL 4 slides) |
+| 07 | Seg | Carrossel SCRL 4 slides (panorama 4320×1350 fatiado em 4 × 1080×1350) | "Um dia de vivência *com a Atmanah*": 01 · Manhã (respiração e movimento, postura à beira do lago), 02 · Tarde (escuta, toque terapêutico e descanso), 03 · Entardecer (roda de partilha, oca com meditação) | Nova versão: práticas e Gaby no centro; fotos e linha de percurso cruzam os cortes; fundo passa de Marfim a Verde-Floresta; logo com anel dourado de 1px | Aprovado (roteiro) · arte em aprovação |
 | 08 | Qua | Card editorial Verde-Floresta (1080×1350) | "Sorte é abrir espaço para o que faz *a alma florescer.*" (simbolismo do trevo) | Logo com anel dourado de 1px | Em aprovação |
-| 09 | Sex | Capa de Reels 9:16 (1080×1920) | "Tour sensorial pelo Canto de Jurema" | Respeitar áreas seguras do Reels | Pendente |
+| 09 | Sex | Capa de Reels 9:16 (1080×1920) | "Respire com a gente · *um tour sensorial pela Atmanah*" | Cenas: mãos no tapete, respiração, yoga junto à água, toque terapêutico, falésias; áreas seguras do Reels | Aprovado (roteiro) · capa em aprovação |
 
 #### Semana 4 — Prova Social & Convite
 
 | Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
 | 10 | Seg | Foto de prática em grupo (1080×1350) | Relato real de participante | Foto e relato reais (a serem fornecidos) | Pendente |
-| 11 | Qua | Carrossel tira-dúvidas 5 slides: capa + 4 respostas (1080×1350) | Capa "Vai viajar sozinha para *uma imersão?*" + 01 · Como chegar ao refúgio?, 02 · Preciso ter experiência?, 03 · Como é a hospedagem?, 04 · O que está incluso? | Mesmo padrão do Post 03, alternando Marfim e Verde-Floresta; fotos: piscina de pedra, meditação, chalé glamping, terapia; logo com anel dourado nos fundos escuros | Aprovado |
+| 11 | Qua | Carrossel tira-dúvidas 5 slides: capa + 4 respostas (1080×1350) | Capa "Vai viajar sozinha para *uma imersão?*" + 01 · Como chegar ao refúgio?, 02 · Preciso ter experiência?, 03 · Como é a hospedagem?, 04 · O que está incluso? | Mesmo padrão do Post 03, alternando Marfim e Verde-Floresta; fotos: falésias, meditação, oca, terapia; resposta da hospedagem: opcional e contratada à parte, direto com O Canto de Jurema (sem prometer hospedagem); logo com anel dourado nos fundos escuros | Aprovado (revisado) · arte em aprovação |
 | 12 | Sex | Foto da oca com velas (1080×1350) | Convite oficial para a próxima imersão | Foto real | Pendente |
 
 ---
+
+#### Extra — Atmanah Brincar
+
+| Post | Dia | Formato | Conteúdo | Observação | Status |
+| --- | --- | --- | --- | --- | --- |
+| B1 | A definir | Carrossel 6 slides (1080×1350) | Capa Marfim "Brincar também *é cuidar.*" + Para mães solo e suas crianças · O que acontece nos encontros · Um tempo só seu · Formatos · CTA Verde-Floresta "Entre na *lista de interesse.*" | Logo oficial do Atmanah Brincar; sem fotos de crianças com rosto; www.atmanahvivencias.com | Aprovado (roteiro) · arte em aprovação |
+
+Em todas as legendas e stories, a chamada é "Conheça as vivências em
+www.atmanahvivencias.com" (link principal da bio). Localização dos posts:
+"Corumbau, Bahia"; O Canto de Jurema aparece só como espaço anfitrião.
 
 ## 7. Referências técnicas do site
 
 - Stack: React + Vite + Tailwind v4 (`package.json`, `vite.config.js`).
 - Página: `app.jsx`; estilos e tokens de cor: `atmanah.css` (`:root`).
 - Componentes: `components/` (galerias, marquee, som ambiente).
-- Domínio oficial: `https://atmanahvivencias.com` (use em `canonical`, `og:url`,
-  `og:image`, `sitemap.xml` e `robots.txt`).
+- Domínio oficial: `https://www.atmanahvivencias.com` (use em `canonical`,
+  `og:url`, `og:image`, `sitemap.xml` e `robots.txt`). O domínio sem `www` e
+  `*.vercel.app` redirecionam para ele (`vercel.json`).
+- Página do Atmanah Brincar: `https://www.atmanahvivencias.com/brincar`
+  (entrada extra do Vite em `vite.config.js`).
 - Links oficiais: Instagram `https://www.instagram.com/atmanah.vivencias/`,
-  link na bio `https://linktr.ee/Atmanah`; WhatsApp via variável
+  link principal da bio `https://www.atmanahvivencias.com` (Linktree
+  `https://linktr.ee/Atmanah` como opção secundária); WhatsApp via variável
   `VITE_WHATSAPP_URL`.
 - Testes: Playwright (`tests/`, `playwright.config.js`).
