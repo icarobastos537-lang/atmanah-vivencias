@@ -1,29 +1,10 @@
 const FADE_SECONDS = 1.5;
 const VOLUME = .25;
 
-function addSoundscape(context, output) {
-  const lowPass = context.createBiquadFilter();
-  lowPass.type = 'lowpass';
-  lowPass.frequency.value = 400;
-  lowPass.Q.value = 0;
-  lowPass.connect(output);
-
-  for (const [frequency, level] of [[174, .085], [216, .052], [324, .029]]) {
-    const tone = context.createOscillator();
-    const gain = context.createGain();
-    tone.type = 'sine';
-    tone.frequency.value = frequency;
-    gain.gain.value = level;
-    tone.connect(gain).connect(lowPass);
-    tone.start();
-  }
-}
-
 export function createAmbientAudio() {
   let context;
   let output;
   let player;
-  let generated = false;
   let playing = false;
   let revision = 0;
   let stopTimer = 0;
@@ -74,29 +55,15 @@ export function createAmbientAudio() {
       }
       const ready = context?.resume() ?? Promise.resolve();
 
-      if (!generated) {
-        try {
-          if (!player) {
-            player = new Audio();
-            player.loop = true;
-            player.preload = 'none';
-            player.volume = output ? 1 : 0;
-            if (output) context.createMediaElementSource(player).connect(output);
-            player.src = import.meta.env.BASE_URL + 'audio/ambiente.mp3';
-          }
-          await Promise.all([ready, player.play()]);
-        } catch (error) {
-          if (request !== revision) return false;
-          await ready;
-          if (request !== revision) return false;
-          if (!output) throw error;
-          player.pause();
-          addSoundscape(context, output);
-          generated = true;
-        }
-      } else {
-        await ready;
+      if (!player) {
+        player = new Audio();
+        player.loop = true;
+        player.preload = 'none';
+        player.volume = output ? 1 : 0;
+        if (output) context.createMediaElementSource(player).connect(output);
+        player.src = import.meta.env.BASE_URL + 'audio/ambiente.mp3';
       }
+      await Promise.all([ready, player.play()]);
 
       if (request !== revision) return false;
       playing = true;
