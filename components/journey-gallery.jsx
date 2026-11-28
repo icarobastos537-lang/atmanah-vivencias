@@ -1,6 +1,6 @@
 import React, {useLayoutEffect, useRef, useState} from 'react';
 
-export function JourneyGallery({scenes, gridSizes}) {
+export function JourneyGallery({scenes, gridSizes, whatsappHref}) {
   const [index, setIndex] = useState(null);
   const dialog = useRef(null);
   const trigger = useRef(null);
@@ -76,9 +76,21 @@ export function JourneyGallery({scenes, gridSizes}) {
         </figure>
         <div className="journey-dialog-footer">
           <button type="button" className="journey-control" aria-label="Foto anterior" onClick={() => move(-1)}>←</button>
-          <div aria-live="polite" aria-atomic="true">
-            <h3 id="journey-photo-title">{scene.title}</h3>
-            <p>{scene.caption}</p>
+          <div className="journey-dialog-description">
+            <div aria-live="polite" aria-atomic="true">
+              <h3 id="journey-photo-title">{scene.title}</h3>
+              <p>{scene.description}</p>
+            </div>
+            {whatsappHref
+              ? <a className="journey-date-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                Consultar datas no WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+              : <a className="journey-date-link" href="#contato" onClick={() => {
+                trigger.current = null;
+                dialog.current.close();
+              }}>
+                Consultar datas <span aria-hidden="true">↗</span>
+              </a>}
           </div>
           <button type="button" className="journey-control" aria-label="Próxima foto" onClick={() => move(1)}>→</button>
         </div>

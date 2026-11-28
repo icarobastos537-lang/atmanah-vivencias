@@ -478,3 +478,58 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .hero :is(.hero-light, .photo-pan, .hero-particles) { translate: none !important; }
 }
+
+.manifesto-copy > p + p { margin-top: .85rem; }
+.manifesto-copy h2 { margin-bottom: 1rem; }
+.retreat-formats { padding-block: clamp(3.75rem, 8vw, 8rem); background: var(--paper); }
+.retreat-formats h2 { margin-top: .6rem; }
+.retreat-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 6.5rem);
+}
+.retreat-options li { padding-block: 1rem; border-top: 2px solid #e5c896; }
+.retreat-options h3 { margin-block: .45rem .75rem; }
+.retreat-options li > p:last-child { max-width: 37ch; }
+.retreat-faq { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(1rem, 5vw, 5rem); }
+.retreat-faq h2 { font-size: clamp(2.6rem, 5vw, 4.7rem); }
+.retreat-faq details { border-top: 1px solid var(--line); }
+.retreat-faq details:last-child { border-bottom: 1px solid var(--line); }
+.retreat-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding-block: .95rem;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+.retreat-faq summary::-webkit-details-marker { display: none; }
+.retreat-faq summary::after { content: "+"; color: var(--olive); font-size: 1.25rem; line-height: 1; }
+.retreat-faq details[open] summary::after { content: "−"; }
+.retreat-faq details p { max-width: 55ch; padding: 0 1.2rem 1rem 0; }
+.journey-dialog[open] { grid-template-rows: auto minmax(8rem, 1fr) auto; overflow-y: auto; }
+.journey-dialog-description { max-width: 55ch; min-width: 0; }
+.journey-dialog-description h3 { text-wrap: balance; }
+.journey-dialog-description p { margin-top: .45rem; }
+.journey-date-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  color: #e5c896;
+  font-size: .83rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.hero-subtitle { max-width: 45ch; }
+.hero .eyebrow { max-width: 58ch; }
+@media (max-width: 700px) {
+  .retreat-options, .retreat-faq { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.4rem, 10.5vw, 4.85rem); }
+  .hero .accent { font-size: 1.21em; }
+  .hero .eyebrow { max-width: 37ch; }
+  .journey-dialog-description p { font-size: .84rem; }
+}

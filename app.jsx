@@ -45,20 +45,56 @@ const whatsappHref = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(whatsapp
 
 const navSections = [
   ['inicio', 'Início'], ['sobre', 'Sobre'], ['vivencias', 'Práticas'],
-  ['jornada', 'Jornada'], ['imersoes', 'Imersões'], ['contato', 'Contato'],
+  ['jornada', 'Jornada'], ['formatos', 'Formatos'], ['contato', 'Contato'],
 ];
 
 const journeyGridSizes = '(min-width: 801px) and (min-resolution: 1.5dppx) 900px, (min-width: 801px) 1200px, 44vw';
 
 const journeyScenes = [
-  ['Yoga', 'O corpo encontra o ritmo da água.', 'Mulher praticando yoga junto à água', 1600, [yogaCompact, yogaHero, yogaStudio, yogaRetina]],
-  ['Balanço', 'O horizonte embala a pausa.', 'Balanço de madeira voltado para as montanhas', 1600, [balancoCompact, balanco, balancoStudio, balancoRetina]],
-  ['Meditação', 'Uma respiração de cada vez.', 'Mulher sentada com as mãos acima da cabeça, refletida na água', 2133, [meditacaoCompact, meditacao, meditacaoStudio, meditacaoRetina]],
-  ['Relaxamento', 'O descanso também tem seu tempo.', 'Mulher deitada sobre um tapete entre pedras e vegetação', 1600, [relaxamentoCompact, relaxamento, relaxamentoStudio, relaxamentoRetina]],
-  ['Terapia', 'Há espaço para o que se sente.', 'Duas mulheres durante uma vivência ao ar livre', 1600, [terapiaCompact, terapia, terapiaStudio, terapiaRetina]],
-  ['Cartas', 'Uma imagem abre espaço para a pergunta.', 'Mão segurando cartas ilustradas ao ar livre', 1600, [cartasCompact, cartas, cartasStudio, cartasRetina]],
-].map(([title, caption, alt, height, sources]) => ({
-  title, caption, alt, width: 1200, height, src: sources[0], fullSrc: sources[3],
+  [
+    'Massoterapia & Reiki',
+    'Toque cuidadoso e um tempo para soltar as tensões.',
+    'Massoterapia integrada ao Reiki em uma sessão de cuidado corporal. O toque é ajustado ao seu conforto, com tempo para perceber o corpo e descansar.',
+    'Mulher deitada sobre um tapete entre pedras e vegetação',
+    1600, [relaxamentoCompact, relaxamento, relaxamentoStudio, relaxamentoRetina],
+  ],
+  [
+    'Yoga & Movimento Consciente',
+    'Respiração e movimento no ritmo do seu corpo.',
+    'Práticas guiadas de respiração, posturas e movimento consciente. As propostas podem ser adaptadas ao seu ritmo e à sua familiaridade com o yoga.',
+    'Mulher praticando yoga junto à água',
+    1600, [yogaCompact, yogaHero, yogaStudio, yogaRetina],
+  ],
+  [
+    'Meditação & Silêncio',
+    'Uma pausa para ouvir o que o dia costuma encobrir.',
+    'Meditação guiada e momentos de silêncio para observar a respiração, as sensações do corpo e o que está presente, com espaço para cada mulher encontrar seu modo de participar.',
+    'Mulher sentada com as mãos acima da cabeça, refletida na água',
+    2133, [meditacaoCompact, meditacao, meditacaoStudio, meditacaoRetina],
+  ],
+  [
+    'Dança Circular & Oca',
+    'Movimento em roda e encontro na oca terapêutica.',
+    'Na oca terapêutica, a dança circular convida ao encontro por meio de passos compartilhados, música e atenção ao grupo. A roda acolhe quem está dançando pela primeira vez.',
+    'Mão segurando cartas ilustradas ao ar livre',
+    1600, [cartasCompact, cartas, cartasStudio, cartasRetina],
+  ],
+  [
+    'Terapias Integrativas & Saúde Mental',
+    'ThetaHealing e Constelação Familiar em práticas de escuta e reflexão.',
+    'Encontros com terapeutas convidados voltados à escuta e à saúde emocional. Conforme a programação, as vivências podem incluir ThetaHealing e Constelação Familiar.',
+    'Duas mulheres durante uma vivência ao ar livre',
+    1600, [terapiaCompact, terapia, terapiaStudio, terapiaRetina],
+  ],
+  [
+    'Passeios Terapêuticos & Natureza',
+    'Tempo ao ar livre para caminhar, observar e fazer uma pausa.',
+    'Passeios em meio à natureza de Corumbau, com caminhadas e pausas para observar a paisagem e perceber o entorno. O percurso depende da proposta de cada encontro.',
+    'Balanço de madeira voltado para as montanhas',
+    1600, [balancoCompact, balanco, balancoStudio, balancoRetina],
+  ],
+].map(([title, caption, description, alt, height, sources]) => ({
+  title, caption, description, alt, width: 1200, height, src: sources[0], fullSrc: sources[3],
   srcSet: sources.map((src, index) => src + ' ' + [850, 1200, 1800, 2400][index] + 'w').join(', '),
 }));
 
@@ -291,16 +327,16 @@ function Hero() {
     {ripple && <span key={ripple.id} className="hero-ripple" aria-hidden="true"
       style={{left: ripple.x, top: ripple.y}} onAnimationEnd={() => setRipple(null)}/>}
     <div className="shell hero-content" data-reveal data-stagger>
-      <p className="eyebrow">VIVÊNCIAS PARA MULHERES</p>
+      <p className="eyebrow">SPA HOLÍSTICO &amp; IMERSÕES PARA MULHERES · CORUMBAU, BAHIA</p>
       <h1 id="hero-title"><span className="line"><span>RESPIRE.</span></span>{' '}
-        <span className="line"><span>CONECTE-SE.</span></span>{' '}
-        <span className="line accent"><span>Floresça.</span></span></h1>
-      <p className="hero-subtitle">Um encontro com seu corpo, sua natureza e sua essência.</p>
+        <span className="line"><span>DESACELERE.</span></span>{' '}
+        <span className="line accent"><span>Reconecte-se.</span></span></h1>
+      <p className="hero-subtitle">Um refúgio em meio à natureza de Corumbau para cuidar do corpo, silenciar a mente e equilibrar as emoções — sem dogmas, no seu ritmo.</p>
       <div className="hero-actions">
         <span className="hero-magnet" ref={magnet}>
-          <a className="button hero-primary" href="#contato">Planejar uma vivência <span aria-hidden="true">→</span></a>
+          <a className="button hero-primary" href="#contato">Quero viver essa imersão <span aria-hidden="true">→</span></a>
         </span>
-        <a className="hero-secondary" href="#jornada">Conhecer a jornada <span aria-hidden="true">↘</span></a>
+        <a className="hero-secondary" href="#jornada">Conhecer as vivências <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>;
@@ -349,6 +385,46 @@ function Pause() {
   </section>;
 }
 
+const retreatFormats = [
+  ['Imersão de 1 Dia & Workshops', 'Um encontro de um dia ou um workshop para experimentar uma prática e reservar tempo para o cuidado em Corumbau.'],
+  ['Retiro de 3 Dias', 'Três dias para desacelerar e alternar práticas guiadas, convivência e tempo de descanso.'],
+  ['Jornada Profunda de 5 Dias', 'Cinco dias de vivências em Corumbau, com hospedagem e pensão completa.'],
+];
+
+const retreatQuestions = [
+  ['Preciso ter experiência prévia?', 'Você pode participar mesmo que seja seu primeiro contato com as práticas. As propostas são guiadas e você pode acompanhar no seu ritmo.'],
+  ['Preciso seguir alguma crença?', 'As atividades são conduzidas sem dogmas. Você pode participar com suas próprias convicções, no seu ritmo.'],
+  ['O que está incluso?', 'A Jornada Profunda de 5 Dias inclui hospedagem e pensão completa. Para a imersão de um dia, os workshops e o retiro de três dias, consulte a programação e os itens incluídos na data escolhida.'],
+  ['Onde acontecem as vivências?', 'A base da Atmanah fica em Corumbau, no sul da Bahia, em parceria com uma pousada que conta com uma oca terapêutica. O ponto de encontro e as orientações de chegada são compartilhados na consulta da data.'],
+];
+
+function RetreatFormats() {
+  return <section className="retreat-formats" id="formatos" aria-labelledby="formats-title">
+    <div className="shell">
+      <div data-reveal data-stagger>
+        <p className="eyebrow">IMERSÕES EM CORUMBAU</p>
+        <h2 id="formats-title">Formatos de <em>vivência.</em></h2>
+      </div>
+      <ul className="retreat-options">
+        {retreatFormats.map(([title, description]) => <li key={title} data-reveal data-stagger>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>)}
+      </ul>
+
+      <div className="retreat-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" data-reveal>Perguntas <em>essenciais.</em></h2>
+        <div>
+          {retreatQuestions.map(([question, answer]) => <details name="atmanah-faq" key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>)}
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
 function App() {
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -377,7 +453,13 @@ function App() {
               width="1200" height="1600" loading="lazy"
               alt="Duas mulheres se apoiam pelas mãos junto a uma cachoeira"/>
           </figure>
-          <div data-reveal data-stagger><p className="eyebrow">SOBRE A ATMANAH</p><h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2><p>A Atmanah reúne vivências, imersões e hospedagem. O movimento, a escuta e o silêncio têm espaço nas experiências presenciais e online.</p><a className="text-link" href="#vivencias">Conheça as práticas <span aria-hidden="true">↘</span></a></div>
+          <div className="manifesto-copy" data-reveal data-stagger>
+            <p className="eyebrow">SOBRE A ATMANAH</p>
+            <h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2>
+            <p>A Atmanah começou com encontros no Rio de Janeiro e ganhou uma nova forma na Chapada dos Veadeiros, com a experiência de hospedagem terapêutica. Hoje, tem base em Corumbau, na Bahia, em parceria com uma pousada com oca terapêutica e uma rede de terapeutas convidados.</p>
+            <p>As vivências integram corpo, mente e emoções. Entre as especialidades estão massoterapia integrada ao Reiki, ThetaHealing, movimento consciente, dança circular e práticas voltadas à saúde emocional.</p>
+            <a className="text-link" href="#jornada">Conheça as vivências <span aria-hidden="true">↘</span></a>
+          </div>
         </div>
       </section>
       <section className="shell practices" id="vivencias" aria-labelledby="practice-title">
@@ -392,15 +474,16 @@ function App() {
           </div>
         </BentoGrid>
       </section>
-      <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes}/>
+      <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes} whatsappHref={whatsappHref}/>
       <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
         <figure className="immersions-photo"><img className="object-cover" src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
         <div className="shell immersions-copy">
-          <div data-reveal data-stagger><h2 id="immersions-title">Imersões e <em>hospedagem.</em></h2><p>Experiências para mulheres que querem reservar mais tempo para o movimento, a escuta e a pausa.</p><a className="button" href="#contato">Planejar minha reserva <span aria-hidden="true">→</span></a></div>
+          <div data-reveal data-stagger><h2 id="immersions-title">Imersões em <em>Corumbau.</em></h2><p>Na oca terapêutica e em meio à natureza, as práticas de movimento, escuta e pausa ganham tempo para acontecer.</p><a className="button" href="#formatos">Ver os formatos <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
       <Pause/>
-      <section className="shell contact editorial-contact" data-reveal id="contato" aria-labelledby="contact-title">
+      <RetreatFormats/>
+      <section className="shell contact editorial-contact" data-reveal id="contato" tabIndex={-1} aria-labelledby="contact-title">
         <div data-reveal data-stagger><h2 id="contact-title">Converse com <em>a Atmanah.</em></h2><p>Consulte datas, disponibilidade e formas de reservar sua vivência.</p><div className="contact-links">{whatsappHref && <a className="button" href={whatsappHref} target="_blank" rel="noopener noreferrer">Reservas pelo WhatsApp <span aria-hidden="true">↗</span></a>}<ShimmerButton href={linkInBio}><Globe/> Consultar datas e reservas <span aria-hidden="true">↗</span></ShimmerButton><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></div></div>
         <img className="object-cover" src={cartas} srcSet={cartasCompact + " 850w, " + cartas + " 1200w, " + cartasStudio + " 1800w, " + cartasRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 45vw" width="1200" height="1600" loading="lazy" alt="Mão segurando cartas ilustradas ao ar livre"/>
       </section>
