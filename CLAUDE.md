@@ -202,7 +202,7 @@ aguardando avaliação) · **Pendente** (ainda não produzido).
 
 | Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
-| 07 | Seg | Carrossel de 3 fotos limpas (1080×1350) | "Como é um dia de vivência em Corumbau": Manhã na oca, Descanso na piscina de pedra, Roda ao entardecer | Fotos reais | Pendente |
+| 07 | Seg | Carrossel SCRL 4 slides (panorama 4320×1350 fatiado em 4 × 1080×1350) | "Um dia de vivência *em Corumbau*": 01 · Manhã (despertar no glamping), 02 · Tarde (piscina de pedra), 03 · Entardecer (oca com velas) | Fotos reais do site; fotos e linha de percurso cruzam os cortes; fundo passa de Marfim a Verde-Floresta; logo com anel dourado de 1px | Aprovado (Carrossel SCRL 4 slides) |
 | 08 | Qua | Card editorial Verde-Floresta (1080×1350) | "Sorte é abrir espaço para o que faz *a alma florescer.*" (simbolismo do trevo) | Logo com anel dourado de 1px | Em aprovação |
 | 09 | Sex | Capa de Reels 9:16 (1080×1920) | "Tour sensorial pelo Canto de Jurema" | Respeitar áreas seguras do Reels | Pendente |
 
@@ -211,7 +211,7 @@ aguardando avaliação) · **Pendente** (ainda não produzido).
 | Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
 | 10 | Seg | Foto de prática em grupo (1080×1350) | Relato real de participante | Foto e relato reais (a serem fornecidos) | Pendente |
-| 11 | Qua | Carrossel tira-dúvidas 4 slides (1080×1350) | "Vai viajar sozinha para uma imersão?": Como chegar em Corumbau, Preciso ter experiência?, Como são os chalés, O que está incluso | Usar as informações do site (seções "Como chegar" e "Perguntas essenciais") | Pendente |
+| 11 | Qua | Carrossel tira-dúvidas 5 slides: capa + 4 respostas (1080×1350) | "Vai viajar sozinha para uma imersão?": Como chegar em Corumbau, Preciso ter experiência?, Como são os chalés, O que está incluso | Usar as informações do site (seções "Como chegar" e "Perguntas essenciais") | Em aprovação |
 | 12 | Sex | Foto da oca com velas (1080×1350) | Convite oficial para a próxima imersão | Foto real | Pendente |
 
 ---
