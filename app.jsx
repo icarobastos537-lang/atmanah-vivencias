@@ -100,9 +100,9 @@ const journeyScenes = [
 
 const juremaScenes = [
   ['oca-cerimonial.jpg', 'Abrigos de barro', 'Por dentro e por fora, um lugar para pousar.', 'Montagem com quartos, cortinas e fachada de um chalé do glamping', 701, 855],
-  ['chale-glamping.jpg', 'Chalé do glamping', 'Uma rede à sombra, entre as árvores.', 'Chalé triangular cercado de vegetação, com uma rede vermelha na varanda', 861, 582],
-  ['piscina-pedra.jpg', 'Piscina de pedra', 'Entre um mergulho e uma página.', 'Montagem com a piscina de pedra natural e uma pessoa lendo à beira da água', 712, 851],
-  ['espaco-jurema.jpg', 'Detalhes do espaço', 'A luz encontra a madeira.', 'Bancada de madeira, plantas e espelho em um banheiro iluminado', 600, 806],
+  ['chale-glamping.jpg', 'Chalé do glamping', 'Uma rede à sombra, entre as árvores.', 'Chalé triangular cercado de vegetação, com uma rede vermelha na varanda', 858, 582],
+  ['piscina-pedra.jpg', 'Piscina de pedra', 'Entre um mergulho e uma página.', 'Montagem com a piscina de pedra natural e uma pessoa lendo à beira da água', 712, 819],
+  ['espaco-jurema.jpg', 'Detalhes do espaço', 'A luz encontra a madeira.', 'Bancada de madeira, plantas e espelho em um banheiro iluminado', 597, 806],
   ['piscina-pedra-2.jpg', 'Piscina entre as árvores', 'Água cercada de pedra e mata.', 'Vista ampla da piscina, das pedras naturais e do deque junto à vegetação', 1177, 801],
   ['chales-internos.jpg', 'À luz de velas', 'Tecidos, cores e a calma da luz baixa.', 'Interior triangular com tecidos coloridos, almofadas e velas', 641, 862],
 ].map(([file, title, caption, alt, width, height]) => ({
@@ -493,7 +493,7 @@ function App() {
             <p className="eyebrow">O ESPAÇO PARCEIRO</p>
             <h2 id="immersions-title">O Canto de Jurema <em>· Corumbau, BA</em></h2>
             <p>A pousada e glamping acolhe as vivências em Corumbau. Os chalés de barro, a piscina de pedra natural e a oca dedicada às práticas deixam espaço para o descanso entre os encontros.</p>
-            <p className="jurema-rating">Hospitalidade reconhecida <span aria-hidden="true">·</span> <span>5.0 Google</span> <span aria-hidden="true">·</span> <span>4.97 Airbnb</span> <span aria-hidden="true">·</span> <span>10 Booking (gestão)</span></p>
+            <p className="jurema-rating">Hospitalidade reconhecida <span aria-hidden="true">·</span> <span>5.0 Google</span> <span aria-hidden="true">·</span> <span>4.97 Airbnb</span> <span aria-hidden="true">·</span> <span>10 Booking</span></p>
           </div>
           <PartnerGallery scenes={juremaScenes}/>
           <a className="text-link jurema-arrival" href="#chegar">Como chegar <span aria-hidden="true">↓</span></a>
