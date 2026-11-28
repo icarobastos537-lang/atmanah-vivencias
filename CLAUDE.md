@@ -159,6 +159,30 @@ reservas" · link na bio · @atmanah.vivencias).
 - [ ] A peça alterna corretamente com a anterior (foto limpa ↔ card editorial)
 - [ ] Texto curto, acolhedor, sem dogmas e sem promessas de cura
 
+### Regra de produção: uma peça por vez
+
+- Gere **apenas uma peça por vez**, mostre a imagem e **aguarde a aprovação
+  explícita** da responsável antes de criar a próxima.
+- Ajustes pedidos numa peça são feitos e reapresentados antes de seguir.
+- Não gere lotes nem antecipe peças futuras do calendário sem pedido.
+- Artes geradas não entram no repositório do site; nenhum arquivo do site é
+  alterado para produzi-las.
+
+### Detalhes já aprovados
+
+- Nos cards de fundo Verde-Floresta, a logo recebe um anel fino dourado
+  (1px `#D8C79B`, 3px de respiro), sem caixa atrás e sem alterar o SVG.
+
+### Calendário editorial
+
+Registre aqui cada peça confirmada pela responsável (semana, post, dia,
+formato e conteúdo). Não invente entradas: o calendário completo deve vir da
+responsável.
+
+| Semana | Post | Dia | Formato | Conteúdo | Status |
+| --- | --- | --- | --- | --- | --- |
+| 2 | 05 | Quarta-feira | Card editorial 1080×1350, fundo Marfim | "Você não precisa estar pronta para começar. *Só precisa chegar.*" (itálico Verde-Oliva) + logo original na base | Em aprovação |
+
 ---
 
 ## 7. Referências técnicas do site
