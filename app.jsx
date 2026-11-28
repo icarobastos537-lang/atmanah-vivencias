@@ -26,7 +26,7 @@ import balancoCompact from './fotos/estudio/balanco-850.webp';
 
 
 
-import {JourneyGallery} from './components/journey-gallery.jsx';
+import {JourneyGallery, PartnerGallery} from './components/journey-gallery.jsx';
 import {AmbientSound} from './components/ambient-sound.jsx';
 import meditacaoCompact from './fotos/estudio/meditacao-850.webp';
 import meditacao from './fotos/estudio/meditacao-1200.webp';
@@ -96,6 +96,17 @@ const journeyScenes = [
 ].map(([title, caption, description, alt, height, sources]) => ({
   title, caption, description, alt, width: 1200, height, src: sources[0], fullSrc: sources[3],
   srcSet: sources.map((src, index) => src + ' ' + [850, 1200, 1800, 2400][index] + 'w').join(', '),
+}));
+
+const juremaScenes = [
+  ['oca-cerimonial.jpg', 'Abrigos de barro', 'Por dentro e por fora, um lugar para pousar.', 'Montagem com quartos, cortinas e fachada de um chalé do glamping', 701, 855],
+  ['chale-glamping.jpg', 'Chalé do glamping', 'Uma rede à sombra, entre as árvores.', 'Chalé triangular cercado de vegetação, com uma rede vermelha na varanda', 861, 582],
+  ['piscina-pedra.jpg', 'Piscina de pedra', 'Entre um mergulho e uma página.', 'Montagem com a piscina de pedra natural e uma pessoa lendo à beira da água', 712, 851],
+  ['espaco-jurema.jpg', 'Detalhes do espaço', 'A luz encontra a madeira.', 'Bancada de madeira, plantas e espelho em um banheiro iluminado', 600, 806],
+  ['piscina-pedra-2.jpg', 'Piscina entre as árvores', 'Água cercada de pedra e mata.', 'Vista ampla da piscina, das pedras naturais e do deque junto à vegetação', 1177, 801],
+  ['chales-internos.jpg', 'À luz de velas', 'Tecidos, cores e a calma da luz baixa.', 'Interior triangular com tecidos coloridos, almofadas e velas', 641, 862],
+].map(([file, title, caption, alt, width, height]) => ({
+  src: import.meta.env.BASE_URL + 'fotos/corumbau/' + file, title, caption, alt, width, height,
 }));
 
 const experiences = [
@@ -336,7 +347,7 @@ function Hero() {
         <span className="hero-magnet" ref={magnet}>
           <a className="button hero-primary" href="#contato">Quero viver essa imersão <span aria-hidden="true">→</span></a>
         </span>
-        <a className="hero-secondary" href="#jornada">Conhecer as vivências <span aria-hidden="true">↓</span></a>
+        <a className="hero-secondary" href="#jornada">Conhecer as vivências <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M8 2.5v10m-4-4 4 4 4-4"/></svg></a>
       </div>
     </div>
   </section>;
@@ -476,15 +487,16 @@ function App() {
           </div>
         </div>
       </section>
-      <section className="immersions" id="imersoes" aria-labelledby="immersions-title">
-        <figure className="immersions-photo"><img className="object-cover" src={terapia} srcSet={terapiaCompact + " 850w, " + terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"} sizes="(max-width: 700px) 100vw, 55vw" width="1200" height="1600" loading="lazy" alt="Duas mulheres durante uma vivência ao ar livre"/></figure>
-        <div className="shell immersions-copy">
-          <div className="jurema-copy" data-reveal data-stagger>
+      <section className="jurema" id="imersoes" aria-labelledby="immersions-title">
+        <div className="shell">
+          <div className="jurema-intro" data-reveal data-stagger>
             <p className="eyebrow">O ESPAÇO PARCEIRO</p>
-            <h2 id="immersions-title">O Canto de<br/><em>Jurema.</em></h2>
+            <h2 id="immersions-title">O Canto de Jurema <em>· Corumbau, BA</em></h2>
             <p>A pousada e glamping acolhe as vivências em Corumbau. Os chalés de barro, a piscina de pedra natural e a oca dedicada às práticas deixam espaço para o descanso entre os encontros.</p>
-            <a className="button" href="#chegar">Como chegar <span aria-hidden="true">↓</span></a>
+            <p className="jurema-rating">Hospitalidade reconhecida <span aria-hidden="true">·</span> <span>5.0 Google</span> <span aria-hidden="true">·</span> <span>4.97 Airbnb</span> <span aria-hidden="true">·</span> <span>10 Booking (gestão)</span></p>
           </div>
+          <PartnerGallery scenes={juremaScenes}/>
+          <a className="text-link jurema-arrival" href="#chegar">Como chegar <span aria-hidden="true">↓</span></a>
         </div>
       </section>
       <section className="shell practices" id="vivencias" aria-labelledby="practice-title">
