@@ -175,13 +175,44 @@ reservas" · link na bio · @atmanah.vivencias).
 
 ### Calendário editorial
 
-Registre aqui cada peça confirmada pela responsável (semana, post, dia,
-formato e conteúdo). Não invente entradas: o calendário completo deve vir da
-responsável.
+Instagram **@atmanah.vivencias** · 3 posts por semana: **segunda, quarta e
+sexta**. Produza na ordem pedida pela responsável, uma peça por vez, e
+atualize o status aqui a cada aprovação. Não invente entradas novas.
 
-| Semana | Post | Dia | Formato | Conteúdo | Status |
+Status: **Aprovado** (liberado pela responsável) · **Em aprovação** (gerado,
+aguardando avaliação) · **Pendente** (ainda não produzido).
+
+#### Semana 1 — Reposicionamento Corumbau
+
+| Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
-| 2 | 05 | Quarta-feira | Card editorial 1080×1350, fundo Marfim | "Você não precisa estar pronta para começar. *Só precisa chegar.*" (itálico Verde-Oliva) + logo original na base | Em aprovação |
+| 01 | Seg | Carrossel de 4 fotos limpas (1080×1350) | Chalé na mata, Piscina de pedra, Oca cerimonial, Banho artesanal | Fotos reais do site (`public/fotos/corumbau/`) | Pendente |
+| 02 | Qua | Card editorial Verde-Floresta (1080×1350) | "Desacelerar não é parar *de viver.*" | Logo com anel dourado de 1px | Aprovado |
+| 03 | Sex | Carrossel 5 slides (1080×1350) | Capa "Quatro portas de entrada *para o corpo.*" + Yoga, Terapia, Meditação, Relaxamento | Capa Marfim com detalhe Verde-Oliva | Aprovado |
+
+#### Semana 2 — Autoridade & Gaby Nunes
+
+| Post | Dia | Formato | Conteúdo | Observação | Status |
+| --- | --- | --- | --- | --- | --- |
+| 04 | Seg | Foto única limpa (1080×1350) | Gaby Nunes na natureza + legenda de propósito | Foto real (a ser fornecida) | Pendente |
+| 05 | Qua | Card editorial Marfim (1080×1350) | "Você não precisa estar pronta para começar. *Só precisa chegar.*" | Itálico Verde-Oliva, sem dourado | Aprovado |
+| 06 | Sex | Capa de Reels 9:16 (1080×1920) | "Respire comigo por 15 segundos" | Respeitar áreas seguras do Reels | Pendente |
+
+#### Semana 3 — Rotina de Imersão & Simbolismo
+
+| Post | Dia | Formato | Conteúdo | Observação | Status |
+| --- | --- | --- | --- | --- | --- |
+| 07 | Seg | Carrossel de 3 fotos limpas (1080×1350) | "Como é um dia de vivência em Corumbau": Manhã na oca, Descanso na piscina de pedra, Roda ao entardecer | Fotos reais | Pendente |
+| 08 | Qua | Card editorial Verde-Floresta (1080×1350) | "Sorte é abrir espaço para o que faz *a alma florescer.*" (simbolismo do trevo) | Logo com anel dourado de 1px | Em aprovação |
+| 09 | Sex | Capa de Reels 9:16 (1080×1920) | "Tour sensorial pelo Canto de Jurema" | Respeitar áreas seguras do Reels | Pendente |
+
+#### Semana 4 — Prova Social & Convite
+
+| Post | Dia | Formato | Conteúdo | Observação | Status |
+| --- | --- | --- | --- | --- | --- |
+| 10 | Seg | Foto de prática em grupo (1080×1350) | Relato real de participante | Foto e relato reais (a serem fornecidos) | Pendente |
+| 11 | Qua | Carrossel tira-dúvidas 4 slides (1080×1350) | "Vai viajar sozinha para uma imersão?": Como chegar em Corumbau, Preciso ter experiência?, Como são os chalés, O que está incluso | Usar as informações do site (seções "Como chegar" e "Perguntas essenciais") | Pendente |
+| 12 | Sex | Foto da oca com velas (1080×1350) | Convite oficial para a próxima imersão | Foto real | Pendente |
 
 ---
 
