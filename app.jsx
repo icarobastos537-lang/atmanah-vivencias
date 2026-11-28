@@ -46,6 +46,8 @@ const practiceGallery = [
   ['vivencia-cachoeira-02.webp', 'Terapeuta de manto laranja cuida de uma mulher deitada sobre uma canga azul, à beira de um lago na mata'],
   ['vivencia-cachoeira-03.webp', 'Terapeuta de pé segura as mãos de uma mulher deitada sobre as pedras, com uma cachoeira ao fundo'],
   ['vivencia-cachoeira-04.webp', 'Mulher de calça branca em postura de yoga sobre um tapete, à beira de um lago cercado de mata'],
+  ['vivencia-cachoeira-postura-01.webp', 'Mulher de roupa branca em postura de yoga com um braço erguido, sobre um tapete à beira de um lago na mata'],
+  ['vivencia-cachoeira-postura-02.webp', 'Mulher de roupa branca em postura de yoga com o tronco inclinado à frente, sobre um tapete à beira de um lago'],
 ];
 const instagram = 'https://www.instagram.com/atmanah.vivencias/';
 const linkInBio = 'https://linktr.ee/Atmanah';
@@ -107,12 +109,14 @@ const journeyScenes = [
   srcSet: sources.map((src, index) => src + ' ' + [850, 1200, 1800, 2400][index] + 'w').join(', '),
 }));
 
+// Somente o espaço atual: O Canto de Jurema, Corumbau (BA). Nada da Chapada aqui.
 const juremaScenes = [
-  ['chale-glamping.jpg', 'O chalé', 'Chalés integrados à mata nativa', 'Chalé de madeira cercado de vegetação, com uma rede vermelha na varanda', 858, 582],
-  ['chales-internos.jpg', 'A oca', 'Oca cerimonial para práticas e silêncio', 'Interior da oca com fitas coloridas, almofadas e velas acesas', 641, 862],
-  ['piscina-pedra-2.jpg', 'A piscina', 'Piscina natural de pedra e deck de madeira', 'Piscina de pedra natural cercada de mata, com deck de madeira e espreguiçadeiras', 1177, 801],
+  ['corumbau-chale-glamping.webp', 'O chalé', 'Chalés integrados à mata nativa', 'Chalé de madeira cercado de vegetação, com uma rede vermelha na varanda', 858, 582],
+  ['corumbau-oca-cerimonial.webp', 'A oca', 'Oca cerimonial para práticas e silêncio', 'Interior da oca com fitas coloridas, almofadas e velas acesas', 641, 862],
+  ['corumbau-piscina-pedra-deck.webp', 'A piscina', 'Piscina natural de pedra e deck de madeira', 'Piscina de pedra natural cercada de mata, com deck de madeira e espreguiçadeiras', 1177, 801],
+  ['corumbau-piscina-pedra-leitura.webp', 'O descanso', 'Leitura e descanso à beira da piscina', 'Mão segurando um livro aberto numa poltrona de vime, diante da piscina de pedra', 712, 387],
 ].map(([file, title, caption, alt, width, height]) => ({
-  src: import.meta.env.BASE_URL + 'fotos/corumbau/' + file, title, caption, alt, width, height,
+  src: media(file), title, caption, alt, width, height,
 }));
 
 const experiences = [
@@ -533,11 +537,18 @@ function App() {
             {experiences.map(([id, title, description]) => <article id={id} key={id} data-reveal data-stagger><h3>{title}</h3><p>{description}</p></article>)}
           </div>
         </BentoGrid>
-        <ul className="practice-gallery" aria-label="Momentos das vivências">
-          {practiceGallery.map(([file, alt]) => <li key={file} data-reveal data-stagger>
-            <img className="object-cover" src={media(file)} alt={alt} width="1600" height="2133" loading="lazy" decoding="async"/>
-          </li>)}
-        </ul>
+        <div className="past-journeys" aria-labelledby="past-journeys-title">
+          <div className="past-journeys-head" data-reveal data-stagger>
+            <p className="eyebrow">MEMÓRIAS DA ATMANAH</p>
+            <h3 id="past-journeys-title">Jornadas & vivências <em>anteriores.</em></h3>
+            <p>Registros de práticas na natureza em jornadas passadas, antes da nossa base em Corumbau.</p>
+          </div>
+          <ul className="practice-gallery" aria-label="Fotos de vivências anteriores na natureza">
+            {practiceGallery.map(([file, alt]) => <li key={file} data-reveal data-stagger>
+              <img className="object-cover" src={media(file)} alt={alt} width="1600" height="2133" loading="lazy" decoding="async"/>
+            </li>)}
+          </ul>
+        </div>
       </section>
       <JourneyGallery scenes={journeyScenes} gridSizes={journeyGridSizes} whatsappHref={whatsappHref}/>
       <Pause/>

@@ -563,7 +563,7 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   gap: clamp(1rem, 3vw, 2.15rem);
   margin-top: clamp(1.75rem, 4vw, 3.25rem);
 }
-.jurema-gallery li { grid-column: span 4; min-width: 0; }
+.jurema-gallery li { grid-column: span 3; min-width: 0; }
 .jurema-card { display: block; width: 100%; cursor: zoom-in; text-align: left; }
 .jurema-photo {
   position: relative;
@@ -594,8 +594,6 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   .jurema-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jurema-gallery li:nth-child(n) { grid-column: span 1; }
   .jurema-photo { height: auto; aspect-ratio: 4 / 5; }
-  .jurema-gallery li:first-child { grid-column: span 2; }
-  .jurema-gallery li:first-child .jurema-photo { aspect-ratio: 16 / 10; }
 }
 
 /* Barra de progresso de leitura */
@@ -664,7 +662,12 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   .timer-stage[data-active="true"] .breath-halo { animation: breath-halo 8s ease-in-out infinite; }
 }
 
-/* Galeria de vivências (fotos reais) */
-.practice-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
+/* Jornadas & vivências anteriores (fotos reais, separadas da hospedagem atual) */
+.past-journeys { margin-top: clamp(3rem, 7vw, 5.5rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid var(--line); }
+.past-journeys-head { max-width: 46rem; }
+.past-journeys-head .eyebrow { margin-bottom: .75rem; }
+.past-journeys-head h3 em { font-style: italic; color: var(--olive); }
+.past-journeys-head p:last-child { margin-top: .9rem; max-width: 52ch; }
+.practice-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
 .practice-gallery img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: .35rem; background: var(--sage); }
 @media (max-width: 700px) { .practice-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
