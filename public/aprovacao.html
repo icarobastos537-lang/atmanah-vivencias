@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aprovação de Conteúdo · Mês 01 — Atmanah Vivências</title>
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(aprovacao/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(aprovacao/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-display:swap;src:url(aprovacao/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2")}
+:root{--ivory:#f7f3ea;--paper:#faf7ef;--forest:#123c2d;--olive:#56613d;--gold:#e5c896;--sage:#eee5d3;--line:#d6c3a4;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--forest);font:16px/1.6 var(--sans)}
+img{display:block;max-width:100%;height:auto}
+.shell{width:min(100% - 32px,720px);margin-inline:auto}
+.eyebrow{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1;margin:0}
+em{font-style:italic;color:var(--olive)}
+.top{background:var(--forest);color:var(--ivory);padding:40px 0 36px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.brand img{width:52px;height:52px;border-radius:50%;outline:1px solid #d8c79b;outline-offset:3px}
+.brand span{font:500 1.6rem/.9 var(--serif);letter-spacing:.045em}
+.brand small{display:block;margin-top:6px;font:650 .5rem/1 var(--sans);letter-spacing:.28em}
+.top .eyebrow,.top em{color:var(--gold)}
+.top h1{font-size:clamp(2.6rem,10vw,4rem);letter-spacing:-.04em;margin:12px 0 16px}
+.top p.lead{margin:0;max-width:46ch;color:#faf5e7}
+.top ol{margin:20px 0 0;padding-left:1.2em;color:#faf5e7;font-size:.95rem}
+.top ol li{margin-bottom:6px}
+.weeks-nav{position:sticky;top:0;z-index:5;background:#f7f3eaf2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.weeks-nav .shell{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.weeks-nav a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:40px;font-size:.82rem;font-weight:600;color:var(--forest);text-decoration:none;background:var(--paper)}
+.grid-wrap{padding:40px 0 8px}
+.grid-wrap h2{font-size:2.2rem;letter-spacing:-.03em;margin:8px 0 6px}
+.grid-wrap .small{margin:0 0 16px}
+.ig-head{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.ig-head img{width:44px;height:44px}
+.ig-head b{display:block;font-size:.9rem}
+.ig-head span{font-size:.78rem;color:#5b5b55}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;padding-bottom:2px}
+.tile{position:relative;display:block;aspect-ratio:3/4;background:var(--sage);overflow:hidden;color:var(--forest);text-decoration:none}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile-num{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:20px;background:#123c2dd9;color:var(--ivory);font-size:.68rem;font-weight:700}
+.tile-multi{position:absolute;right:7px;top:5px;color:#fff;font-size:.95rem;text-shadow:0 1px 3px #0008}
+.tile-ph{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--olive);border:1.5px dashed var(--olive);margin:6px}
+.tile-ph b{font-size:1.3rem}
+.tile-flag{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:20px;background:var(--ivory);color:var(--olive);font-size:.62rem;font-weight:700}
+.small{font-size:.82rem;color:#5b5b55}
+.week{padding:48px 0 8px;scroll-margin-top:56px}
+.week-head{border-top:2px solid var(--gold);padding-top:18px;margin-bottom:8px}
+.week-head h2{font-size:clamp(2.2rem,8vw,3rem);letter-spacing:-.04em;margin-top:8px}
+.post{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.post header{margin-bottom:14px}
+.post h3{font-size:clamp(1.8rem,6.5vw,2.3rem);letter-spacing:-.03em;margin-top:6px}
+.carousel{margin-inline:-16px}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;margin:0;list-style:none;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.track li{flex:0 0 88%;max-width:440px;scroll-snap-align:center}
+.track img,.single img{border-radius:6px;box-shadow:0 10px 30px -18px #123c2d80;background:var(--sage)}
+.track:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.car-meta{display:flex;align-items:center;gap:12px;padding:12px 16px 0;font-size:.78rem;font-weight:600;color:var(--olive)}
+.dots{display:flex;gap:5px}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--forest)}
+.hint{margin-left:auto}
+.single{margin:0;max-width:440px}
+.suggestion{max-width:300px;margin-bottom:14px}
+.suggestion figcaption,.panorama figcaption{margin-top:8px;font-size:.78rem;color:#5b5b55}
+.panorama{margin:18px 0 0}
+.panorama img{border-radius:6px}
+.note{margin:12px 0 0;font-size:.85rem;font-style:italic;color:#5b5b55}
+.gaby{padding:22px;border:1.5px dashed var(--olive);border-radius:8px;background:var(--sage)}
+.gaby p{margin:0 0 8px;font-size:.95rem}
+.gaby-title{font-weight:700;letter-spacing:.08em;font-size:.8rem!important;color:var(--forest)}
+.gaby-file{margin:12px 0 0!important;font-weight:700;color:var(--olive)}
+.gaby-file span{font-weight:400;border-bottom:1px solid var(--olive);padding:0 24px}
+.caption{margin-top:18px;padding:18px 18px 8px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.caption-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.caption-text p{margin:0 0 12px;font-size:.97rem}
+.copy{min-height:40px;padding:8px 14px;border:1px solid var(--forest);border-radius:40px;background:var(--forest);color:var(--ivory);font:600 .8rem var(--sans);cursor:pointer}
+.copy.done{background:var(--olive);border-color:var(--olive)}
+.copy:focus-visible,.button:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.approve{margin:28px 0 0;padding:26px 22px;background:var(--forest);color:var(--ivory);border-radius:10px;text-align:center}
+.approve p{margin:0 0 14px;font:500 1.5rem/1.1 var(--serif)}
+.approve .small{margin:14px 0 0;font:.8rem/1.5 var(--sans);color:#d9d5c8}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 20px;border-radius:50px;background:var(--gold);color:#16261e;font-weight:700;font-size:.92rem;text-decoration:none}
+footer{padding:40px 0 56px;text-align:center;font-size:.8rem;color:#5b5b55}
+footer img{width:44px;margin:0 auto 10px}
+@media (min-width:720px){.track li{flex-basis:420px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <div class="brand"><img src="logo-atmanah.svg" alt="" width="52" height="52"><span>ATMANAH<small>VIVÊNCIAS</small></span></div>
+    <p class="eyebrow">Aprovação de conteúdo · Mês 01 · @atmanah.vivencias</p>
+    <h1>Seu mês no Instagram, <em>pronto para revisar.</em></h1>
+    <p class="lead">Revise as imagens e legendas abaixo e me avise quais posts estão aprovados ou precisam de ajuste.</p>
+    <ol>
+      <li>Veja a prévia da grade e depois cada post, semana a semana.</li>
+      <li>Nos carrosséis, deslize as imagens para o lado.</li>
+      <li>Nas caixas tracejadas, indique qual foto ou vídeo seu será usado.</li>
+      <li>No fim de cada semana, toque em “Aprovar esta semana no WhatsApp”.</li>
+    </ol>
+  </div>
+</header>
+<nav class="weeks-nav" aria-label="Semanas">
+  <div class="shell"><a href="#grade">Grade</a><a href="#semana-1">Semana 1</a><a href="#semana-2">Semana 2</a><a href="#semana-3">Semana 3</a><a href="#semana-4">Semana 4</a></div>
+</nav>
+<main class="shell">
+  <section class="grid-wrap" id="grade" aria-labelledby="grade-t">
+    <p class="eyebrow">Prévia da grade</p>
+    <h2 id="grade-t">Como o perfil <em>vai ficar.</em></h2>
+    <p class="small">Do post mais recente (12) ao primeiro (01), como no Instagram. Toque em uma capa para ir ao post.</p>
+    <div class="ig-head"><img src="logo-atmanah.svg" alt=""><div><b>atmanah.vivencias</b><span>12 posts do Mês 01</span></div></div>
+    <div class="ig-grid"><a class="tile" href="#post-12" aria-label="Post 12: Convite oficial para a próxima imersão"><img src="fotos/corumbau/chales-internos.jpg" alt="" loading="lazy"><span class="tile-flag">Foto da Gaby</span><span class="tile-num">12</span></a><a class="tile" href="#post-11" aria-label="Post 11: Vai viajar sozinha para uma imersão?"><img src="aprovacao/img/post11-slide01-capa.webp" alt="" loading="lazy"><span class="tile-num">11</span><span class=tile-multi aria-hidden=true>❐</span></a><a class="tile" href="#post-10" aria-label="Post 10: Relato real &amp; grupo"><span class="tile-ph"><b>◎</b>Foto da Gaby</span><span class="tile-num">10</span></a><a class="tile" href="#post-09" aria-label="Post 09: Tour sensorial pelo Canto de Jurema"><span class="tile-ph"><b>▶</b>Vídeo da Gaby</span><span class="tile-num">09</span><span class=tile-multi aria-hidden=true>▶</span></a><a class="tile" href="#post-08" aria-label="Post 08: O trevo da Atmanah"><img src="aprovacao/img/post08.webp" alt="" loading="lazy"><span class="tile-num">08</span></a><a class="tile" href="#post-07" aria-label="Post 07: Um dia de vivência em Corumbau"><img src="aprovacao/img/post07-slide01.webp" alt="" loading="lazy"><span class="tile-num">07</span><span class=tile-multi aria-hidden=true>❐</span></a><a class="tile" href="#post-06" aria-label="Post 06: Respire comigo por 15 segundos"><span class="tile-ph"><b>▶</b>Vídeo da Gaby</span><span class="tile-num">06</span><span class=tile-multi aria-hidden=true>▶</span></a><a class="tile" href="#post-05" aria-label="Post 05: Você não precisa estar pronta"><img src="aprovacao/img/post05.webp" alt="" loading="lazy"><span class="tile-num">05</span></a><a class="tile" href="#post-04" aria-label="Post 04: Retrato &amp; propósito"><span class="tile-ph"><b>◎</b>Foto da Gaby</span><span class="tile-num">04</span></a><a class="tile" href="#post-03" aria-label="Post 03: Quatro portas de entrada para o corpo"><img src="aprovacao/img/post03-slide01-carrossel-capa.webp" alt="" loading="lazy"><span class="tile-num">03</span><span class=tile-multi aria-hidden=true>❐</span></a><a class="tile" href="#post-02" aria-label="Post 02: Desacelerar não é parar de viver"><img src="aprovacao/img/post02.webp" alt="" loading="lazy"><span class="tile-num">02</span></a><a class="tile" href="#post-01" aria-label="Post 01: Uma nova casa para o mesmo propósito"><img src="fotos/corumbau/chale-glamping.jpg" alt="" loading="lazy"><span class="tile-num">01</span><span class=tile-multi aria-hidden=true>❐</span></a></div>
+  </section>
+  
+    <section class="week" id="semana-1" aria-labelledby="semana-1-t">
+      <div class="week-head"><p class="eyebrow">Semana 1</p><h2 id="semana-1-t">Reposicionamento Corumbau</h2></div>
+      
+      <article class="post" id="post-01">
+        <header><p class="eyebrow">Post 01 · Segunda-feira · Carrossel · 4 fotos</p>
+        <h3>Uma nova casa para o mesmo propósito</h3></header>
+        <div class="carousel" data-count="4"><ul class="track" tabindex="0" aria-label="Carrossel com 4 slides, deslize para o lado"><li><img src="fotos/corumbau/chale-glamping.jpg" alt="Chalé de madeira com rede vermelha na mata" loading="lazy" width="1080" height="1350"></li><li><img src="fotos/corumbau/piscina-pedra-2.jpg" alt="Piscina natural de pedra com deck de madeira" loading="lazy" width="1080" height="1350"></li><li><img src="fotos/corumbau/chales-internos.jpg" alt="Interior da oca com fitas coloridas e velas acesas" loading="lazy" width="1080" height="1350"></li><li><img src="fotos/corumbau/espaco-jurema.jpg" alt="Banheiro artesanal com bancada de madeira" loading="lazy" width="1080" height="1350"></li></ul><div class="car-meta"><span class="count">1 / 4</span><span class="dots" aria-hidden="true"><span class=on></span><span></span><span></span><span></span></span><span class="hint">Deslize →</span></div></div><p class="note">Fotos atuais do site. Se preferir, indique fotos suas para substituir.</p>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-01-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>Uma nova casa para o mesmo propósito: acolher mulheres que precisam respirar fundo e voltar para si.</p><p>Agora nossas vivências e imersões acontecem em O Canto de Jurema, em Corumbau, Bahia — um refúgio cercado de mata nativa, água calma e silêncio verdadeiro, onde cada detalhe foi pensado para o corpo desacelerar sem pressa.</p><p>Deslize para sentir um pouco do espaço que espera por você. 🌿✨</p><p>📍 O Canto de Jurema · Corumbau, BA</p><p>🔗 Conheça nossas vivências no link da bio.</p></div>
+          <textarea id="post-01-cap" hidden>Uma nova casa para o mesmo propósito: acolher mulheres que precisam respirar fundo e voltar para si.
+
+Agora nossas vivências e imersões acontecem em O Canto de Jurema, em Corumbau, Bahia — um refúgio cercado de mata nativa, água calma e silêncio verdadeiro, onde cada detalhe foi pensado para o corpo desacelerar sem pressa.
+
+Deslize para sentir um pouco do espaço que espera por você. 🌿✨
+
+📍 O Canto de Jurema · Corumbau, BA
+
+🔗 Conheça nossas vivências no link da bio.</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-02">
+        <header><p class="eyebrow">Post 02 · Quarta-feira · Card editorial</p>
+        <h3>Desacelerar não é parar de viver</h3></header>
+        <figure class="single"><img src="aprovacao/img/post02.webp" alt="Card verde: Desacelerar não é parar de viver." loading="lazy" width="1080" height="1350"></figure>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-02-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>A gente se acostumou a confundir estar viva com estar ocupada o tempo inteiro.</p><p>Desacelerar não é fugir da vida nem deixar tudo para trás — é criar um intervalo honesto para escutar o que o seu corpo vem tentando dizer há meses e que o barulho da rotina não deixa ouvir.</p><p>Salve este lembrete para os dias em que o ritmo tentar engolir você. 🍃</p><p>Quer fazer uma pausa agora mesmo? No link da nossa bio preparamos uma Pausa de 1 minuto guiada para você respirar antes de seguir o dia.</p></div>
+          <textarea id="post-02-cap" hidden>A gente se acostumou a confundir estar viva com estar ocupada o tempo inteiro.
+
+Desacelerar não é fugir da vida nem deixar tudo para trás — é criar um intervalo honesto para escutar o que o seu corpo vem tentando dizer há meses e que o barulho da rotina não deixa ouvir.
+
+Salve este lembrete para os dias em que o ritmo tentar engolir você. 🍃
+
+Quer fazer uma pausa agora mesmo? No link da nossa bio preparamos uma Pausa de 1 minuto guiada para você respirar antes de seguir o dia.</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-03">
+        <header><p class="eyebrow">Post 03 · Sexta-feira · Carrossel · 5 slides</p>
+        <h3>Quatro portas de entrada para o corpo</h3></header>
+        <div class="carousel" data-count="5"><ul class="track" tabindex="0" aria-label="Carrossel com 5 slides, deslize para o lado"><li><img src="aprovacao/img/post03-slide01-carrossel-capa.webp" alt="Capa: Quatro portas de entrada para o corpo" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post03-slide02-porta-yoga.webp" alt="Porta 01: Yoga" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post03-slide03-porta-terapia.webp" alt="Porta 02: Terapia" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post03-slide04-porta-meditacao.webp" alt="Porta 03: Meditação" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post03-slide05-porta-relaxamento.webp" alt="Porta 04: Relaxamento" loading="lazy" width="1080" height="1350"></li></ul><div class="car-meta"><span class="count">1 / 5</span><span class="dots" aria-hidden="true"><span class=on></span><span></span><span></span><span></span><span></span></span><span class="hint">Deslize →</span></div></div>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-03-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>Cada mulher chega com uma história, um cansaço e um ritmo próprio. Por isso, não existe um único caminho para voltar para dentro.</p><p>No centro do nosso trevo de quatro folhas existem quatro portas de entrada que sustentam cada vivência da Atmanah:</p><p>01 · Yoga — presença, escuta e movimento consciente.<br>02 · Terapia — acolhimento emocional e liberação de tensões guardadas.<br>03 · Meditação — silêncio gentil para aquietar o excesso de pensamento.<br>04 · Relaxamento — descanso profundo para restaurar a energia vital.</p><p>Você não precisa ter experiência em nenhuma delas para começar. Qual dessas quatro portas o seu corpo mais pede hoje? Conta aqui nos comentários. 👇✨</p></div>
+          <textarea id="post-03-cap" hidden>Cada mulher chega com uma história, um cansaço e um ritmo próprio. Por isso, não existe um único caminho para voltar para dentro.
+
+No centro do nosso trevo de quatro folhas existem quatro portas de entrada que sustentam cada vivência da Atmanah:
+
+01 · Yoga — presença, escuta e movimento consciente.
+02 · Terapia — acolhimento emocional e liberação de tensões guardadas.
+03 · Meditação — silêncio gentil para aquietar o excesso de pensamento.
+04 · Relaxamento — descanso profundo para restaurar a energia vital.
+
+Você não precisa ter experiência em nenhuma delas para começar. Qual dessas quatro portas o seu corpo mais pede hoje? Conta aqui nos comentários. 👇✨</textarea>
+        </div>
+      </article>
+      <div class="approve">
+        <p>Tudo certo com a Semana 1?</p>
+        <a class="button" href="https://wa.me/5521982637221?text=Ol%C3%A1%21%20Revisei%20a%20Semana%201%20%28Reposicionamento%20Corumbau%29%20do%20M%C3%AAs%2001%20da%20%40atmanah.vivencias.%0A%0A%E2%9C%85%20Aprovo%20os%20Posts%2001%2C%2002%2C%2003.%0A%0AAjustes%20%28se%20houver%29%3A%0A" target="_blank" rel="noopener noreferrer">Aprovar esta semana no WhatsApp <span aria-hidden="true">↗</span></a>
+        <p class="small">A mensagem já vem pronta. Se quiser ajustar algo, escreva antes de enviar.</p>
+      </div>
+    </section>
+    <section class="week" id="semana-2" aria-labelledby="semana-2-t">
+      <div class="week-head"><p class="eyebrow">Semana 2</p><h2 id="semana-2-t">Autoridade &amp; Gaby Nunes</h2></div>
+      
+      <article class="post" id="post-04">
+        <header><p class="eyebrow">Post 04 · Segunda-feira · Foto única</p>
+        <h3>Retrato &amp; propósito</h3></header>
+        <div class="gaby"><p class="gaby-title">📷 FOTO DA PASTA DA GABY</p><p>Foto limpa e espontânea da Gaby Nunes na natureza, sem texto por cima.</p><p>Formato vertical 4:5.</p><p class="gaby-file">Arquivo escolhido: <span>a definir</span></p></div>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-04-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>Por trás de cada roda, cada prática e cada silêncio guiado na Atmanah, existe o desejo sincero de criar um espaço onde nenhuma mulher precise sustentar armaduras.</p><p>Eu sou a Gaby Nunes, idealizadora da Atmanah Vivências. Depois de anos conduzindo jornadas de autoconhecimento e cuidado com o corpo, entendi que a verdadeira transformação não acontece na pressa — ela nasce quando nos sentimos seguras para simplesmente ser quem somos.</p><p>Que alegria ter você caminhando com a gente nessa nova fase. 🌿🤍</p></div>
+          <textarea id="post-04-cap" hidden>Por trás de cada roda, cada prática e cada silêncio guiado na Atmanah, existe o desejo sincero de criar um espaço onde nenhuma mulher precise sustentar armaduras.
+
+Eu sou a Gaby Nunes, idealizadora da Atmanah Vivências. Depois de anos conduzindo jornadas de autoconhecimento e cuidado com o corpo, entendi que a verdadeira transformação não acontece na pressa — ela nasce quando nos sentimos seguras para simplesmente ser quem somos.
+
+Que alegria ter você caminhando com a gente nessa nova fase. 🌿🤍</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-05">
+        <header><p class="eyebrow">Post 05 · Quarta-feira · Card editorial</p>
+        <h3>Você não precisa estar pronta</h3></header>
+        <figure class="single"><img src="aprovacao/img/post05.webp" alt="Card marfim: Você não precisa estar pronta para começar. Só precisa chegar." loading="lazy" width="1080" height="1350"></figure>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-05-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>Quantas vezes você adiou um momento de cuidado esperando a semana acalmar, a mente silenciar ou a agenda abrir espaço?</p><p>A verdade é que a vida raramente abre espaço sozinha — é a gente que decide entrar. Você não precisa saber meditar, não precisa ter flexibilidade e não precisa estar “bem” para viver uma imersão.</p><p>Só precisa chegar. O resto a gente constrói juntas, passo a passo. ✨</p><p>🔗 Conheça nossas vivências no link da bio.</p></div>
+          <textarea id="post-05-cap" hidden>Quantas vezes você adiou um momento de cuidado esperando a semana acalmar, a mente silenciar ou a agenda abrir espaço?
+
+A verdade é que a vida raramente abre espaço sozinha — é a gente que decide entrar. Você não precisa saber meditar, não precisa ter flexibilidade e não precisa estar “bem” para viver uma imersão.
+
+Só precisa chegar. O resto a gente constrói juntas, passo a passo. ✨
+
+🔗 Conheça nossas vivências no link da bio.</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-06">
+        <header><p class="eyebrow">Post 06 · Sexta-feira · Reels · vídeo 9:16</p>
+        <h3>Respire comigo por 15 segundos</h3></header>
+        <div class="gaby"><p class="gaby-title">🎬 VÍDEO DA PASTA DA GABY</p><p>Vídeo vertical de cerca de 15 s da natureza ou do vento nas árvores de Corumbau, com áudio ambiente suave.</p><p>Texto na tela: “Respire comigo por 15 segundos. Solte os ombros. Destrave o maxilar. Você não precisa resolver tudo agora.”</p><p class="gaby-file">Arquivo escolhido: <span>a definir</span></p></div>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-06-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>Um pequeno intervalo no meio da sua sexta-feira. 🍃</p><p>Salve este vídeo para voltar aqui sempre que sentir a respiração curta ou a cabeça acelerada demais.</p></div>
+          <textarea id="post-06-cap" hidden>Um pequeno intervalo no meio da sua sexta-feira. 🍃
+
+Salve este vídeo para voltar aqui sempre que sentir a respiração curta ou a cabeça acelerada demais.</textarea>
+        </div>
+      </article>
+      <div class="approve">
+        <p>Tudo certo com a Semana 2?</p>
+        <a class="button" href="https://wa.me/5521982637221?text=Ol%C3%A1%21%20Revisei%20a%20Semana%202%20%28Autoridade%20%26%20Gaby%20Nunes%29%20do%20M%C3%AAs%2001%20da%20%40atmanah.vivencias.%0A%0A%E2%9C%85%20Aprovo%20os%20Posts%2004%2C%2005%2C%2006.%0A%0AAjustes%20%28se%20houver%29%3A%0A" target="_blank" rel="noopener noreferrer">Aprovar esta semana no WhatsApp <span aria-hidden="true">↗</span></a>
+        <p class="small">A mensagem já vem pronta. Se quiser ajustar algo, escreva antes de enviar.</p>
+      </div>
+    </section>
+    <section class="week" id="semana-3" aria-labelledby="semana-3-t">
+      <div class="week-head"><p class="eyebrow">Semana 3</p><h2 id="semana-3-t">Rotina de Imersão &amp; Simbolismo</h2></div>
+      
+      <article class="post" id="post-07">
+        <header><p class="eyebrow">Post 07 · Segunda-feira · Carrossel contínuo · 4 slides</p>
+        <h3>Um dia de vivência em Corumbau</h3></header>
+        <div class="carousel" data-count="4"><ul class="track" tabindex="0" aria-label="Carrossel com 4 slides, deslize para o lado"><li><img src="aprovacao/img/post07-slide01.webp" alt="Slide 1: Um dia de vivência em Corumbau" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post07-slide02.webp" alt="Slide 2: 01 · Manhã" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post07-slide03.webp" alt="Slide 3: 02 · Tarde" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post07-slide04.webp" alt="Slide 4: 03 · Entardecer" loading="lazy" width="1080" height="1350"></li></ul><div class="car-meta"><span class="count">1 / 4</span><span class="dots" aria-hidden="true"><span class=on></span><span></span><span></span><span></span></span><span class="hint">Deslize →</span></div></div><figure class="panorama"><img src="aprovacao/img/post07-panorama.webp" alt="Visão panorâmica dos 4 slides conectados" loading="lazy"><figcaption>Visão panorâmica: como os 4 slides se conectam ao deslizar.</figcaption></figure>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-07-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>Como é, na prática, viver um dia dentro de uma imersão da Atmanah?</p><p>Deslize devagar para sentir o ritmo de um dia inteiro longe do relógio: do despertar tranquilo no glamping às práticas na oca, o mergulho na piscina natural e a roda de partilha à luz de velas ao cair da tarde.</p><p>Aqui, o tempo volta a ter o tamanho da sua respiração. 🌿🕯️</p><p>🔗 Quer saber quando será a próxima turma? Acesse o link na bio.</p></div>
+          <textarea id="post-07-cap" hidden>Como é, na prática, viver um dia dentro de uma imersão da Atmanah?
+
+Deslize devagar para sentir o ritmo de um dia inteiro longe do relógio: do despertar tranquilo no glamping às práticas na oca, o mergulho na piscina natural e a roda de partilha à luz de velas ao cair da tarde.
+
+Aqui, o tempo volta a ter o tamanho da sua respiração. 🌿🕯️
+
+🔗 Quer saber quando será a próxima turma? Acesse o link na bio.</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-08">
+        <header><p class="eyebrow">Post 08 · Quarta-feira · Card editorial</p>
+        <h3>O trevo da Atmanah</h3></header>
+        <figure class="single"><img src="aprovacao/img/post08.webp" alt="Card verde: Sorte é abrir espaço para o que faz a alma florescer." loading="lazy" width="1080" height="1350"></figure>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-08-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>No centro do nosso símbolo existe um trevo de quatro folhas acolhendo uma silhueta feminina.</p><p>Para nós, sorte não é acaso — é o estado que nasce quando você escolhe se colocar no centro da própria vida e abre espaço para o que realmente nutre a sua energia: corpo em movimento, escuta emocional, silêncio e descanso. 🍀✨</p><p>Envie este card para uma mulher que merece lembrar disso hoje.</p></div>
+          <textarea id="post-08-cap" hidden>No centro do nosso símbolo existe um trevo de quatro folhas acolhendo uma silhueta feminina.
+
+Para nós, sorte não é acaso — é o estado que nasce quando você escolhe se colocar no centro da própria vida e abre espaço para o que realmente nutre a sua energia: corpo em movimento, escuta emocional, silêncio e descanso. 🍀✨
+
+Envie este card para uma mulher que merece lembrar disso hoje.</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-09">
+        <header><p class="eyebrow">Post 09 · Sexta-feira · Reels · vídeo 9:16</p>
+        <h3>Tour sensorial pelo Canto de Jurema</h3></header>
+        <div class="gaby"><p class="gaby-title">🎬 VÍDEO DA PASTA DA GABY</p><p>Vídeo vertical de 20 a 30 s, com cortes suaves de 2 a 3 s: caminhada na mata → deck da piscina de pedra → detalhes do chalé → oca iluminada.</p><p class="gaby-file">Arquivo escolhido: <span>a definir</span></p></div>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-09-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>Um passeio pelos cantinhos que acolhem nossas próximas jornadas em O Canto de Jurema, Corumbau. 🌴✨</p><p>Qual desses espaços mais chama você hoje: a água calma, a sombra da mata ou o silêncio da oca?</p></div>
+          <textarea id="post-09-cap" hidden>Um passeio pelos cantinhos que acolhem nossas próximas jornadas em O Canto de Jurema, Corumbau. 🌴✨
+
+Qual desses espaços mais chama você hoje: a água calma, a sombra da mata ou o silêncio da oca?</textarea>
+        </div>
+      </article>
+      <div class="approve">
+        <p>Tudo certo com a Semana 3?</p>
+        <a class="button" href="https://wa.me/5521982637221?text=Ol%C3%A1%21%20Revisei%20a%20Semana%203%20%28Rotina%20de%20Imers%C3%A3o%20%26%20Simbolismo%29%20do%20M%C3%AAs%2001%20da%20%40atmanah.vivencias.%0A%0A%E2%9C%85%20Aprovo%20os%20Posts%2007%2C%2008%2C%2009.%0A%0AAjustes%20%28se%20houver%29%3A%0A" target="_blank" rel="noopener noreferrer">Aprovar esta semana no WhatsApp <span aria-hidden="true">↗</span></a>
+        <p class="small">A mensagem já vem pronta. Se quiser ajustar algo, escreva antes de enviar.</p>
+      </div>
+    </section>
+    <section class="week" id="semana-4" aria-labelledby="semana-4-t">
+      <div class="week-head"><p class="eyebrow">Semana 4</p><h2 id="semana-4-t">Prova Social &amp; Convite</h2></div>
+      
+      <article class="post" id="post-10">
+        <header><p class="eyebrow">Post 10 · Segunda-feira · Foto única</p>
+        <h3>Relato real &amp; grupo</h3></header>
+        <div class="gaby"><p class="gaby-title">📷 FOTO DA PASTA DA GABY</p><p>Foto espontânea de uma roda ou prática em grupo, sem texto sobre a imagem.</p><p>Use apenas fotos em que as participantes autorizaram a publicação.</p><p>Confirme se o relato da legenda é de uma participante real e se ela autoriza o uso.</p><p class="gaby-file">Arquivo escolhido: <span>a definir</span></p></div>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-10-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>“Cheguei achando que precisava aprender a meditar e saí lembrando como é bom apenas sentir o meu próprio corpo em paz.”</p><p>Nada substitui a força de um círculo de mulheres caminhando juntas, sem julgamento e sem pressa. Cada vivência é única porque é feita pelas histórias reais de quem escolhe estar presente. 🤍🌿</p><p>🔗 Veja mais relatos e detalhes das nossas jornadas no link da bio.</p></div>
+          <textarea id="post-10-cap" hidden>“Cheguei achando que precisava aprender a meditar e saí lembrando como é bom apenas sentir o meu próprio corpo em paz.”
+
+Nada substitui a força de um círculo de mulheres caminhando juntas, sem julgamento e sem pressa. Cada vivência é única porque é feita pelas histórias reais de quem escolhe estar presente. 🤍🌿
+
+🔗 Veja mais relatos e detalhes das nossas jornadas no link da bio.</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-11">
+        <header><p class="eyebrow">Post 11 · Quarta-feira · Carrossel · 5 slides</p>
+        <h3>Vai viajar sozinha para uma imersão?</h3></header>
+        <div class="carousel" data-count="5"><ul class="track" tabindex="0" aria-label="Carrossel com 5 slides, deslize para o lado"><li><img src="aprovacao/img/post11-slide01-capa.webp" alt="Capa: Vai viajar sozinha para uma imersão?" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post11-slide02-duvida-01.webp" alt="Dúvida 01: Como chegar ao refúgio?" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post11-slide03-duvida-02.webp" alt="Dúvida 02: Preciso ter experiência?" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post11-slide04-duvida-03.webp" alt="Dúvida 03: Como é a hospedagem?" loading="lazy" width="1080" height="1350"></li><li><img src="aprovacao/img/post11-slide05-duvida-04.webp" alt="Dúvida 04: O que está incluso?" loading="lazy" width="1080" height="1350"></li></ul><div class="car-meta"><span class="count">1 / 5</span><span class="dots" aria-hidden="true"><span class=on></span><span></span><span></span><span></span><span></span></span><span class="hint">Deslize →</span></div></div>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-11-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>A maioria das mulheres que participa das nossas vivências vem viajando sozinha — e volta com laços que levam para a vida inteira.</p><p>Se você sente o chamado para viver uma imersão mas ainda tem dúvidas práticas sobre trajeto, acomodação ou experiência prévia, deslize pelos cards acima. 👆</p><p>Ficou com alguma outra pergunta? Deixe nos comentários ou chame a gente no Direct — respondemos pessoalmente cada mensagem. 💌</p></div>
+          <textarea id="post-11-cap" hidden>A maioria das mulheres que participa das nossas vivências vem viajando sozinha — e volta com laços que levam para a vida inteira.
+
+Se você sente o chamado para viver uma imersão mas ainda tem dúvidas práticas sobre trajeto, acomodação ou experiência prévia, deslize pelos cards acima. 👆
+
+Ficou com alguma outra pergunta? Deixe nos comentários ou chame a gente no Direct — respondemos pessoalmente cada mensagem. 💌</textarea>
+        </div>
+      </article>
+      <article class="post" id="post-12">
+        <header><p class="eyebrow">Post 12 · Sexta-feira · Foto única</p>
+        <h3>Convite oficial para a próxima imersão</h3></header>
+        <figure class="single suggestion"><img src="fotos/corumbau/chales-internos.jpg" alt="Sugestão atual: interior da oca com velas acesas" loading="lazy"><figcaption>Sugestão atual: interior da oca com velas acesas (pode ser trocada)</figcaption></figure><div class="gaby"><p class="gaby-title">📷 FOTO DA PASTA DA GABY</p><p>Foto vertical da oca iluminada por velas ao entardecer, ou outra foto do entardecer no espaço.</p><p class="gaby-file">Arquivo escolhido: <span>a definir</span></p></div>
+        <div class="caption">
+          <div class="caption-head"><p class="eyebrow">Legenda</p>
+          <button class="copy" type="button" data-target="post-12-cap">Copiar legenda</button></div>
+          <div class="caption-text"><p>A oca está preparada, as velas acesas e o ritmo da natureza esperando por você.</p><p>Se você sentiu que este mês falou diretamente com o momento que você está vivendo, este é o nosso convite oficial para a próxima imersão da Atmanah Vivências.</p><p>As vagas são intencionalmente reduzidas para garantir acolhimento próximo e cuidado em cada detalhe.</p><p>🔗 Clique no link da bio para ver datas, valores e garantir o seu lugar no círculo — ou envie “QUERO SABER” no nosso Direct. ✨🌿</p></div>
+          <textarea id="post-12-cap" hidden>A oca está preparada, as velas acesas e o ritmo da natureza esperando por você.
+
+Se você sentiu que este mês falou diretamente com o momento que você está vivendo, este é o nosso convite oficial para a próxima imersão da Atmanah Vivências.
+
+As vagas são intencionalmente reduzidas para garantir acolhimento próximo e cuidado em cada detalhe.
+
+🔗 Clique no link da bio para ver datas, valores e garantir o seu lugar no círculo — ou envie “QUERO SABER” no nosso Direct. ✨🌿</textarea>
+        </div>
+      </article>
+      <div class="approve">
+        <p>Tudo certo com a Semana 4?</p>
+        <a class="button" href="https://wa.me/5521982637221?text=Ol%C3%A1%21%20Revisei%20a%20Semana%204%20%28Prova%20Social%20%26%20Convite%29%20do%20M%C3%AAs%2001%20da%20%40atmanah.vivencias.%0A%0A%E2%9C%85%20Aprovo%20os%20Posts%2010%2C%2011%2C%2012.%0A%0AAjustes%20%28se%20houver%29%3A%0A" target="_blank" rel="noopener noreferrer">Aprovar esta semana no WhatsApp <span aria-hidden="true">↗</span></a>
+        <p class="small">A mensagem já vem pronta. Se quiser ajustar algo, escreva antes de enviar.</p>
+      </div>
+    </section>
+</main>
+<footer><img src="logo-atmanah.svg" alt="">Atmanah Vivências · Aprovação de Conteúdo · Mês 01<br>Página privada, não indexada.</footer>
+<script>
+document.querySelectorAll('.carousel').forEach(c => {
+  const track = c.querySelector('.track'), n = +c.dataset.count;
+  const count = c.querySelector('.count'), dots = c.querySelectorAll('.dots span');
+  let raf = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const items = [...track.children], mid = track.scrollLeft + track.clientWidth / 2;
+      let i = 0, best = Infinity;
+      items.forEach((li, k) => { const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid); if (d < best) { best = d; i = k; } });
+      count.textContent = (i + 1) + ' / ' + n;
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    });
+  }, {passive: true});
+});
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const text = document.getElementById(b.dataset.target).value;
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+    t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select();
+    document.execCommand('copy'); t.remove();
+  }
+  b.textContent = 'Legenda copiada ✓'; b.classList.add('done');
+  setTimeout(() => { b.textContent = 'Copiar legenda'; b.classList.remove('done'); }, 2200);
+}));
+</script>
+</body>
+</html>
