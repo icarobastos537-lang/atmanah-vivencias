@@ -211,7 +211,7 @@ aguardando avaliação) · **Pendente** (ainda não produzido).
 | Post | Dia | Formato | Conteúdo | Observação | Status |
 | --- | --- | --- | --- | --- | --- |
 | 10 | Seg | Foto de prática em grupo (1080×1350) | Relato real de participante | Foto e relato reais (a serem fornecidos) | Pendente |
-| 11 | Qua | Carrossel tira-dúvidas 5 slides: capa + 4 respostas (1080×1350) | "Vai viajar sozinha para uma imersão?": Como chegar em Corumbau, Preciso ter experiência?, Como são os chalés, O que está incluso | Usar as informações do site (seções "Como chegar" e "Perguntas essenciais") | Em aprovação |
+| 11 | Qua | Carrossel tira-dúvidas 5 slides: capa + 4 respostas (1080×1350) | Capa "Vai viajar sozinha para *uma imersão?*" + 01 · Como chegar ao refúgio?, 02 · Preciso ter experiência?, 03 · Como é a hospedagem?, 04 · O que está incluso? | Mesmo padrão do Post 03, alternando Marfim e Verde-Floresta; fotos: piscina de pedra, meditação, chalé glamping, terapia; logo com anel dourado nos fundos escuros | Aprovado |
 | 12 | Sex | Foto da oca com velas (1080×1350) | Convite oficial para a próxima imersão | Foto real | Pendente |
 
 ---
