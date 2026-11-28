@@ -168,10 +168,13 @@ function Hero() {
 
   return <section className="hero" id="inicio" ref={hero} aria-labelledby="hero-title">
     <figure className="hero-photo">
-      <div className="photo-pan"><picture>
-        <source media="(max-width: 700px)" srcSet={yogaCompact + " 850w, " + yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 2400w"} sizes="170vw"/>
-        <img className="hero-image object-cover" src={yogaHero} srcSet={yogaHero + " 1200w, " + yogaStudio + " 1800w, " + yogaRetina + " 2400w"} sizes="(max-width: 900px) 100vw, 76vw" alt="Mulher praticando yoga sobre um tapete, junto à água e à vegetação" width="1200" height="1600" fetchPriority="high"/>
-      </picture></div>
+      <div className="photo-pan">
+        <img className="hero-image object-cover" src={relaxamento}
+          srcSet={relaxamento + " 1200w, " + relaxamentoStudio + " 1800w, " + relaxamentoRetina + " 2400w"}
+          sizes="(max-width: 700px) max(100vw, 75svh), (max-width: 900px) 85vw, 80vw"
+          alt="Mulher deitada sobre um tapete de mandala, entre pedras e vegetação"
+          width="1200" height="1600" fetchPriority="high"/>
+      </div>
     </figure>
     <BackgroundBeams/>
     <div className="shell hero-content">
@@ -253,7 +256,13 @@ function App() {
       <Marquee items={['Yoga', 'Terapia', 'Meditação', 'Relaxamento', 'Imersões', 'Hospedagem']}/>
       <section className="manifesto" id="sobre" aria-labelledby="about-title">
         <div className="shell split" data-reveal>
-          <figure className="manifesto-photo"><img className="object-cover" src={balanco} srcSet={balancoCompact + " 850w, " + balanco + " 1200w, " + balancoStudio + " 1800w, " + balancoRetina + " 2400w"} sizes="(max-width: 700px) 90vw, 46vw" width="1200" height="1600" loading="lazy" alt="Balanço de madeira com vista para as montanhas"/></figure>
+          <figure className="manifesto-photo">
+            <img className="object-cover" src={terapia}
+              srcSet={terapia + " 1200w, " + terapiaStudio + " 1800w, " + terapiaRetina + " 2400w"}
+              sizes="(min-width: 701px) and (min-resolution: 1.5dppx) 900px, (min-width: 701px) 1200px, 90vw"
+              width="1200" height="1600" loading="lazy"
+              alt="Duas mulheres se apoiam pelas mãos junto a uma cachoeira"/>
+          </figure>
           <div><p className="eyebrow">SOBRE A ATMANAH</p><h2 id="about-title">Um movimento circular de vivências <em>para mulheres.</em></h2><p>A Atmanah reúne vivências, imersões e hospedagem. O movimento, a escuta e o silêncio têm espaço nas experiências presenciais e online.</p><a className="text-link" href="#vivencias">Conheça as práticas <span aria-hidden="true">↘</span></a></div>
         </div>
       </section>

@@ -35,7 +35,7 @@ img { display: block; }
 .hero-photo { position: absolute; z-index: -1; inset: 0 0 0 31%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 7%); }
 .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ivory), #f7f3ea 13%, #f7f3eaef 29%, #f7f3ea6e 49%, transparent 70%); }
 .photo-pan { position: absolute; inset: -8% 0 0; }
-.hero-image { width: 100%; height: 100%; object-fit: cover; object-position: 55% 83%; }
+.hero-image { width: 100%; height: 100%; object-fit: cover; object-position: 54% 86%; }
 .hero-content { padding-block: clamp(8rem, 18vh, 13rem) clamp(3.5rem, 9vh, 7rem); }
 .eyebrow { font-size: .69rem; letter-spacing: .16em; font-weight: 700; color: var(--olive); }
 .hero h1 { font: 500 clamp(4.1rem, 7.2vw, 7.75rem)/.88 var(--serif); letter-spacing: -.036em; margin-block: clamp(1.4rem, 3vw, 2.35rem) 1.5rem; }
@@ -84,7 +84,6 @@ footer .text-link { margin-top: 0; }
   .hero-photo { position: relative; inset: auto; mask-image: none; grid-row: 2; grid-column: 1; min-height: clamp(232px, 38svh, 360px); }
   .hero-photo::after { background: linear-gradient(180deg,var(--ivory),transparent 21%); }
   .photo-pan { inset: 0; }
-  .hero-image { object-position: center 76%; }
   .split, .contact { grid-template-columns: minmax(0, 1fr); }
   footer .brand { font-size: 1.6rem; }
 }
@@ -101,7 +100,6 @@ footer .text-link { margin-top: 0; }
 .hero { color: #fcf7e8; background: #103327; }
 .hero-photo { inset: 0 0 0 24%; mask-image: linear-gradient(90deg, transparent 1%, #000 47%); }
 .photo-pan { inset: -35px; }
-.hero-image { object-position: center 76%; }
 .hero-photo::after { background: linear-gradient(0deg, #10332773, transparent 42%, #10332770); }
 .hero-atmosphere {
   position: absolute;
@@ -120,10 +118,10 @@ footer .text-link { margin-top: 0; }
 @media (max-width: 700px) {
   .hero-photo { position: absolute; inset: 0; grid-area: auto; mask-image: none; }
   .photo-pan { inset: 0; }
-  .hero-image { object-position: 62% 79%; }
   .hero-photo::after { background: linear-gradient(180deg, #10271eea 0%, #10271ecc 47%, #10271e22 73%); }
   .hero-atmosphere { background: linear-gradient(90deg, #10271e90, transparent 86%); }
   .hero { grid-template-rows: 1fr; }
+  .hero-image { object-position: 67% 78%; }
   .hero-content { align-self: start; padding-block: 8.3rem clamp(12rem, 33svh, 20rem); }
   .hero-header nav { color: #fcf7e8; }
 }
@@ -134,7 +132,7 @@ footer .text-link { margin-top: 0; }
 .manifesto { background: #eee5d3; }
 .manifesto h2 { max-width: 12ch; }
 .manifesto-photo { overflow: hidden; border-radius: 48% 48% .25rem .25rem / 32% 32% .25rem .25rem; }
-.manifesto-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 72%; }
+.manifesto-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 66%; }
 .practice-stories { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; margin-top: clamp(1.75rem, 5vw, 4rem); }
 .yoga-story { scroll-margin-top: 1rem; }
 .yoga-story img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: center 70%; border-radius: .3rem; margin-bottom: 1.15rem; }
@@ -171,18 +169,15 @@ footer .text-link { margin-top: 0; }
 }
 
 /* Crop each portrait around the subject at its rendered aspect ratio. */
-.hero-image { object-position: 53% 83%; }
 .hero-photo::after { background: linear-gradient(0deg, #10332758, transparent 45%, #10332766); }
-.manifesto-photo img { object-position: center 79%; }
 .yoga-story img { aspect-ratio: 5 / 4; object-position: center 89%; }
 .immersions-copy { display: grid; align-items: center; min-height: clamp(495px, 46vw, 730px); }
 .immersions-photo { left: 49%; }
 .immersions-photo img { object-position: center 52%; }
 .editorial-contact img { object-position: center 65%; }
 @media (max-width: 700px) {
-  .hero-image { object-position: 57% 85%; }
   .hero-photo::after { background: linear-gradient(180deg, #10271ef2, #10271ecc 47%, #10271e10 76%); }
-  .manifesto-photo img { aspect-ratio: 5 / 6; object-position: center 75%; }
+  .manifesto-photo img { aspect-ratio: 5 / 6; object-position: 50% 70%; }
   .yoga-story img { aspect-ratio: 6 / 5; object-position: center 90%; }
   .immersions-copy { min-height: 0; }
   .immersions-photo { left: auto; }
