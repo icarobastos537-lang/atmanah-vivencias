@@ -29,6 +29,7 @@ import balancoCompact from './fotos/estudio/balanco-850.webp';
 
 import {JourneyGallery} from './components/journey-gallery.jsx';
 import {PerspectiveGallery} from './components/perspective-gallery.jsx';
+import {trackEvent} from './components/track.js';
 import './components/perspective-gallery.css';
 import {AmbientSound} from './components/ambient-sound.jsx';
 import meditacaoCompact from './fotos/estudio/meditacao-850.webp';
@@ -412,7 +413,7 @@ function Hero() {
       <p className="hero-subtitle">Um refúgio em meio às falésias, rios e praias semidesertas de Corumbau para cuidar do corpo, silenciar a mente e equilibrar as emoções — sem dogmas, no seu ritmo.</p>
       <div className="hero-actions">
         <span className="hero-magnet" ref={magnet}>
-          <a className="button hero-primary" href="#contato">Consultar agenda de vivências <span aria-hidden="true">→</span></a>
+          <a className="button hero-primary" href="#contato" onClick={() => trackEvent('consultar_agenda', {local: 'hero'})}>Consultar agenda de vivências <span aria-hidden="true">→</span></a>
         </span>
         <a className="hero-secondary" href="#sobre">Conhecer as vivências <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M8 2.5v10m-4-4 4 4 4-4"/></svg></a>
       </div>
@@ -447,6 +448,7 @@ function Pause() {
         clearInterval(interval.current);
         setActive(false);
         setMessage('Pausa concluída. Retome o seu dia no seu ritmo.');
+        trackEvent('pausa_concluida', {duracao_segundos: 60});
       }
     }, 200);
   }
@@ -524,8 +526,8 @@ function BrincarHome() {
           <li>Colônia de férias <span>· em breve</span></li>
         </ul>
         <div className="brincar-home-actions">
-          <a className="button" href="/brincar">Conhecer o Atmanah Brincar <span aria-hidden="true">↗</span></a>
-          <a className="text-link" href="/brincar#lista">Entrar na lista de interesse</a>
+          <a className="button" href="/brincar" onClick={() => trackEvent('brincar_conhecer', {local: 'home'})}>Conhecer o Atmanah Brincar <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/brincar#lista" onClick={() => trackEvent('brincar_interesse', {local: 'home'})}>Entrar na lista de interesse</a>
         </div>
         <div className="brincar-rainbow-line" aria-hidden="true"/>
       </div>
@@ -624,7 +626,7 @@ function App() {
               <div data-reveal><dt>De carro</dt><dd>Siga por Itamaraju em direção a Prado. No povoado de Guarani, entre na estrada de terra para Corumbau.</dd></div>
             </dl>
             {whatsappHref
-              ? <a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
+              ? <a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', {local: 'como_chegar'})}>Conversar no WhatsApp <span aria-hidden="true">↗</span></a>
               : <a className="text-link" href="#contato">Consultar orientações de chegada <span aria-hidden="true">↘</span></a>}
           </section>
         </div>
@@ -638,15 +640,15 @@ function App() {
               <p className="eyebrow">ATMANAH VIVÊNCIAS</p>
               <h3 id="contact-vivencias-title">Vivências &amp; <em>atendimentos</em></h3>
               <p>Yoga, Terapia, Meditação e Relaxamento conduzidos por Gaby Nunes, em atendimentos e nas vivências em Corumbau, BA.</p>
-              <ShimmerButton href={whatsappHref ?? linkInBio}><Globe/> Consultar agenda de vivências e atendimentos <span aria-hidden="true">↗</span></ShimmerButton>
+              <ShimmerButton href={whatsappHref ?? linkInBio} onClick={() => trackEvent('consultar_agenda', {local: 'contato', canal: whatsappHref ? 'whatsapp' : 'linktree'})}><Globe/> Consultar agenda de vivências e atendimentos <span aria-hidden="true">↗</span></ShimmerButton>
               <ul className="contact-channels" aria-label="Canais da Atmanah">
-                {whatsappHref && <li><a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp da Atmanah <span aria-hidden="true">↗</span></a></li>}
+                {whatsappHref && <li><a className="text-link" href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', {local: 'contato'})}>WhatsApp da Atmanah <span aria-hidden="true">↗</span></a></li>}
                 <li><a className="text-link" href={instagram}>@atmanah.vivencias <span aria-hidden="true">↗</span></a></li>
                 <li><a className="text-link" href={'mailto:' + email}>{email}</a></li>
                 <li><a className="text-link" href={linkInBio} aria-label="Canais da Atmanah">Todos os canais <span aria-hidden="true">↗</span></a></li>
               </ul>
             </article>
-            <p className="contact-brincar-mini">Quer saber do Atmanah Brincar? <a href="/brincar#lista">Entre na lista de interesse.</a></p>
+            <p className="contact-brincar-mini">Quer saber do Atmanah Brincar? <a href="/brincar#lista" onClick={() => trackEvent('brincar_interesse', {local: 'contato'})}>Entre na lista de interesse.</a></p>
             <p className="contact-stay-mini">Hospedagem em Corumbau (opcional): tratada diretamente com o espaço anfitrião, <a href={jurema.site} target="_blank" rel="noopener noreferrer">O Canto de Jurema</a>.</p>
           </div>
         </div>

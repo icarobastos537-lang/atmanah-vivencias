@@ -5,6 +5,7 @@ import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '@fontsource-variable/instrument-sans';
 import './atmanah.css';
 import './brincar.css';
+import {trackEvent} from './components/track.js';
 
 // Página dedicada do Atmanah Brincar (www.atmanahvivencias.com/brincar).
 // Sem datas, valores ou faixa etária definidos: a chamada é a lista de interesse.
@@ -66,6 +67,7 @@ function InterestForm() {
       'Mensagem: ' + (data.get('mensagem') || ''),
     ];
     const href = 'mailto:' + email + '?subject=' + encodeURIComponent('Lista de interesse · Atmanah Brincar') + '&body=' + encodeURIComponent(lines.join('\n'));
+    trackEvent('brincar_lista_interesse_envio', {formato: String(data.get('formato') || ''), tem_cidade: Boolean(data.get('cidade'))});
     window.location.href = href;
     setStatus('Abrimos o seu aplicativo de e-mail com a mensagem pronta. É só enviar.');
   }
@@ -104,7 +106,7 @@ function Page() {
         <h1 id="brincar-page-title">Brincar também <em>é cuidar.</em></h1>
         <p>Vivências para mães e filhos: brincar, mover o corpo e descansar juntos, no ritmo da natureza. Práticas corporais e lúdicas conduzidas por Gaby Nunes para mães solo e suas crianças, em Corumbau, Bahia.</p>
         <div className="brincar-hero-actions">
-          <a className="button" href="#lista">Entrar na lista de interesse <span aria-hidden="true">↘</span></a>
+          <a className="button" href="#lista" onClick={() => trackEvent('brincar_interesse', {local: 'brincar_topo'})}>Entrar na lista de interesse <span aria-hidden="true">↘</span></a>
           <a className="text-link" href="#formatos-brincar">Ver os formatos</a>
         </div>
         <div className="brincar-rainbow-line" aria-hidden="true"/>
@@ -157,7 +159,7 @@ function Page() {
             <h2 id="brincar-interest-title">Entre na <em>lista de interesse.</em></h2>
             <p>Estamos montando as primeiras datas do Atmanah Brincar. Deixe seu contato e conte um pouco sobre vocês: avisamos assim que as vivências estiverem abertas.</p>
             <div className="brincar-interest-channels">
-              {whatsappHref && <a href={whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp da Atmanah ↗</a>}
+              {whatsappHref && <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', {local: 'brincar'})}>WhatsApp da Atmanah ↗</a>}
               <a href={instagram} target="_blank" rel="noopener noreferrer">@atmanah.vivencias ↗</a>
               <a href={site}>www.atmanahvivencias.com</a>
             </div>
