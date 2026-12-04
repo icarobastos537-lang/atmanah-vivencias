@@ -84,7 +84,7 @@ footer .text-link { margin-top: 0; }
 .manifesto-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 66%; }
 .practice-stories { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; margin-top: clamp(1.75rem, 5vw, 4rem); }
 .yoga-story { scroll-margin-top: 1rem; }
-.yoga-story img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; object-position: center 38%; border-radius: .3rem; margin-bottom: 1.15rem; }
+.yoga-story img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: center 100%; border-radius: .3rem; margin-bottom: 1.15rem; }
 .practice-stories p { max-width: 43ch; margin-top: .45rem; color: #415248; }
 .practice-notes article { padding-block: clamp(1.15rem, 2.5vw, 2rem); border-top: 1px solid var(--line); }
 .practice-notes article:last-child { border-bottom: 1px solid var(--line); }
@@ -102,11 +102,11 @@ footer .text-link { margin-top: 0; }
 }
 
 /* Crop each portrait around the subject at its rendered aspect ratio. */
-.yoga-story img { aspect-ratio: 5 / 4; object-position: center 38%; }
+.yoga-story img { aspect-ratio: 5 / 6; object-position: center 100%; }
 .editorial-contact img { object-position: center 65%; }
 @media (max-width: 700px) {
   .manifesto-photo img { aspect-ratio: 5 / 6; object-position: 50% 70%; }
-  .yoga-story img { aspect-ratio: 6 / 5; object-position: center 38%; }
+  .yoga-story img { aspect-ratio: 5 / 6; object-position: center 100%; }
 }
 
 .editorial-contact img { aspect-ratio: 6 / 5; object-position: center 70%; }
