@@ -582,6 +582,7 @@ function App() {
             <p className="quem-conduz-lead">Com uma visão holística, Gaby cuida do corpo, da mente e da essência em cada atendimento e em cada vivência.</p>
             <p className="quem-conduz-label">Áreas de atuação</p>
             <ul className="quem-conduz-areas">
+              <li>Professora de yoga</li>
               <li>Educação física com ênfase no bem-estar</li>
               <li>Terapias corporais integrativas</li>
               <li>Massagem com liberação miofascial integrativa</li>
