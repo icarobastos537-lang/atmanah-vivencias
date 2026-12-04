@@ -743,3 +743,4 @@ html:has(.journey-dialog[open]) { overflow: hidden; }
   .quem-conduz-areas { grid-template-columns: minmax(0, 1fr); }
 }
 .quem-conduz-areas .nowrap { white-space: nowrap; }
+.quem-conduz-lead + .quem-conduz-lead { margin-top: .85rem; }

@@ -579,6 +579,7 @@ function App() {
           <div className="quem-conduz-copy" data-reveal data-stagger>
             <p className="eyebrow">QUEM CONDUZ A ATMANAH</p>
             <h2 id="gaby-title">Gaby <em>Nunes.</em></h2>
+            <p className="quem-conduz-lead">Nascida no Rio de Janeiro, Gabriela se formou em educação física e saiu para viajar pelo Brasil para se especializar em terapias integrativas, conduzindo vivências e imersões por onde passa.</p>
             <p className="quem-conduz-lead">Com uma visão holística, Gaby cuida do corpo, da mente e da essência em cada atendimento e em cada vivência.</p>
             <p className="quem-conduz-label">Áreas de atuação</p>
             <ul className="quem-conduz-areas">
