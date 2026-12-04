@@ -27,6 +27,10 @@ import balancoCompact from './fotos/estudio/balanco-850.webp';
 
 
 
+import gaby from './fotos/estudio/gaby-nunes-1087.webp';
+import gabySmall from './fotos/estudio/gaby-nunes-640.webp';
+import gabyLarge from './fotos/estudio/gaby-nunes-1600.webp';
+import gabyRetina from './fotos/estudio/gaby-nunes-2174.webp';
 import {JourneyGallery} from './components/journey-gallery.jsx';
 import {PerspectiveGallery} from './components/perspective-gallery.jsx';
 import {trackEvent} from './components/track.js';
@@ -560,6 +564,35 @@ function App() {
             <p>A Atmanah Vivências é idealizada e conduzida por Gaby Nunes. Nasceu de encontros matinais no Rio de Janeiro, ganhou forma na Chapada dos Veadeiros e hoje realiza seus encontros em Corumbau, no extremo sul da Bahia.</p>
             <p>Com a condução da Gaby e uma rede de terapeutas convidados, reunimos massoterapia integrada ao Reiki, ThetaHealing, Constelação Familiar, dança circular e terapia com cristais. São práticas de cuidado com o corpo, a mente e as emoções, conduzidas sem dogmas religiosos.</p>
             <a className="text-link" href="#vivencias">Conheça as práticas <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+      </section>
+      <section className="quem-conduz" id="gaby" aria-labelledby="gaby-title">
+        <div className="shell quem-conduz-grid" data-reveal data-stagger>
+          <figure className="quem-conduz-photo">
+            <img className="object-cover" src={gaby}
+              srcSet={gabySmall + " 640w, " + gaby + " 1087w, " + gabyLarge + " 1600w, " + gabyRetina + " 2174w"}
+              sizes="(min-width: 701px) 40vw, 90vw"
+              width="1087" height="1359" loading="lazy" decoding="async"
+              alt="Gaby Nunes sorri em um mirante da Chapada dos Veadeiros, com cachoeiras e mata ao fundo"/>
+            <figcaption>Gaby Nunes · Chapada dos Veadeiros</figcaption>
+          </figure>
+          <div className="quem-conduz-copy" data-reveal data-stagger>
+            <p className="eyebrow">QUEM CONDUZ A ATMANAH</p>
+            <h2 id="gaby-title">Gaby <em>Nunes.</em></h2>
+            <p className="quem-conduz-lead">Nascida no Rio de Janeiro, Gabriela se formou em educação física e saiu para viajar pelo Brasil para se especializar em terapias integrativas, conduzindo vivências e imersões por onde passa.</p>
+            <p className="quem-conduz-lead">Com uma visão holística, Gaby cuida do corpo, da mente e da essência em cada atendimento e em cada vivência.</p>
+            <p className="quem-conduz-label">Áreas de atuação</p>
+            <ul className="quem-conduz-areas">
+              <li>Professora de yoga</li>
+              <li>Educação física com ênfase no <span className="nowrap">bem-estar</span></li>
+              <li>Terapias corporais integrativas</li>
+              <li>Massagem com liberação miofascial integrativa</li>
+              <li>Retiros e imersões para grupos</li>
+              <li>Projetos de <span className="nowrap">bem-estar</span> para grupos</li>
+              <li>Psicomotricidade infantil e inclusiva</li>
+            </ul>
+            <p className="quem-conduz-close"><em>Corpo, mente e essência.</em></p>
           </div>
         </div>
       </section>
