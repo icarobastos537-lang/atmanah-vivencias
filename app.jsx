@@ -583,11 +583,11 @@ function App() {
             <p className="quem-conduz-label">Áreas de atuação</p>
             <ul className="quem-conduz-areas">
               <li>Professora de yoga</li>
-              <li>Educação física com ênfase no bem-estar</li>
+              <li>Educação física com ênfase no <span className="nowrap">bem-estar</span></li>
               <li>Terapias corporais integrativas</li>
               <li>Massagem com liberação miofascial integrativa</li>
               <li>Retiros e imersões para grupos</li>
-              <li>Projetos de bem-estar para grupos</li>
+              <li>Projetos de <span className="nowrap">bem-estar</span> para grupos</li>
               <li>Psicomotricidade infantil e inclusiva</li>
             </ul>
             <p className="quem-conduz-close"><em>Corpo, mente e essência.</em></p>
