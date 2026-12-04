@@ -4,7 +4,7 @@ test('exibe a landing e seus links', async ({page}, testInfo) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('RESPIRE. CONECTE-SE. Floresça.');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('RESPIRE. DESACELERE. Reconecte-se.');
   await expect(page.getByRole('heading', {name: 'Encontre a sua prática.'})).toBeAttached();
   await expect(page.getByRole('link', {name: 'Canais da Atmanah'})).toHaveAttribute('href', 'https://linktr.ee/Atmanah');
 
@@ -14,7 +14,7 @@ test('exibe a landing e seus links', async ({page}, testInfo) => {
   await page.getByRole('button', {name: 'Retomar faixa de vivências'}).click();
   await expect(page.locator('.marquee-track')).toHaveCSS('animation-play-state', 'running');
 
-  await page.getByRole('link', {name: 'Descubra nossas vivências'}).click();
+  await page.getByRole('link', {name: 'Conheça as práticas'}).click();
   await expect(page).toHaveURL(/#vivencias$/);
   await page.getByRole('button', {name: 'Iniciar pausa'}).click();
   await expect(page.getByRole('status')).toHaveText('Perceba o movimento da respiração.');
