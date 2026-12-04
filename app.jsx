@@ -27,9 +27,10 @@ import balancoCompact from './fotos/estudio/balanco-850.webp';
 
 
 
-import gaby from './fotos/estudio/gaby-nunes-960.webp';
+import gaby from './fotos/estudio/gaby-nunes-1087.webp';
 import gabySmall from './fotos/estudio/gaby-nunes-640.webp';
-import gabyLarge from './fotos/estudio/gaby-nunes-1087.webp';
+import gabyLarge from './fotos/estudio/gaby-nunes-1600.webp';
+import gabyRetina from './fotos/estudio/gaby-nunes-2174.webp';
 import {JourneyGallery} from './components/journey-gallery.jsx';
 import {PerspectiveGallery} from './components/perspective-gallery.jsx';
 import {trackEvent} from './components/track.js';
@@ -570,9 +571,9 @@ function App() {
         <div className="shell quem-conduz-grid" data-reveal data-stagger>
           <figure className="quem-conduz-photo">
             <img className="object-cover" src={gaby}
-              srcSet={gabySmall + " 640w, " + gaby + " 960w, " + gabyLarge + " 1087w"}
+              srcSet={gabySmall + " 640w, " + gaby + " 1087w, " + gabyLarge + " 1600w, " + gabyRetina + " 2174w"}
               sizes="(min-width: 701px) 40vw, 90vw"
-              width="960" height="1200" loading="lazy" decoding="async"
+              width="1087" height="1359" loading="lazy" decoding="async"
               alt="Gaby Nunes sorri em um mirante da Chapada dos Veadeiros, com cachoeiras e mata ao fundo"/>
             <figcaption>Gaby Nunes · Chapada dos Veadeiros</figcaption>
           </figure>
